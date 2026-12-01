@@ -140,7 +140,7 @@ const serviceOptions = current
 
   <div class="flex items-start gap-3 pt-1">
     <input
-      class="mt-0.5 w-4 h-4 rounded border-stone-400 accent-terracotta-600 cursor-pointer shrink-0"
+      class="w-6 h-6 rounded border-stone-400 accent-terracotta-600 cursor-pointer shrink-0"
       id={`${id}-consent`}
       name="consent"
       type="checkbox"
@@ -157,7 +157,7 @@ const serviceOptions = current
     </label>
   </div>
 
-  <p class="font-mono text-[11px] text-stone-400">{contact.consentNote}</p>
+  <p class="font-mono text-[11px] text-stone-700">{contact.consentNote}</p>
 
   <!-- Honeypot: боты заполняют скрытое поле, humans — нет. -->
   <div class="hidden" aria-hidden="true">
@@ -223,6 +223,7 @@ const serviceOptions = current
    * 4. Ошибка/нет API → баннер ошибки + ссылка в Telegram с готовым текстом.
    */
   import { postJson } from '../lib/api-post';
+  import { validateLead } from '../lib/lead-validation';
   import { reachGoal } from '../lib/analytics';
   import { currentUtm, rememberUtm } from '../lib/utm';
 
@@ -295,21 +296,23 @@ const serviceOptions = current
         return;
       }
 
-      let valid = true;
-      if (!data.name?.trim()) {
-        setError('name', 'Укажите имя — так проще ответить.');
-        valid = false;
+      // Резервная ссылка должна быть рабочей и при ошибке валидации,
+      // иначе в баннере висит «Отправить в Telegram →» с href="#".
+      if (tgFallback) tgFallback.href = telegramLink(data);
+
+      const errors = validateLead({
+        name: data.name ?? '',
+        contact: data.contact ?? '',
+        consent: !!form.querySelector<HTMLInputElement>(`#${CSS.escape(id + '-consent')}`)?.checked,
+      });
+      for (const field of ['name', 'contact'] as const) {
+        if (errors[field]) setError(field, errors[field]!);
       }
-      if (!data.contact?.trim()) {
-        setError('contact', 'Укажите телефон или Telegram для связи.');
-        valid = false;
-      }
-      if (!form.querySelector<HTMLInputElement>(`#${CSS.escape(id + '-consent')}`)?.checked) {
-        valid = false;
-        errorText && (errorText.textContent = 'Нужно согласие на обработку персональных данных.');
+      if (errors.consent) {
+        errorText && (errorText.textContent = errors.consent);
         errorBox?.classList.remove('hidden');
       }
-      if (!valid) return;
+      if (Object.keys(errors).length) return;
 
       const originalLabel = submitBtn?.textContent ?? '';
       if (submitBtn) {
@@ -348,7 +351,6 @@ const serviceOptions = current
         });
       } catch (err) {
         console.error('Lead submit failed:', err);
-        if (tgFallback) tgFallback.href = telegramLink(data);
         if (errorText) {
           errorText.textContent =
             'Не получилось отправить. Напишите нам в Telegram — ссылка справа внизу.';

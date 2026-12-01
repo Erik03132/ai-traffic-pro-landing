@@ -1,0 +1,21 @@
+{
+  "project": "ai-marketing / AI Bureau",
+  "task": "Аудит ai-bureau.online и дорожная карта контента на декабрь 2026",
+  "context": "Прод проверен curl и Lighthouse: HTTP 200, SEO 100, Best Practices 100, доступность 95. Найдены 12 находок с доказательствами; главные — неработающая форма (/api/submit → 405), три расходящиеся копии сайта, отсутствующий на проде llms.txt и 0 статей. Separate measurement: Verified по кабинету ProxyAPI — 513,19 ₽ за 70 вызовов 24.11.2026 (103,32 ₽ утром на gpt-5-mini, 407,97 ₽ вечером на fable-5-2 и opus-5-5), платёж 500 ₽, баланс −13,19 ₽. Ledger: docs/seo/proxyapi-ledger-2026-11-24.md. Код сайта не менялся, публикаций не было, коммит не сделан.",
+  "files": [
+    "docs/audit/README.md",
+    "docs/audit/ai-bureau-2026-11-24.md",
+    "docs/roadmap/ai-bureau-2026-12.md",
+    "docs/seo/proxyapi-2026-11-24.md",
+    "ACTIVE_TASKS.md"
+  ],
+  "skills": ["geo-strategy", "ai-defender"],
+  "next_steps": [
+    "1. Пополнить ProxyAPI: баланс −13,19 ₽, шлюз и модели уже восстановлены.",
+    "2. Одобрить или отклонить AB-01…AB-03; только после этого трогать код сайта.",
+    "3. Согласовать 9 статей из дорожной карты и подтвердить имя автора для Person.",
+    "4. После правок прогнать content_lint по каждому тексту и eval-гейт с закрытым набором."
+  ],
+  "escalation": false,
+  "deadline": "2026-11-26T18:00:00"
+}

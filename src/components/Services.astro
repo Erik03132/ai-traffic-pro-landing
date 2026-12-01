@@ -141,10 +141,10 @@ const { services } = HOME;
               <span class="font-mono text-xs text-terracotta-600 font-semibold uppercase">02 // ЭКОНОМИКА</span>
               <span class="material-symbols-outlined text-terracotta-600 text-lg">trending_down</span>
             </div>
-            <div class="text-2xl font-light text-stone-900 mb-1">Снижение CPA до 40%</div>
+            <div class="text-2xl font-light text-stone-900 mb-1">CPA считается по заявкам</div>
             <p class="text-xs text-stone-600 leading-relaxed">
-              AI-поиск подогревает доверие, ретаргетинг дожимает заявку, а персонализированный
-              лендинг поднимает конверсию.
+              Смотрим стоимость заявки по каждому каналу, а не только клики и охваты. Что не
+              считается — пересматриваем.
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-stone-100 font-mono text-[11px] text-terracotta-600 font-medium">
@@ -182,6 +182,9 @@ const { services } = HOME;
   const btnIso = document.getElementById('btn-mode-isolated');
   const btnUni = document.getElementById('btn-mode-unified');
   const viewUni = document.getElementById('synergy-view-unified');
+  // Исходная разметка «в связке» живёт в HTML — сохраняем её до первого
+  // переключения, иначе render(true) стирает контент и панель остаётся пустой.
+  const unifiedMarkup = viewUni?.innerHTML ?? '';
 
   const isoCards = [
     {
@@ -210,7 +213,7 @@ const { services } = HOME;
   function render(isUnified: boolean) {
     if (!viewUni) return;
     viewUni.innerHTML = isUnified
-      ? ''
+      ? unifiedMarkup
       : isoCards
           .map(
             (c) => `

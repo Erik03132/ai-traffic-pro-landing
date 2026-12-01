@@ -71,3 +71,22 @@ test('утверждения не повторяются между услуга
   const claims = ALL_SERVICES.flatMap((s) => (s.facts ?? []).map((f) => f.claim));
   assert.equal(new Set(claims).size, claims.length, 'один и тот же факт написан дважды');
 });
+
+// UXT-2 / скептик: FAQ не должен отрицать вилку, которая есть на той же странице.
+test('FAQ про цены не противоречит открытой вилке', () => {
+  for (const service of ALL_SERVICES) {
+    if (!(service.prices?.length > 0)) continue;
+    const faq = JSON.stringify(service.faq ?? []);
+    assert.ok(
+      !/цены не публикуем|цены не указываем/i.test(faq),
+      `${service.slug}: FAQ отрицает открытые цены`,
+    );
+  }
+});
+
+test('в текстах услуг нет известных опечаток', () => {
+  const all = JSON.stringify(ALL_SERVICES);
+  for (const typo of ['догорает аудиторию', 'находится сам аудиторию', 'заутанного']) {
+    assert.ok(!all.includes(typo), `опечатка в данных услуг: ${typo}`);
+  }
+});

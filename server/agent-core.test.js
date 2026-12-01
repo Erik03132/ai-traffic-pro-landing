@@ -49,10 +49,19 @@ test('findKnowledge: у каждого правила есть ключевые 
 });
 
 test('findKnowledge: ни один ответ не содержит конкретных цен', () => {
-  // Политика AI_CONTENT_POLICY: цены — только по запросу.
+  // Политика AI_CONTENT_POLICY: конкретные цифры — только на страницах услуг.
   for (const item of KNOWLEDGE) {
     assert.doesNotMatch(item.answer, /\d+\s*(₽|руб)/i, `в ответе есть цена: ${item.answer}`);
   }
+});
+
+// Регресс 25.11.2026: живой POST /api/chat ответил «Вилки на сайте нет
+// намеренно», хотя FAQ страниц услуг уже публикуют нижние границы.
+test('findKnowledge: ответ про цены не отрицает открытые вилки', () => {
+  const answer = findKnowledge('сколько стоит работа');
+  assert.ok(answer);
+  assert.doesNotMatch(answer, /вилки на сайте нет|прайса на сайте нет/i);
+  assert.match(answer, /нижние границы/i);
 });
 
 /**

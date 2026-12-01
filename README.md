@@ -25,8 +25,8 @@ src/
     services/[slug].astro шаблон всех страниц услуг (6 основных + e-commerce)
     privacy.astro         политика конфиденциальности
     consent.astro         согласие на обработку ПДн
-  styles/global.css   ← токены Editorial Warm: Plus Jakarta Sans,
-                         Instrument Serif (акценты), JetBrains Mono
+  styles/global.css   ← токены Editorial Warm: Manrope,
+                         Playfair Display (акценты), JetBrains Mono
 server/
   agent-core.js     ← ОБЩАЯ ЛОГИКА API: база знаний, валидация заявки, формат
                       сообщения Telegram. Один источник истины для Worker и VPS

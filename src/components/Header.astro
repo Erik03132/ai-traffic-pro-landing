@@ -121,13 +121,6 @@ const otherNavItems = NAV.filter((item) => item.label !== 'Услуги');
     </nav>
 
     <div class="flex items-center gap-2">
-      <div
-        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-stone-700 font-mono text-[11px]"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
-        <span>ONLINE</span>
-      </div>
-
       {!isHome && (
         <a
           href={href('#contact')}
@@ -141,7 +134,7 @@ const otherNavItems = NAV.filter((item) => item.label !== 'Услуги');
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="md:hidden w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center"
+        class="md:hidden w-11 h-11 rounded-full border border-stone-200 flex items-center justify-center"
         aria-label="Открыть меню"
         aria-expanded="false"
         aria-controls="mobile-menu"

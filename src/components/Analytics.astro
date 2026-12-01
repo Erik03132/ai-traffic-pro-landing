@@ -96,7 +96,15 @@ import { YM_COUNTER_ID } from '../data/site';
       window.removeEventListener('scroll', check);
     };
 
-    window.addEventListener('scroll', check, { passive: true });
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        check();
+      });
+    }, { passive: true });
     check();
   };
 

@@ -37,7 +37,7 @@ import { SITE, API } from '../data/site';
       <button
         type="button"
         id="chat-close"
-        class="w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center hover:border-terracotta-500 transition-colors shrink-0"
+        class="w-11 h-11 rounded-full border border-stone-200 flex items-center justify-center hover:border-terracotta-500 transition-colors shrink-0"
         aria-label="Закрыть чат"
       >
         <span class="material-symbols-outlined text-[18px]">close</span>
@@ -55,7 +55,7 @@ import { SITE, API } from '../data/site';
         {['Какие услуги вы делаете?', 'Сколько стоит работа?', 'С чего начать?'].map((q) => (
           <button
             type="button"
-            class="chat-chip font-body-sm text-xs px-3 py-1.5 rounded-full border border-stone-200 text-stone-700 hover:border-terracotta-500 hover:text-terracotta-600 transition-colors"
+            class="chat-chip font-body-sm text-xs px-3 py-2 min-h-11 rounded-full border border-stone-200 text-stone-700 hover:border-terracotta-500 hover:text-terracotta-600 transition-colors"
             data-chip={q}
           >
             {q}
@@ -274,12 +274,22 @@ import { SITE, API } from '../data/site';
     consentLabel.className = 'flex items-start gap-2 text-xs text-stone-600';
     const consentBox = document.createElement('input');
     consentBox.type = 'checkbox';
-    consentBox.className = 'mt-0.5 shrink-0';
+    consentBox.className = 'w-6 h-6 mt-0 shrink-0 accent-terracotta-600';
     const consentText = document.createElement('span');
     consentText.innerHTML =
       'Согласен на обработку персональных данных — <a class="underline" href="/privacy/">политика</a>';
     consentLabel.append(consentBox, consentText);
     leadForm.appendChild(consentLabel);
+
+    const leadHint = document.createElement('p');
+    leadHint.className = 'hidden text-error text-xs';
+    leadHint.setAttribute('role', 'alert');
+    leadForm.appendChild(leadHint);
+    const failLead = (message: string, focus: HTMLElement) => {
+      leadHint.textContent = message;
+      leadHint.classList.remove('hidden');
+      focus.focus();
+    };
 
     const sendBtn = document.createElement('button');
     sendBtn.type = 'submit';
@@ -295,12 +305,13 @@ import { SITE, API } from '../data/site';
     leadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const contact = contactInput.value.trim();
+      leadHint.classList.add('hidden');
       if (contact.length < 5) {
-        contactInput.focus();
+        failLead('Укажите телефон или @Telegram (не короче 5 символов).', contactInput);
         return;
       }
       if (!consentBox.checked) {
-        consentLabel.classList.add('text-terracotta-700');
+        failLead('Нужно согласие на обработку персональных данных.', consentBox);
         return;
       }
 
