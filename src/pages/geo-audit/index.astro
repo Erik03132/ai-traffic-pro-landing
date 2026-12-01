@@ -21,11 +21,14 @@ import {
   GEO_AUDIT_LIMITS,
   GEO_AUDIT_OFFER,
   GEO_AUDIT_PROBLEMS,
+  GEO_AUDIT_REPORT,
   GEO_AUDIT_RUNS_TOTAL,
+  GEO_AUDIT_SAMPLE,
   GEO_AUDIT_STEPS,
   GEO_SELF_MEASURE,
   GEO_SIGNALS,
   GEO_SOURCES,
+  GEO_SYSTEMS,
   GEO_TABLE,
 } from '../../data/geo-audit';
 import { SITE_URL } from '../../data/site';
@@ -80,7 +83,7 @@ const ld = [
           </div>
 
           <h1 class="text-4xl sm:text-5xl xl:text-6xl font-light text-stone-900 tracking-tight leading-[1.06] mb-5">
-            <span class="block">GEO-аудит: почему нейросеть</span>
+            <span class="block">GEO-аудит сайта: почему нейросеть</span>
             <span class="accent-italic block">называет конкурентов</span>
           </h1>
           <p class="font-body-lg text-body-lg text-stone-700 max-w-3xl leading-relaxed">
@@ -292,12 +295,67 @@ const ld = [
     </div>
   </section>
 
+  <!-- Что проверяем за 5 дней -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-10">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [04 / ЧТО ПРОВЕРЯЕМ ЗА 5 ДНЕЙ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-4">
+          Что проверяем за 5 дней&nbsp;<span class="accent-italic">и что будет в отчёте</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Пять дней — это не «изучим сайт», а последовательность: два дня на машинные сигналы,
+          два на замер, один на отчёт и разбор. В отчёте шесть частей, и каждая проверяема:
+          у сигнала — цитата из вашего кода, у цифры — строка в таблице и сырой ответ в приложении.
+        </p>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl mt-4">
+          Системы замера: {GEO_SYSTEMS.map((s) => s.name).join(', ')} — шесть каналов,
+          в которых ответ ИИ видит обычный клиент, а не только маркетолог.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-7">
+          <h3 class="font-mono-label text-mono-label uppercase tracking-wider text-stone-500 font-semibold mb-4">
+            Состав отчёта
+          </h3>
+          <ul class="space-y-3">
+            {GEO_AUDIT_REPORT.map((item, i) => (
+              <li class="flex items-start gap-3">
+                <span class="font-mono text-[11px] text-terracotta-600 mt-1 shrink-0">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="font-body-sm text-body-sm text-stone-900 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <figure class="rounded-2xl border border-stone-800 bg-stone-900 p-5 sm:p-6">
+          <figcaption class="font-mono-label text-mono-label uppercase tracking-wider text-stone-400 mb-3">
+            {GEO_AUDIT_SAMPLE.caption}
+          </figcaption>
+          <pre class="font-mono text-[11px] sm:text-[12px] leading-relaxed text-stone-100 overflow-x-auto whitespace-pre"><code>{GEO_AUDIT_SAMPLE.lines.join('\n')}</code></pre>
+        </figure>
+      </div>
+
+      <p class="font-body-sm text-body-sm text-stone-600 mt-6 max-w-3xl">
+        Каждый пункт проверяем на вашем сайте и на трёх конкурентах. Формулы метрик и границы
+        метода — на странице <a class="underline decoration-terracotta-400 underline-offset-2 hover:text-stone-900 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2" href="/geo-audit/methodology/">методики</a>,
+        а 14 проверок с командами и наш собственный провал — в
+        <a class="underline decoration-terracotta-400 underline-offset-2 hover:text-stone-900 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2" href="/blog/geo-prodvizhenie-checklist/">чек-листе GEO-продвижения</a>.
+      </p>
+    </div>
+  </section>
+
   <!-- Человек и модель -->
   <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
       <div class="mb-10">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
-          [04 / ЧЕЛОВЕК И МОДЕЛЬ]
+          [05 / ЧЕЛОВЕК И МОДЕЛЬ]
         </span>
         <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-4">
           Что видит человек и что&nbsp;<span class="accent-italic">читает модель</span>
@@ -338,7 +396,7 @@ const ld = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         <div>
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
-            [05 / ЧТО ВХОДИТ]
+            [06 / ЧТО ВХОДИТ]
           </span>
           <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-6">
             Всё в цене — {price} ₽
@@ -385,7 +443,7 @@ const ld = [
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
       <div class="rounded-2xl border border-stone-200 bg-stone-100 p-6 sm:p-10">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
-          [06 / СВОЙ ЗАМЕР]
+          [07 / СВОЙ ЗАМЕР]
         </span>
         <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-4">
           Первый кейс — наш собственный сайт
