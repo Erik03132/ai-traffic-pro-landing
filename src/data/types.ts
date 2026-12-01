@@ -105,6 +105,20 @@ export interface Service {
 
   /** Этапы воронки продаж с метрикой каждого — опционально. */
   funnelStages?: { name: string; desc: string; metric: string }[];
+  /**
+   * Путь заявки от обращения до сделки — опционально.
+   *
+   * Отличается от `steps` (этапы работы подрядчика) и `funnelStages`
+   * (этапы привлечения): здесь состояния самой заявки внутри CRM и метрика,
+   * по которой видно, на каком из них теряются обращения.
+   */
+  flow?: {
+    title: string;
+    intro: string;
+    stages: { name: string; desc: string; metric: string }[];
+    /** Статьи по теме — перелинковка внутри блока. */
+    links?: { label: string; href: string }[];
+  };
   /** Каналы привлечения клиентов — опционально. */
   leadChannels?: { name: string; desc: string }[];
   /** Как устроена квалификация обращения — опционально. */
