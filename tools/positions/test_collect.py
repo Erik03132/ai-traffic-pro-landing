@@ -117,5 +117,17 @@ class ScopeErrorTest(unittest.TestCase):
         self.assertIn("webmaster:hostinfo", msg)
 
 
+class HostNotLoadedTest(unittest.TestCase):
+    def test_hint(self):
+        msg = collect.api_error_hint(
+            404,
+            '{"error_code":"HOST_NOT_LOADED",'
+            '"error_message":"Host is not loaded in Ya.Webmaster yet"}',
+        )
+        self.assertIn("HOST_NOT_LOADED", msg)
+        self.assertIn("Данные скоро появятся", msg)
+        self.assertIn("очередь Яндекса", msg)
+
+
 if __name__ == "__main__":
     unittest.main()

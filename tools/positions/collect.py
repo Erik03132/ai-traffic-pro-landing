@@ -82,6 +82,18 @@ def scope_hint(message: str) -> str:
     )
 
 
+def api_error_hint(code: int, body: str) -> str:
+    if code == 403:
+        return scope_hint(body)
+    if "HOST_NOT_LOADED" in body or "is not loaded in Ya.Webmaster" in body:
+        return (
+            "Яндекс ещё не загрузил данные по сайту (HOST_NOT_LOADED). "
+            "В Вебмастере пишет «Данные скоро появятся». Это очередь Яндекса, "
+            "не ошибка токена и не права. Повторите --check через несколько дней."
+        )
+    return body
+
+
 def api_get(token: str, path: str, params: dict | None = None) -> dict:
     url = API + path
     if params:
@@ -99,9 +111,10 @@ def api_get(token: str, path: str, params: dict | None = None) -> dict:
             message = json.loads(body).get("error_message", body)
         except (ValueError, AttributeError):
             message = body[:200]
-        if exc.code == 403:
-            message = scope_hint(message)
-        raise CollectError(f"API {path.split('?')[0]}: HTTP {exc.code}: {message}") from None
+        raise CollectError(
+            f"API {path.split('?')[0]}: HTTP {exc.code}: "
+            f"{api_error_hint(exc.code, body)}"
+        ) from None
     except urllib.error.URLError as exc:
         raise CollectError(f"API недоступен: {exc.reason}") from None
     except (ValueError, json.JSONDecodeError) as exc:

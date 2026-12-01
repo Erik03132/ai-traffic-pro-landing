@@ -171,12 +171,17 @@ OAuth-приложения. План Б (XLS-выгрузка вручную) б
 Яндекса опираться нельзя**, позиции берём из API «Статистики запросов»,
 а для фраз без показов — из трекера или ручного съёма.
 
-- [ ] **MP-1. Scopes OAuth-приложения — нужен Игорь (2 минуты).** В
-  `oauth.yandex.ru` открыть приложение `ai-traffic-monitoring`, поставить
-  права `webmaster:hostinfo` и `webmaster:verify`, заново получить токен и
-  заменить `YANDEX_WM_TOKEN` в `projects/ai-marketing/.env`. Проверка:
-  `python3 tools/positions/collect.py --check` (должен напечатать «Доступ есть»).
-  Диагноз 01.12: сайт и токен в порядке, не хватает только scope COMMON.
+- [x] **MP-1. Scopes OAuth-приложения — Fixed + Verified 01.12.2026.** Токен
+  взят из приложения `ai-traffic-monitoring` (ClientID
+  `de49876b50bc4b30ac048b8e74d635d1`) через браузер, права
+  `webmaster:hostinfo` + `webmaster:verify` добавлены, новый
+  `YANDEX_WM_TOKEN` записан в `.env` (в git не идёт). 403 про COMMON ушёл —
+  API отдаёт 404 HOST_NOT_LOADED, значит scopes в порядке.
+- [ ] **MP-1b. Яндекс не загрузил данные сайта — внешний блокер.** В Вебмастере
+  «Данные скоро появятся», в API `host_data_status: NOT_LOADED` и
+  `search-queries/popular` → 404 `HOST_NOT_LOADED`. Проверка:
+  `python3 tools/positions/collect.py --check`. Это очередь Яндекса, не права
+  и не код; повторять раз в несколько дней.
 - [ ] **MP-2. Список фраз 45–60** — ✅ **Fixed 23.11.2026**: `data/keywords-monitoring.json`,
   72 фразы в ядре + 5 `watch_only`, с реальной частотностью Wordstat по Москве
   (13.10–11.11.2026). Замеры: `docs/semantics/wordstat-moscow-2026-11.json`,
