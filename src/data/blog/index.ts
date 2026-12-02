@@ -21,8 +21,10 @@ import { voronkaProdazhKakPostroit } from './voronka-prodazh-kak-postroit';
 import { skolkoKlikovDayutAiOtvety } from './skolko-klikov-dayut-ai-otvety';
 import { zamerVidimosti } from './zamer-vidimosti-v-neyrosetyah';
 import { geoOptimizaciyaChtoEto } from './geo-optimizaciya-chto-eto';
+import { dekabrZayavkaDorozhe } from './dekabr-zayavka-dorozhe';
 
 export const ARTICLES: Article[] = [
+  dekabrZayavkaDorozhe,
   kakVybratKanal,
   kakSostavitBrif,
   kakSchitatOkupaemost,

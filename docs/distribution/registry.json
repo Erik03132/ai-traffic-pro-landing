@@ -361,6 +361,30 @@
    "url": null,
    "error": null,
    "note": "текст и обложка 780x440 готовы 24.11; публикация владельцем 28.11, TG и VK — 30.11"
+  },
+  {
+   "id": "dekabr-zayavka-dorozhe:post-1:telegram",
+   "slug": "dekabr-zayavka-dorozhe",
+   "post": "post-1",
+   "channel": "telegram",
+   "status": "queued",
+   "plannedAt": "2026-12-04",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "черновик от 24.11, обновлён 02.12 вместе со статьёй блога (src/data/blog/dekabr-zayavka-dorozhe.ts); lint чист; {{link}} подставляется при публикации"
+  },
+  {
+   "id": "dekabr-zayavka-dorozhe:post-2:vk",
+   "slug": "dekabr-zayavka-dorozhe",
+   "post": "post-2",
+   "channel": "vk",
+   "status": "queued",
+   "plannedAt": "2026-12-04",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 04.12 10:00; обложка public/blog/dekabr-zayavka-dorozhe-cover.jpg"
   }
  ]
 }

@@ -71,55 +71,55 @@ TRIGGER;VALUE=DATE-TIME:20261130T070000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dzen-2026-12-05@ai-traffic-pro.ru
-DTSTAMP:20261117T090000Z
-DTSTART;VALUE=DATE:20261205
+UID:dzen-2026-12-06@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261206
 SUMMARY:Дзен: контент-план для соцсетей — опубликовать
-DESCRIPTION:Текст: docs/distribution/dzen/kontent-plan-dlya-sotssetey.md\nОбложка: public/blog/kontent-plan-dlya-sotssetey-cover.png\nПолная версия: https://ai-traffic-pro.ru/blog/kontent-plan-dlya-sotssetey/
+DESCRIPTION:Текст: docs/distribution/dzen/kontent-plan-dlya-sotssetey.md\nПолная версия: https://ai-traffic-pro.ru/blog/kontent-plan-dlya-sotssetey/\nОбложка: public/blog/kontent-plan-dlya-sotssetey-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Дзен: опубликовать «Контент-план»
-TRIGGER;VALUE=DATE-TIME:20261205T070000Z
+DESCRIPTION:Дзен: Контент-план
+TRIGGER;VALUE=DATE-TIME:20261206T070000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dzen-2026-12-08@ai-traffic-pro.ru
-DTSTAMP:20261117T090000Z
-DTSTART;VALUE=DATE:20261208
+UID:dzen-2026-12-09@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261209
 SUMMARY:Дзен: лендинг или сайт — опубликовать
-DESCRIPTION:Текст: docs/distribution/dzen/lending-ili-sayt.md\nОбложка: public/blog/lending-ili-sayt-cover.png\nПолная версия: https://ai-traffic-pro.ru/blog/lending-ili-sayt/
+DESCRIPTION:Текст: docs/distribution/dzen/lending-ili-sayt.md\nПолная версия: https://ai-traffic-pro.ru/blog/lending-ili-sayt/\nОбложка: public/blog/lending-ili-sayt-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Дзен: опубликовать «Лендинг или сайт»
-TRIGGER;VALUE=DATE-TIME:20261208T070000Z
+DESCRIPTION:Дзен: Лендинг или сайт
+TRIGGER;VALUE=DATE-TIME:20261209T070000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dzen-2026-12-11@ai-traffic-pro.ru
-DTSTAMP:20261117T090000Z
-DTSTART;VALUE=DATE:20261211
+UID:dzen-2026-12-13@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261213
 SUMMARY:Дзен: медиаплан и контент-план — опубликовать
-DESCRIPTION:Текст: docs/distribution/dzen/mediaplan-i-kontent-plan-raznica.md\nОбложка: public/blog/mediaplan-i-kontent-plan-raznica-cover.png\nПолная версия: https://ai-traffic-pro.ru/blog/mediaplan-i-kontent-plan-raznica/
+DESCRIPTION:Текст: docs/distribution/dzen/mediaplan-i-kontent-plan-raznica.md\nПолная версия: https://ai-traffic-pro.ru/blog/mediaplan-i-kontent-plan-raznica/\nОбложка: public/blog/mediaplan-i-kontent-plan-raznica-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Дзен: опубликовать «Медиаплан и контент-план»
-TRIGGER;VALUE=DATE-TIME:20261211T070000Z
+DESCRIPTION:Дзен: Медиаплан
+TRIGGER;VALUE=DATE-TIME:20261213T070000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:dzen-2026-12-14@ai-traffic-pro.ru
-DTSTAMP:20261117T090000Z
-DTSTART;VALUE=DATE:20261214
-SUMMARY:Дзен: воронка продаж — опубликовать
-DESCRIPTION:Текст: docs/distribution/dzen/voronka-prodazh-kak-postroit.md\nОбложка: public/blog/voronka-prodazh-kak-postroit-cover.png\nПолная версия: https://ai-traffic-pro.ru/blog/voronka-prodazh-kak-postroit/
+UID:dzen-2026-12-24@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261224
+SUMMARY:Дзен: почему теряются заявки — опубликовать
+DESCRIPTION:Текст: docs/distribution/dzen/zayavki-teryayutsya.md\nПолная версия: https://ai-traffic-pro.ru/blog/zayavki-teryayutsya/\nОбложка: public/blog/zayavki-teryayutsya-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Дзен: опубликовать «Воронка продаж»
-TRIGGER;VALUE=DATE-TIME:20261214T070000Z
+DESCRIPTION:Дзен: Заявки теряются
+TRIGGER;VALUE=DATE-TIME:20261224T070000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -147,6 +147,90 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Дзен: проверить подписчиков и включить RSS
 TRIGGER;VALUE=DATE-TIME:20261124T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-04-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261204
+SUMMARY:Дзен: заявка дороже — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/dekabr-zayavka-dorozhe.md\nПолная версия: https://ai-traffic-pro.ru/blog/dekabr-zayavka-dorozhe/\nОбложка: public/blog/dekabr-zayavka-dorozhe-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: Заявка дороже
+TRIGGER;VALUE=DATE-TIME:20261204T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-08-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261208
+SUMMARY:Дзен: четыре цифры — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/chetire-cifry.md\nПолная версия: https://ai-traffic-pro.ru/blog/chetire-cifry/\nОбложка: public/blog/chetire-cifry-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: Четыре цифры
+TRIGGER;VALUE=DATE-TIME:20261208T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-11-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261211
+SUMMARY:Дзен: бюджет на 2027 — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/budget-2027.md\nПолная версия: https://ai-traffic-pro.ru/blog/budget-2027/\nОбложка: public/blog/budget-2027-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: Бюджет на 2027
+TRIGGER;VALUE=DATE-TIME:20261211T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-15-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261215
+SUMMARY:Дзен: ИИ-поиски — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/ai-poiski.md\nПолная версия: https://ai-traffic-pro.ru/blog/ai-poiski/\nОбложка: public/blog/ai-poiski-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: ИИ-поиски
+TRIGGER;VALUE=DATE-TIME:20261215T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-22-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261222
+SUMMARY:Дзен: что мы не обещаем — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/ne-obyedaem.md\nПолная версия: https://ai-traffic-pro.ru/blog/ne-obyedaem/\nОбложка: public/blog/ne-obyedaem-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: Не обещаем
+TRIGGER;VALUE=DATE-TIME:20261222T070000Z
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:dzen-2026-12-29-new@ai-traffic-pro.ru
+DTSTAMP:20261202T090000Z
+DTSTART;VALUE=DATE:20261229
+SUMMARY:Дзен: отключить на праздники — опубликовать (текст пишется)
+DESCRIPTION:Текст: docs/distribution/dzen/prazdniki.md\nПолная версия: https://ai-traffic-pro.ru/blog/prazdniki/\nОбложка: public/blog/prazdniki-cover.png
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Дзен: Праздники
+TRIGGER;VALUE=DATE-TIME:20261229T070000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR
