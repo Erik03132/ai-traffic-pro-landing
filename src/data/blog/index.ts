@@ -22,8 +22,10 @@ import { skolkoKlikovDayutAiOtvety } from './skolko-klikov-dayut-ai-otvety';
 import { zamerVidimosti } from './zamer-vidimosti-v-neyrosetyah';
 import { geoOptimizaciyaChtoEto } from './geo-optimizaciya-chto-eto';
 import { dekabrZayavkaDorozhe } from './dekabr-zayavka-dorozhe';
+import { chetireCifry } from './chetire-cifry';
 
 export const ARTICLES: Article[] = [
+  chetireCifry,
   dekabrZayavkaDorozhe,
   kakVybratKanal,
   kakSostavitBrif,

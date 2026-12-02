@@ -154,7 +154,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-04-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261204
-SUMMARY:Дзен: заявка дороже — опубликовать (текст пишется)
+SUMMARY:Дзен: заявка дороже — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/dekabr-zayavka-dorozhe.md\nПолная версия: https://ai-traffic-pro.ru/blog/dekabr-zayavka-dorozhe/\nОбложка: public/blog/dekabr-zayavka-dorozhe-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -168,7 +168,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-08-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261208
-SUMMARY:Дзен: четыре цифры — опубликовать (текст пишется)
+SUMMARY:Дзен: четыре цифры — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/chetire-cifry.md\nПолная версия: https://ai-traffic-pro.ru/blog/chetire-cifry/\nОбложка: public/blog/chetire-cifry-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -182,7 +182,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-11-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261211
-SUMMARY:Дзен: бюджет на 2027 — опубликовать (текст пишется)
+SUMMARY:Дзен: бюджет на 2027 — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/budget-2027.md\nПолная версия: https://ai-traffic-pro.ru/blog/budget-2027/\nОбложка: public/blog/budget-2027-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -196,7 +196,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-15-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261215
-SUMMARY:Дзен: ИИ-поиски — опубликовать (текст пишется)
+SUMMARY:Дзен: ИИ-поиски — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/ai-poiski.md\nПолная версия: https://ai-traffic-pro.ru/blog/ai-poiski/\nОбложка: public/blog/ai-poiski-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -210,7 +210,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-22-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261222
-SUMMARY:Дзен: что мы не обещаем — опубликовать (текст пишется)
+SUMMARY:Дзен: что мы не обещаем — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/ne-obyedaem.md\nПолная версия: https://ai-traffic-pro.ru/blog/ne-obyedaem/\nОбложка: public/blog/ne-obyedaem-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -224,7 +224,7 @@ BEGIN:VEVENT
 UID:dzen-2026-12-29-new@ai-traffic-pro.ru
 DTSTAMP:20261202T090000Z
 DTSTART;VALUE=DATE:20261229
-SUMMARY:Дзен: отключить на праздники — опубликовать (текст пишется)
+SUMMARY:Дзен: отключить на праздники — опубликовать
 DESCRIPTION:Текст: docs/distribution/dzen/prazdniki.md\nПолная версия: https://ai-traffic-pro.ru/blog/prazdniki/\nОбложка: public/blog/prazdniki-cover.png
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -385,6 +385,30 @@
    "url": null,
    "error": null,
    "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 04.12 10:00; обложка public/blog/dekabr-zayavka-dorozhe-cover.jpg"
+  },
+  {
+   "id": "chetire-cifry:post-1:telegram",
+   "slug": "chetire-cifry",
+   "post": "post-1",
+   "channel": "telegram",
+   "status": "queued",
+   "plannedAt": "2026-12-08",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; 937 знаков с подставленным {{link}}"
+  },
+  {
+   "id": "chetire-cifry:post-2:vk",
+   "slug": "chetire-cifry",
+   "post": "post-2",
+   "channel": "vk",
+   "status": "queued",
+   "plannedAt": "2026-12-08",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 08.12 10:00"
   }
  ]
 }
