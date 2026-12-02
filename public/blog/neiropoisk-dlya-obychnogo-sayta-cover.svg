@@ -2,7 +2,7 @@
   <defs>
     <style>
       .wm { font: 700 26px 'Arial', 'Helvetica Neue', sans-serif; letter-spacing: 6px; fill: #16161a; }
-      .t  { font: 800 128px 'Arial', 'Helvetica Neue', sans-serif; fill: #16161a; }
+      .t  { font: 800 94px 'Arial', 'Helvetica Neue', sans-serif; fill: #16161a; }
       .s  { font: 500 40px 'Arial', 'Helvetica Neue', sans-serif; fill: #16161a; }
       .d  { font: 400 30px 'Arial', 'Helvetica Neue', sans-serif; fill: #8a8a8f; }
       .n  { font: 800 210px 'Arial', 'Helvetica Neue', sans-serif; fill: #ffffff; }
@@ -14,7 +14,7 @@
   <rect x="0" y="418" width="856" height="12" fill="#fa560a"/>
   <rect x="856" y="418" width="344" height="12" fill="#ffffff"/>
   <text x="72" y="92" class="wm">AI-TRAFFIC PRO</text>
-  <text x="72" y="360" class="t">НЕЙРОПОИСК</text>
+  <text x="72" y="368" class="t">НЕЙРОПОИСК</text>
   <text x="72" y="500" class="s">что мы попробовали за полгода</text>
   <text x="72" y="552" class="s">и что показали цифры</text>
   <text x="72" y="600" class="d">ai-traffic-pro.ru</text>
