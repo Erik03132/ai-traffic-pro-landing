@@ -23,8 +23,10 @@ import { zamerVidimosti } from './zamer-vidimosti-v-neyrosetyah';
 import { geoOptimizaciyaChtoEto } from './geo-optimizaciya-chto-eto';
 import { dekabrZayavkaDorozhe } from './dekabr-zayavka-dorozhe';
 import { chetireCifry } from './chetire-cifry';
+import { budget2027 } from './budget-2027';
 
 export const ARTICLES: Article[] = [
+  budget2027,
   chetireCifry,
   dekabrZayavkaDorozhe,
   kakVybratKanal,

@@ -409,6 +409,30 @@
    "url": null,
    "error": null,
    "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 08.12 10:00"
+  },
+  {
+   "id": "budget-2027:post-1:telegram",
+   "slug": "budget-2027",
+   "post": "post-1",
+   "channel": "telegram",
+   "status": "queued",
+   "plannedAt": "2026-12-11",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; 747 знаков с подставленным {{link}}"
+  },
+  {
+   "id": "budget-2027:post-2:vk",
+   "slug": "budget-2027",
+   "post": "post-2",
+   "channel": "vk",
+   "status": "queued",
+   "plannedAt": "2026-12-11",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 11.12 10:00"
   }
  ]
 }
