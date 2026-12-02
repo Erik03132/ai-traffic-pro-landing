@@ -207,7 +207,8 @@
    "plannedAt": "2026-12-03",
    "messageId": null,
    "url": null,
-   "error": null
+   "error": null,
+   "note": "запланирован в VK: 03.12 10:00 (отложенные) (02.12.2026)"
   },
   {
    "id": "voronka-prodazh-kak-postroit:post-2:vk",
@@ -218,7 +219,8 @@
    "plannedAt": "2026-12-06",
    "messageId": null,
    "url": null,
-   "error": null
+   "error": null,
+   "note": "запланирован в VK: 06.12 10:00 (02.12.2026)"
   },
   {
    "id": "zayavki-teryayutsya:post-2:vk",
@@ -229,7 +231,8 @@
    "plannedAt": "2026-12-08",
    "messageId": null,
    "url": null,
-   "error": null
+   "error": null,
+   "note": "запланирован в VK: 08.12 12:00 — 10:00 занято chetire-cifry (02.12.2026)"
   },
   {
    "id": "skolko-klikov-dayut-ai-otvety:post-2:vk",
@@ -240,7 +243,8 @@
    "plannedAt": "2026-12-10",
    "messageId": null,
    "url": null,
-   "error": null
+   "error": null,
+   "note": "запланирован в VK: 10.12 10:00 (02.12.2026)"
   },
   {
    "id": "kak-vybrat-kanal-prodvizheniya:post-1:telegram",
@@ -384,7 +388,7 @@
    "messageId": null,
    "url": null,
    "error": null,
-   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 04.12 10:00; обложка public/blog/dekabr-zayavka-dorozhe-cover.jpg"
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 04.12 10:00; обложка public/blog/dekabr-zayavka-dorozhe-cover.jpg; запланирован в VK: 04.12 10:00 (02.12.2026)"
   },
   {
    "id": "chetire-cifry:post-1:telegram",
@@ -408,7 +412,7 @@
    "messageId": null,
    "url": null,
    "error": null,
-   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 08.12 10:00"
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 08.12 10:00; запланирован в VK: 08.12 10:00 (02.12.2026)"
   },
   {
    "id": "budget-2027:post-1:telegram",
@@ -432,7 +436,7 @@
    "messageId": null,
    "url": null,
    "error": null,
-   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 11.12 10:00"
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 11.12 10:00; запланирован в VK: 11.12 10:00 (02.12.2026)"
   },
   {
    "id": "ai-poiski-citiruyut:post-1:telegram",
@@ -480,7 +484,7 @@
    "messageId": null,
    "url": null,
    "error": null,
-   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 22.12 10:00"
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 22.12 10:00; запланирован в VK: 22.12 10:00 (02.12.2026)"
   },
   {
    "id": "prazdniki-otklyuchit:post-1:telegram",
@@ -504,7 +508,7 @@
    "messageId": null,
    "url": null,
    "error": null,
-   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 29.12 10:00"
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 29.12 10:00; запланирован в VK: 29.12 10:00 (02.12.2026)"
   }
  ]
 }

@@ -3,6 +3,14 @@
 Собрано 18.11.2026. 11 текстов по 550–750 знаков (90–120 слов) + обложки из общего
 пакета. Публикация — после создания сообщества и входа в VK.
 
+## Статус 02.12.2026: декабрьские посты в отложенных
+
+02.12.2026 запланированы через веб-интерфейс VK (отложенные записи сообщества,
+club243475051), публикация 10:00 МСК: 03.12 медиаплан, 04.12 заявка дороже,
+06.12 воронка, 08.12 четыре цифры (10:00) и заявки теряются (12:00 — 10:00 занято),
+10.12 AI-клики, 11.12 бюджет-2027, 22.12 «что не обещаем», 29.12 праздники.
+Проверено: счётчик «Отложенные посты 9» и даты в списке отложенных.
+
 ## Формат
 
 - Текст: один абзац-крючок, 3–6 коротких абзацев, ссылка на полную статью в конце,
@@ -27,11 +35,11 @@
 | 6 | 28.11 ⏳ | Выбор канала: три проверки | `kak-vybrat-kanal-prodvizheniya.md` | `public/blog/kak-vybrat-kanal-prodvizheniya-cover.png` |
 | 7 | 30.11 ⏳ | Контент-план за вечер | `kontent-plan-dlya-sotssetey.md` | `public/blog/kontent-plan-dlya-sotssetey-cover.png` |
 | 8 | 01.12 · | Лендинг или сайт | `lending-ili-sayt.md` | `public/blog/lending-ili-sayt-cover.png` |
-| 9 | 03.12 · | Медиаплан и контент-план | `mediaplan-i-kontent-plan-raznica.md` | `public/blog/mediaplan-i-kontent-plan-raznica-cover.png` |
-| 10 | 06.12 · | Воронка продаж | `voronka-prodazh-kak-postroit.md` | `public/blog/voronka-prodazh-kak-postroit-cover.png` |
-| 11 | 08.12 · | Заявки теряются | `zayavki-teryayutsya.md` | `public/blog/zayavki-teryayutsya-cover.png` |
+| 9 | 03.12 ⏳ | Медиаплан и контент-план | `mediaplan-i-kontent-plan-raznica.md` | `public/blog/mediaplan-i-kontent-plan-raznica-cover.png` |
+| 10 | 06.12 ⏳ | Воронка продаж | `voronka-prodazh-kak-postroit.md` | `public/blog/voronka-prodazh-kak-postroit-cover.png` |
+| 11 | 08.12 ⏳ | Заявки теряются | `zayavki-teryayutsya.md` | `public/blog/zayavki-teryayutsya-cover.png` |
 
-Вне очереди: `skolko-klikov-dayut-ai-otvety.md` — новостной пост про 0,9% против 58% (план 10.12 ·).
+Вне очереди: `skolko-klikov-dayut-ai-otvety.md` — новостной пост про 0,9% против 58% (план 10.12 ⏳).
 
 Также вне очереди: `zamer-vidimosti-v-neyrosetyah.md` — по решению владельца
 25.11.2026 ставим на 26.11 10:00 вместе с «Брифом», не ждём модератора Хабра.
