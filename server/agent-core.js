@@ -175,17 +175,25 @@ export const SERVICE_LABELS = {
   landing: 'Сайт или лендинг под ключ',
   ecommerce: 'E-commerce: интернет-магазин и маркетплейсы',
   crm: 'CRM и автоматизация маркетинга',
+  // Услуги AI Bureau (ai-bureau.online).
+  'ai-audit': 'Первичный аудит и карта ROI',
+  'ai-agents': 'Автономные ИИ-сотрудники',
+  rag: 'Поиск и ответы по данным',
+  'document-automation': 'OCR + RAG для договоров',
+  chatbots: 'Боты от заявки до продажи',
+  'private-models': 'Локальные модели в контуре',
 };
 
 /**
  * Текст заявки для Telegram.
- * @param {{name?:string, contact?:string, service?:string, business?:string, comment?:string, source?:string, utmSource?:string, utmCampaign?:string, utmContent?:string}} lead
+ * @param {{name?:string, contact?:string, service?:string, business?:string, comment?:string, source?:string, site?:string, utmSource?:string, utmCampaign?:string, utmContent?:string}} lead
  * @returns {string}
  */
 export function formatLeadMessage(lead) {
   const serviceLabel = SERVICE_LABELS[lead.service] || lead.service || '—';
+  const siteLabel = lead.site === 'ai-bureau.online' ? 'AI Bureau' : 'AI-Traffic PRO';
   const lines = [
-    '🎯 <b>Новая заявка с сайта AI-Traffic PRO</b>',
+    `🎯 <b>Новая заявка с сайта ${siteLabel}</b>`,
     '',
     `👤 <b>Имя:</b> ${escapeHtml(lead.name || '—')}`,
     `📞 <b>Контакт:</b> ${escapeHtml(lead.contact || '—')}`,
@@ -242,6 +250,9 @@ export function validateLead(payload) {
   const source = String(payload.source || '')
     .trim()
     .slice(0, 200);
+  const site = String(payload.site || '')
+    .trim()
+    .slice(0, 100);
   // UTM-метки: только буквы, цифры, `-`, `_`, `.` — этого хватает для
   // utm_source/utm_campaign/utm_content и не даёт протащить разметку в
   // сообщение Telegram или в выгрузку лидов.
@@ -261,7 +272,7 @@ export function validateLead(payload) {
   return {
     ok: errors.length === 0,
     errors,
-    lead: { name, contact, service, business, comment, source, utmSource, utmCampaign, utmContent },
+    lead: { name, contact, service, business, comment, source, site, utmSource, utmCampaign, utmContent },
   };
 }
 

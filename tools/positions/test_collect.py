@@ -131,3 +131,21 @@ class HostNotLoadedTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FetchQueriesLimitTest(unittest.TestCase):
+    def test_default_limit_within_webmaster_max(self):
+        calls = []
+        original = collect.api_get
+
+        def fake_api_get(token, base, params):
+            calls.append(params)
+            return {"queries": [], "count": 0}
+
+        collect.api_get = fake_api_get
+        try:
+            collect.fetch_queries("token", 1, "host", "2026-12-01", "2026-12-01")
+        finally:
+            collect.api_get = original
+        self.assertTrue(calls)
+        self.assertLessEqual(calls[0]["limit"], 500)

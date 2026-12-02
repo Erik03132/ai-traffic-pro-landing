@@ -137,7 +137,7 @@ def resolve_host(token: str, host: str) -> tuple[int, str]:
 
 
 def fetch_queries(token: str, uid: int, host_id: str,
-                  date_from: str, date_to: str, limit: int = 5000) -> list[dict]:
+                  date_from: str, date_to: str, limit: int = 500) -> list[dict]:
     base = f"/v4/user/{uid}/hosts/{host_id}/search-queries/popular"
     collected: list[dict] = []
     total = None

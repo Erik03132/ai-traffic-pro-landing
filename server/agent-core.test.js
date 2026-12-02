@@ -323,3 +323,32 @@ test('SYSTEM_PROMPT: запрещает допрос и списки этапо�
   assert.match(SYSTEM_PROMPT, /Не проси описание компании/i);
   assert.match(SYSTEM_PROMPT, /Не перечисляй этапы работ/i);
 });
+
+
+test('formatLeadMessage: сайт AI Bureau помечается в заголовке', () => {
+  const text = formatLeadMessage({
+    name: 'Иван', contact: '+7999', service: 'ai-audit', site: 'ai-bureau.online',
+  });
+  assert.match(text, /AI Bureau/);
+  assert.ok(!text.includes('AI-Traffic PRO'), 'заголовок должен различать сайты');
+});
+
+test('formatLeadMessage: без site остаётся AI-Traffic PRO', () => {
+  const text = formatLeadMessage({ name: 'Иван', contact: '+7999', service: 'seo' });
+  assert.match(text, /AI-Traffic PRO/);
+});
+
+
+test('validateLead: сохраняет site для различения сайтов', () => {
+  const result = validateLead({
+    name: 'Иван', contact: '+7999', service: 'ai-audit', consent: true,
+    site: 'ai-bureau.online',
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.lead.site, 'ai-bureau.online');
+});
+
+test('formatLeadMessage: подпись услуги AI Bureau расшифровывается', () => {
+  const text = formatLeadMessage({ name: 'Иван', contact: '+7999', service: 'ai-agents', site: 'ai-bureau.online' });
+  assert.match(text, /Автономные ИИ-сотрудники/);
+});
