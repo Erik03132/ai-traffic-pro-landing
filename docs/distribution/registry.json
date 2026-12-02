@@ -481,6 +481,30 @@
    "url": null,
    "error": null,
    "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 22.12 10:00"
+  },
+  {
+   "id": "prazdniki-otklyuchit:post-1:telegram",
+   "slug": "prazdniki-otklyuchit",
+   "post": "post-1",
+   "channel": "telegram",
+   "status": "queued",
+   "plannedAt": "2026-12-29",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; 737 знаков с подставленным {{link}}"
+  },
+  {
+   "id": "prazdniki-otklyuchit:post-2:vk",
+   "slug": "prazdniki-otklyuchit",
+   "post": "post-2",
+   "channel": "vk",
+   "status": "queued",
+   "plannedAt": "2026-12-29",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 29.12 10:00"
   }
  ]
 }

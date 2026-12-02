@@ -26,8 +26,10 @@ import { chetireCifry } from './chetire-cifry';
 import { budget2027 } from './budget-2027';
 import { aiPoiskiCitiruyut } from './ai-poiski-citiruyut';
 import { chtoNeObeschaem } from './chto-ne-obeschaem';
+import { prazdnikiOtklyuchit } from './prazdniki-otklyuchit';
 
 export const ARTICLES: Article[] = [
+  prazdnikiOtklyuchit,
   chtoNeObeschaem,
   aiPoiskiCitiruyut,
   budget2027,
