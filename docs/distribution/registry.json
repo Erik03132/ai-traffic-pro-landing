@@ -457,6 +457,30 @@
    "url": null,
    "error": null,
    "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 15.12 10:00"
+  },
+  {
+   "id": "chto-ne-obeschaem:post-1:telegram",
+   "slug": "chto-ne-obeschaem",
+   "post": "post-1",
+   "channel": "telegram",
+   "status": "queued",
+   "plannedAt": "2026-12-22",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; 746 знаков с подставленным {{link}}"
+  },
+  {
+   "id": "chto-ne-obeschaem:post-2:vk",
+   "slug": "chto-ne-obeschaem",
+   "post": "post-2",
+   "channel": "vk",
+   "status": "queued",
+   "plannedAt": "2026-12-22",
+   "messageId": null,
+   "url": null,
+   "error": null,
+   "note": "написан 02.12.2026, lint чист; ставить в «Запланировать» VK на 22.12 10:00"
   }
  ]
 }
