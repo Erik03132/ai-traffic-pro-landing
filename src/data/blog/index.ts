@@ -24,8 +24,10 @@ import { geoOptimizaciyaChtoEto } from './geo-optimizaciya-chto-eto';
 import { dekabrZayavkaDorozhe } from './dekabr-zayavka-dorozhe';
 import { chetireCifry } from './chetire-cifry';
 import { budget2027 } from './budget-2027';
+import { aiPoiskiCitiruyut } from './ai-poiski-citiruyut';
 
 export const ARTICLES: Article[] = [
+  aiPoiskiCitiruyut,
   budget2027,
   chetireCifry,
   dekabrZayavkaDorozhe,
