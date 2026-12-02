@@ -1,0 +1,1 @@
+{"success":false,"code":"THIRD_PARTY_DATA_TERMS_REQUIRED","error":"An organization admin must accept the particle provider's terms (version B-1.0.0) before this request can run. Accept them at https://www.firecrawl.dev/app/alexandria/particle","requiresAction":{"type":"accept_terms","terms":"particle","version":"B-1.0.0","url":"https://www.firecrawl.dev/app/alexandria/particle"}}
