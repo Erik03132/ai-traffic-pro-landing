@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Нейропоиск для обычного сайта: что мы попробовали и что показали цифры">
+  <defs>
+    <style>
+      .wm { font: 700 26px 'Arial', 'Helvetica Neue', sans-serif; letter-spacing: 6px; fill: #16161a; }
+      .t  { font: 800 128px 'Arial', 'Helvetica Neue', sans-serif; fill: #16161a; }
+      .s  { font: 500 40px 'Arial', 'Helvetica Neue', sans-serif; fill: #16161a; }
+      .d  { font: 400 30px 'Arial', 'Helvetica Neue', sans-serif; fill: #8a8a8f; }
+      .n  { font: 800 210px 'Arial', 'Helvetica Neue', sans-serif; fill: #ffffff; }
+      .nl { font: 700 32px 'Arial', 'Helvetica Neue', sans-serif; letter-spacing: 5px; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#f0eeea"/>
+  <rect x="856" width="344" height="630" fill="#fa560a"/>
+  <rect x="0" y="418" width="856" height="12" fill="#fa560a"/>
+  <rect x="856" y="418" width="344" height="12" fill="#ffffff"/>
+  <text x="72" y="92" class="wm">AI-TRAFFIC PRO</text>
+  <text x="72" y="360" class="t">НЕЙРОПОИСК</text>
+  <text x="72" y="500" class="s">что мы попробовали за полгода</text>
+  <text x="72" y="552" class="s">и что показали цифры</text>
+  <text x="72" y="600" class="d">ai-traffic-pro.ru</text>
+  <text x="1028" y="370" text-anchor="middle" class="n">0</text>
+  <text x="1028" y="510" text-anchor="middle" class="nl">ПЕРЕХОДОВ</text>
+</svg>

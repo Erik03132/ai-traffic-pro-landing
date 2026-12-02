@@ -27,8 +27,10 @@ import { budget2027 } from './budget-2027';
 import { aiPoiskiCitiruyut } from './ai-poiski-citiruyut';
 import { chtoNeObeschaem } from './chto-ne-obeschaem';
 import { prazdnikiOtklyuchit } from './prazdniki-otklyuchit';
+import { neiropoiskDlyaObychnogoSayta } from './neiropoisk-dlya-obychnogo-sayta';
 
 export const ARTICLES: Article[] = [
+  neiropoiskDlyaObychnogoSayta,
   prazdnikiOtklyuchit,
   chtoNeObeschaem,
   aiPoiskiCitiruyut,
