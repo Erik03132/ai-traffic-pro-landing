@@ -630,6 +630,73 @@ async function rememberRef(env, kv, from, label) {
   return { first: !seen, record };
 }
 
+/** Префикс KV для комментариев из обсуждений канала. */
+const CMT_PREFIX = 'cmt:';
+
+/**
+ * Комментарий в обсуждении канала → KV.
+ *
+ * Зачем: getUpdates у бота недоступен — активен вебхук кнопок публикации
+ * (Telegram отвечает 409 Conflict), а читать комментарии надо. Обсуждение
+ * канала — обычная группа: апдейт и так приходит в вебхук, тут мы только
+ * сохраняем его для скрипта мониторинга (GET /api/tg/comments). Свои посты
+ * бота и служебный аккаунт Telegram (777000) комментариями не считаем.
+ */
+async function rememberComment(env, kv, update) {
+  const msg = update.message;
+  if (!kv || !msg) return;
+  const chat = msg.chat || {};
+  const from = msg.from || {};
+  if (chat.type !== 'group' && chat.type !== 'supergroup') return;
+  if (from.is_bot || from.id === 777000) return;
+  const text = String(msg.text || msg.caption || '').trim();
+  if (!text) return;
+
+  const key = `${CMT_PREFIX}${String(update.update_id ?? 0).padStart(12, '0')}`;
+  await kv.put(
+    key,
+    JSON.stringify({
+      update_id: update.update_id ?? null,
+      ts: new Date().toISOString(),
+      chat: { id: chat.id, title: chat.title ?? null, username: chat.username ?? null },
+      from: { id: from.id, username: from.username ?? null, first_name: from.first_name ?? null },
+      text: text.slice(0, 3000),
+    }),
+    { expirationTtl: 60 * 60 * 24 * 7 },
+  );
+}
+
+/**
+ * GET /api/tg/comments?since=<update_id> — комментарии обсуждений канала.
+ *
+ * Хранилище заполняет вебхук (rememberComment). Отдаём записи с update_id
+ * больше `since` (без параметра — все), до 100 штук, по возрастанию.
+ * Запись живёт в KV 7 дней, дедупликация — на клиенте по update_id.
+ */
+async function handleTgComments(request, env, kv) {
+  if (!publishAuthorized(request, env)) {
+    return json({ error: 'unauthorized' }, request, env, 401);
+  }
+  if (!kv) return json({ error: 'KV недоступен' }, request, env, 500);
+
+  const since = Number(new URL(request.url).searchParams.get('since')) || 0;
+  const comments = [];
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: CMT_PREFIX, cursor });
+    for (const key of page.keys || []) {
+      const raw = await kv.get(key.name);
+      if (!raw) continue;
+      const record = JSON.parse(raw);
+      if ((record.update_id ?? 0) > since) comments.push(record);
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+
+  comments.sort((a, b) => (a.update_id ?? 0) - (b.update_id ?? 0));
+  return json({ ok: true, comments: comments.slice(0, 100) }, request, env);
+}
+
 /**
  * Сообщения боту: `/start` с меткой и вопросы клиента.
  *
@@ -811,6 +878,8 @@ async function handleTgWebhook(request, env, kv) {
     }
   }
 
+  await rememberComment(env, kv, update);
+
   if (update.message) {
     await handleTgMessage(env, kv, update.message);
     return json({ ok: true }, request, env);
@@ -976,29 +1045,72 @@ async function handleTgInit(request, env) {
   const meRes = await tgCall(env, 'getMe');
   const botId = meRes.result?.id;
 
-  // Права в канале проверяем сразу: без «Публикация сообщений» кнопка
+  // Права в каналах проверяем сразу: без «Публикация сообщений» кнопка
   // «Опубликовать» будет падать, и лучше узнать это до первого поста.
-  let channel = null;
-  if (env.TELEGRAM_CHANNEL_ID) {
-    const chatRes = await tgCall(env, 'getChat', { chat_id: env.TELEGRAM_CHANNEL_ID });
+  // Список каналов можно передать параметром (?channels=@a,@b) — у бота
+  // два канала (traffic-pro и ai_bureau_max), мониторинг общий.
+  const channelsParam = new URL(request.url).searchParams.get('channels');
+  const channelIds = (channelsParam || env.TELEGRAM_CHANNEL_ID || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const channels = [];
+  for (const chatId of channelIds) {
+    const chatRes = await tgCall(env, 'getChat', { chat_id: chatId });
     const memberRes = botId
-      ? await tgCall(env, 'getChatMember', {
-          chat_id: env.TELEGRAM_CHANNEL_ID,
-          user_id: botId,
-        })
+      ? await tgCall(env, 'getChatMember', { chat_id: chatId, user_id: botId })
       : { ok: false, description: 'бот не определён' };
 
-    channel = {
+    const entry = {
+      id: chatId,
       title: chatRes.result?.title ?? null,
       chat_error: chatRes.ok ? null : chatRes.description,
       status: memberRes.result?.status ?? null,
       can_post_messages: Boolean(memberRes.result?.can_post_messages),
       rights_error: memberRes.ok ? null : memberRes.description,
     };
+
+    // Обсуждения канала: без привязанной группы комментарии невозможны,
+    // а без бота в ней (админ, не member — privacy mode) они не дойдут
+    // до вебхука. Проверяем сразу, чтобы владелец узнал причину молчания
+    // мониторинга до первого поста.
+    const linkedId = chatRes.result?.linked_chat_id;
+    if (linkedId) {
+      const linkedChat = await tgCall(env, 'getChat', { chat_id: linkedId });
+      const linkedMember = await tgCall(env, 'getChatMember', {
+        chat_id: linkedId,
+        user_id: botId,
+      });
+      entry.linked_chat = {
+        id: linkedId,
+        title: linkedChat.result?.title ?? null,
+        status: linkedMember.result?.status ?? null,
+        error: linkedMember.ok ? null : linkedMember.description,
+      };
+    } else {
+      entry.linked_chat = null;
+    }
+    channels.push(entry);
   }
 
   return json(
-    { webhook: hookRes, bot: meRes.result?.username ?? null, channel },
+    {
+      webhook: hookRes,
+      bot: meRes.result?.username ?? null,
+      channels,
+      // Совместимость со старым ответом: первый канал и его обсуждение.
+      channel: channels[0]
+        ? {
+            title: channels[0].title,
+            chat_error: channels[0].chat_error,
+            status: channels[0].status,
+            can_post_messages: channels[0].can_post_messages,
+            rights_error: channels[0].rights_error,
+          }
+        : null,
+      linked_chat: channels[0]?.linked_chat ?? null,
+    },
     request,
     env,
     hookRes.ok ? 200 : 502,
@@ -1487,6 +1599,14 @@ export default {
 
     if (request.method === 'GET' && pathname === '/api/tg/last') {
       return await handleTgLast(request, env, env.LEADS);
+    }
+
+    if (request.method === 'GET' && pathname === '/api/tg/comments') {
+      return await handleTgComments(request, env, env.LEADS);
+    }
+
+    if (request.method === 'GET' && pathname === '/api/tg/updates') {
+      return await handleTgUpdates(request, env);
     }
 
     if (request.method === 'GET' && pathname === '/api/chat/log') {

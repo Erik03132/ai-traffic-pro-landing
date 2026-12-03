@@ -519,6 +519,62 @@ test('GET /api/tg/last: отдаёт последнюю публикацию и 
   assert.equal(data.update.kind, 'callback_query');
 });
 
+/* ── Мониторинг комментариев: GET /api/tg/comments ────────────────────── */
+
+test('GET /api/tg/comments: без токена → 401', async () => {
+  const res = await call('/api/tg/comments', {}, botEnv());
+  assert.equal(res.status, 401);
+});
+
+test('webhook: сообщение в группе обсуждения сохраняется как комментарий', async () => {
+  const env = botEnv();
+  const update = tgMessage('Что входит в GEO-аудит?', { chatType: 'supergroup', userId: 999 });
+  update.update_id = 10;
+  update.message.chat = { id: -100123, type: 'supergroup', title: 'Обсуждение', username: 'aitrafficpro_ru' };
+
+  await call('/api/tg/webhook/', tgPost(update), env);
+
+  const keys = [...env.LEADS.store.keys()].filter((k) => k.startsWith('cmt:'));
+  assert.equal(keys.length, 1);
+  const record = JSON.parse(env.LEADS.store.get(keys[0]));
+  assert.equal(record.update_id, 10);
+  assert.equal(record.from.id, 999);
+  assert.match(record.text, /GEO/);
+});
+
+test('webhook: боты и личные сообщения комментариями не считаются', async () => {
+  const env = botEnv();
+  await call('/api/tg/webhook/', tgPost(tgMessage('Вопрос из лички')), env);
+
+  const botUpdate = tgMessage('ответ бота', { chatType: 'supergroup', userId: 888 });
+  botUpdate.update_id = 11;
+  botUpdate.message.from.is_bot = true;
+  botUpdate.message.chat = { id: -100123, type: 'supergroup', title: 'Обсуждение' };
+  await call('/api/tg/webhook/', tgPost(botUpdate), env);
+
+  const keys = [...env.LEADS.store.keys()].filter((k) => k.startsWith('cmt:'));
+  assert.equal(keys.length, 0);
+});
+
+test('GET /api/tg/comments: отдаёт записи с update_id больше since, по возрастанию', async () => {
+  const env = botEnv();
+  for (const id of [3, 5, 7]) {
+    const update = tgMessage(`вопрос ${id}`, { chatType: 'supergroup', userId: 100 + id });
+    update.update_id = id;
+    update.message.chat = { id: -100, type: 'supergroup', title: 'Обсуждение' };
+    await call('/api/tg/webhook/', tgPost(update), env);
+  }
+
+  const res = await call(
+    '/api/tg/comments?since=5',
+    { headers: { Authorization: 'Bearer report-token' } },
+    env,
+  );
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.deepEqual(data.comments.map((c) => c.update_id), [7]);
+});
+
 test('webhook: успешная публикация пишет pub:last и убирает черновик', async () => {
   const env = makeEnv({ token: 'test-token' });
   env.TELEGRAM_WEBHOOK_SECRET = 'hook-secret';
