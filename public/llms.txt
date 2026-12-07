@@ -220,6 +220,7 @@ ChatGPT, Perplexity). Отличие от SEO — в целевой площад
 Разборы по темам, которые чаще всего приходят в маркетинг. Все — с расчётами
 и примерами, без «успешных кейсов» с чужими цифрами.
 
+- Нейропоиск для обычного сайта: что мы попробовали за полгода — https://ai-traffic-pro.ru/blog/neiropoisk-dlya-obychnogo-sayta/
 - Сколько кликов дают ответы ИИ: 0,9% против 58% — почему замеры расходятся — https://ai-traffic-pro.ru/blog/skolko-klikov-dayut-ai-otvety/
 - CRM и ERP: в чём разница и что нужно вашему бизнесу — https://ai-traffic-pro.ru/blog/crm-i-erp-raznica/
 - GEO-продвижение: чек-лист из 14 пунктов, который мы прогнали по своему сайту — https://ai-traffic-pro.ru/blog/geo-prodvizhenie-checklist/
