@@ -75,6 +75,21 @@ def measure(text: str, size: int, tracking: int = TRACKING) -> int:
     return round((width + tracking * (len(text) - 1)) * 1.04)
 
 
+def num_size_for(number: str, *, base: int = 210, minimum: int = 64) -> int:
+    """Кегль цифры в терракотовом блоке: не шире блока.
+
+    Правило владельца 04.12.2026 (референс ai-poiski-citiruyut): если цифры
+    не влезают в блок, кегль режется на 30% (147 при базе 210) и дальше
+    уменьшается по 10 до фактического влезания в ~360 px ширины блока.
+    """
+    size = size_for(number, base=base, step=30, minimum=96)
+    if measure(number, size) > 340:
+        size = round(size * 0.7)
+    while size > minimum and measure(number, size) > 340:
+        size -= 10
+    return max(size, minimum)
+
+
 def fit_word(word: str) -> tuple[list[str], int, int]:
     """Кегль и разбивка крупного слова так, чтобы оно осталось на бежевом поле.
 
@@ -142,8 +157,13 @@ def build_svg(*, word: str, number: str, label: str, line1: str, line2: str) -> 
         "{{WORD_Y}}": str(word_y),
         "{{LINE1_SIZE}}": str(fit_line(line1)),
         "{{LINE2_SIZE}}": str(fit_line(line2)),
-        "{{NUM_SIZE}}": str(size_for(number, base=210, step=30, minimum=96)),
+        "{{NUM_SIZE}}": str(num_size_for(number)),
         "{{LABEL_SIZE}}": str(label_size),
+        # Утверждено владельцем 04.12.2026 (референс prazdniki-otklyuchit-cover):
+        # низ цифры — на базовой линии слова (одинаковый зазор до линии),
+        # подпись — под линией, зазор как у первой строки описания (39 px, y=494).
+        "{{NUM_Y}}": str(word_y),
+        "{{LABEL_Y}}": "494",
     }
     for key, value in values.items():
         template = template.replace(key, value)

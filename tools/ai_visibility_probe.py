@@ -39,6 +39,16 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://api.proxyapi.ru/openai/v1"
@@ -127,7 +137,7 @@ def ask(key: str, model: str, query: str, timeout: int) -> dict:
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with net.open_url(req, timeout=timeout) as r:
             data = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         return {"text": "", "citations": [], "error": f"HTTP {e.code}: {e.read().decode()[:200]}"}

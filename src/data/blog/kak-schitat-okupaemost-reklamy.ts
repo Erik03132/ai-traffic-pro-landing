@@ -11,7 +11,7 @@ export const kakSchitatOkupaemost: Article = {
   lead: 'Окупаемость рекламы считают не по клику и не по числу заявок, а по деньгам, которые остались после расходов. Четыре метрики закрывают вопрос: ROMI показывает отдачу на рекламный бюджет, ROI — на все вложения, CAC — сколько стоит клиент, LTV — сколько он приносит. Ниже формулы с расшифровкой, расчёт в рублях на конкретных числах, список нужных данных и порядок действий, если этих данных нет.',
   date: '2026-11-16',
   readingTime: 9,
-  image: '/blog/kak-schitat-okupaemost-reklamy.jpg',
+  image: '/blog/kak-schitat-okupaemost-reklamy-cover.png',
   tag: 'РЕКЛАМА',
   author: {
     name: IGOR_VASIN.name,

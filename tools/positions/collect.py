@@ -23,6 +23,16 @@ import urllib.parse
 import urllib.request
 from datetime import date as date_cls, datetime, timedelta, timezone
 from pathlib import Path
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 ROOT = Path(__file__).resolve().parents[2]
 API = "https://api.webmaster.yandex.net"
@@ -103,7 +113,7 @@ def api_get(token: str, path: str, params: dict | None = None) -> dict:
         headers={"Authorization": "OAuth " + token, "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with net.open_url(request, timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")

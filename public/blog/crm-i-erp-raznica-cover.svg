@@ -42,8 +42,8 @@
   <text x="74" y="500" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="400" fill="#3F3A34">в чём разница и что выбрать</text>
   <text x="74" y="545" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="400" fill="#3F3A34">и сколько стоит ошибка</text>
 
-  <text x="1010" y="330" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="210" font-weight="800" letter-spacing="-4" fill="#FFFFFF">8</text>
-  <text x="1010" y="384" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="6" fill="#FFFFFF">ПАРАМЕТРОВ</text>
+  <text x="1010" y="392" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="210" font-weight="800" letter-spacing="-4" fill="#FFFFFF">8</text>
+  <text x="1010" y="494" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="6" fill="#FFFFFF">ПАРАМЕТРОВ</text>
 
   <text x="74" y="588" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="1" fill="#6B6459">ai-traffic-pro.ru</text>
 </svg>
