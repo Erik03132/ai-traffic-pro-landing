@@ -274,7 +274,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
           </div>
           <a
             href={GEO_AUDIT_CALLOUT.href}
-            class="inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-stone-900 text-on-primary font-body-sm text-body-sm font-semibold hover:bg-stone-800 transition-colors duration-150"
+            class="inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1e2329] text-on-primary font-body-sm text-body-sm font-semibold hover:bg-[#2a3038] transition-colors duration-150"
           >
             {GEO_AUDIT_CALLOUT.cta} · {new Intl.NumberFormat('ru-RU').format(GEO_AUDIT_OFFER.price)} ₽
             <span class="material-symbols-outlined text-base align-middle">arrow_outward</span>
@@ -421,7 +421,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   {service.includes && service.includes.length > 0 && (
     <section id="includes" class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8">
           <div class="lg:col-span-4">
             <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
               [03.1 / СОСТАВ РАБОТ]
@@ -974,37 +974,32 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   {service.slug === 'landing' && service.launchChecks && (
     <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
-          <div class="lg:col-span-5">
-            <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
-              [03.7 / ПРОВЕРКА ПЕРЕД ЗАПУСКОМ]
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
-              Что проверяем&nbsp;<span class="accent-italic">до публикации</span>
-            </h2>
-            <p class="font-body-md text-body-md text-stone-700 leading-relaxed mt-3">
-              Страница не считается готовой, пока не пройден чек-лист: скорость, адаптив, доставка заявок, аналитика, индексация и доступность. Проверяем на живом домене до запуска рекламы.
-            </p>
-          </div>
-
-          <div class="lg:col-span-7">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              {service.launchChecks.map((c) => (
-                <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-8">
-                  <span class="material-symbols-outlined text-terracotta-600 text-2xl mb-4">
-                    {c.icon}
-                  </span>
-                  <h3 class="text-lg sm:text-xl font-medium text-stone-900 mb-2">
-                    {c.title}
-                  </h3>
-                  <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
-                    {c.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div class="mb-8">
+          <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+            [03.7 / ПРОВЕРКА ПЕРЕД ЗАПУСКОМ]
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
+            Что проверяем&nbsp;<span class="accent-italic">до публикации</span>
+          </h2>
+          <p class="font-body-md text-body-md text-stone-700 leading-relaxed mt-3 max-w-3xl">
+            Страница не считается готовой, пока не пройден чек-лист: скорость, адаптив, доставка заявок, аналитика, индексация и доступность. Проверяем на живом домене до запуска рекламы.
+          </p>
         </div>
+
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {service.launchChecks.map((c, i) => (
+            <li class="flex h-full flex-col rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="material-symbols-outlined text-terracotta-600 text-xl">{c.icon}</span>
+                <span class="font-mono-label text-mono-label text-terracotta-600">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-medium text-stone-900 mb-2">{c.title}</h3>
+              <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{c.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )}
@@ -1395,9 +1390,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
        следующий шаг разговора, а не рекламная вставка на каждой услуге. -->
   {
     (service.slug === 'seo' || service.slug === 'geo') && (
-      <section class="w-full border-t border-stone-200 bg-stone-900 text-white py-8 md:py-20" id="audit-cta">
+      <section class="w-full border-t border-stone-200 bg-[#1e2329] text-white py-8 md:py-20" id="audit-cta">
         <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-8">
               <span class="font-mono-label text-mono-label uppercase text-terracotta-400 tracking-widest font-semibold block mb-3">
                 [ПРОВЕРКА]

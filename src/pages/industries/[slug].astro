@@ -109,8 +109,8 @@ const ld = [
 
   <!-- Hero -->
   <section class="w-full border-b border-stone-200 bg-white">
-    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8">
           <span class="inline-flex items-center px-2.5 py-0.5 rounded border border-[#BFDBFE] bg-[#EFF6FF] text-terracotta-600 font-mono-label text-mono-label font-semibold tracking-wider uppercase mb-6">
             [ОТРАСЛЬ / {industry.badge}]
@@ -131,7 +131,7 @@ const ld = [
           <div class="mt-8 flex flex-wrap gap-3">
             <a
               href="#lead"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-stone-900 text-on-primary font-body-sm text-body-sm font-semibold hover:bg-stone-800 transition-all duration-150 text-center active:scale-[0.99]"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#1e2329] text-on-primary font-body-sm text-body-sm font-semibold hover:bg-[#2a3038] transition-all duration-150 text-center active:scale-[0.99]"
             >
               {industry.offer.cta}
               <span class="material-symbols-outlined text-base align-middle">arrow_outward</span>
@@ -143,6 +143,28 @@ const ld = [
               Что делаем
             </a>
           </div>
+
+          <!-- Короткие факты под CTA: заполняют левую колонку до карточки оффера. -->
+          <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-5">
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Стоимость
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">{fmtPrice(industry.offer.price)} ₽</dd>
+            </div>
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Срок
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">{industry.offer.days}</dd>
+            </div>
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Входит
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">{industry.offer.includes.length} пунктов</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="lg:col-span-4">
@@ -198,9 +220,9 @@ const ld = [
   </section>
 
   <!-- Три запроса -->
-  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [01 / ТРИ ЗАПРОСА]
         </span>
@@ -242,9 +264,9 @@ const ld = [
   </section>
 
   <!-- Почему не находят -->
-  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [02 / ПОЧЕМУ НЕ НАХОДЯТ]
         </span>
@@ -270,9 +292,9 @@ const ld = [
   </section>
 
   <!-- Что делаем -->
-  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28" id="works">
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16" id="works">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [03 / ЧТО ДЕЛАЕМ]
         </span>
@@ -298,7 +320,7 @@ const ld = [
   </section>
 
   <!-- Как выбирают поставщика -->
-  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
         <div class="lg:col-span-5">
@@ -359,9 +381,9 @@ const ld = [
   </section>
 
   <!-- Как работаем -->
-  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [05 / КАК РАБОТАЕМ]
         </span>
@@ -393,9 +415,9 @@ const ld = [
   </section>
 
   <!-- Что считаем -->
-  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [06 / ЧТО СЧИТАЕМ]
         </span>
@@ -481,7 +503,7 @@ const ld = [
 
   <!-- Материалы по теме -->
   {relatedArticles.length > 0 && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
           [08 / МАТЕРИАЛЫ]
@@ -523,10 +545,10 @@ const ld = [
   />
 
   <!-- Форма заявки -->
-  <section class="w-full border-t border-stone-200 bg-stone-100 py-8 md:py-28" id="lead">
+  <section class="w-full border-t border-stone-200 bg-stone-100 py-8 md:py-16" id="lead">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
       <div class="border border-stone-200 bg-white rounded-2xl p-4 sm:p-8 md:p-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
             <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
               [10 / ЗАЯВКА]
