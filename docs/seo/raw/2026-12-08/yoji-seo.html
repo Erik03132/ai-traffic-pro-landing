@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#013ad1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png?v=60" />
+    <link rel="apple-touch-icon" href="../assets/img/favicon-180.png?v=60" />
+    <!-- Соединение с аналитикой прогреваем заранее (только DNS+TLS, без данных и cookie) -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://mc.yandex.ru" crossorigin />
+    <!-- Аналитика: GA4 + Яндекс.Метрика. На русской версии грузится сразу (152-ФЗ, модель opt-out),
+         на /en/ /de/ /tr/ — только после согласия (GDPR). Чтобы вернуть согласие для RU: YOJI_RU_OPTOUT = false. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      var YOJI_RU_OPTOUT = true;
+      window.YOJI_loadAnalytics = function () {
+        if (window.__yojiAnalytics) return; window.__yojiAnalytics = true;
+        var g = document.createElement('script'); g.async = 1;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-XNLZ4F7BZD';
+        document.head.appendChild(g);
+        gtag('js', new Date());
+        gtag('config', 'G-XNLZ4F7BZD', { page_lang: window.YOJI_pageLang, page_kind: window.YOJI_pageKind });
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<e.scripts.length;j++){if(e.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=110230283','ym');
+        ym(110230283, 'init', { ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true });
+        ym(110230283, 'params', { lang: window.YOJI_pageLang, kind: window.YOJI_pageKind });
+      };
+      (function () {
+        var p = location.pathname;
+        window.YOJI_pageLang = /^\/(en|de|tr)\//.test(p) ? p.split('/')[1] : 'ru';
+        window.YOJI_pageKind = /\/blog\//.test(p) ? 'blog' : (p === '/' || /^\/(en|de|tr)\/$/.test(p)) ? 'home' : 'service';
+        // Единая функция цели: одинаково шлёт в GA4 и Метрику
+        window.YOJI_goal = function (name, params) {
+          try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+          try { if (window.ym) ym(110230283, 'reachGoal', name, params || {}); } catch (e) {}
+        };
+        // Клики по прямым каналам связи — на всех страницах, без правки разметки
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a) return;
+          var h = a.getAttribute('href') || '';
+          var g = h.indexOf('t.me/') > -1 ? 'contact_telegram'
+                : h.indexOf('wa.me/') > -1 ? 'contact_whatsapp'
+                : h.indexOf('tel:') === 0 ? 'contact_phone'
+                : h.indexOf('mailto:') === 0 ? 'contact_email' : null;
+          if (g) window.YOJI_goal(g, { page_kind: window.YOJI_pageKind, page_lang: window.YOJI_pageLang });
+        }, true);
+        var consent = null;
+        try { consent = localStorage.getItem('yoji_consent'); } catch (e) {}
+        if (consent === 'granted') { window.YOJI_loadAnalytics(); }
+        else if (YOJI_RU_OPTOUT && window.YOJI_pageLang === 'ru' && consent !== 'denied') { window.YOJI_loadAnalytics(); }
+      })();
+    </script>
+    <title>Цены на SEO-продвижение сайта в 2026: стоимость в месяц | yoji studio</title>
+    <meta name="description" content="Цены на SEO-продвижение в 2026: от 40 000 до 150 000 ₽ в месяц по прайсам агентств, калькулятор, из чего складывается стоимость и когда SEO окупается." />
+    <link rel="canonical" href="https://yoji-studio.com/seo-stoimost/" />
+    <link rel="alternate" hreflang="ru" href="https://yoji-studio.com/seo-stoimost/" />
+    <link rel="alternate" hreflang="en" href="https://yoji-studio.com/en/seo-pricing/" />
+    <link rel="alternate" hreflang="de" href="https://yoji-studio.com/de/seo-kosten/" />
+    <link rel="alternate" hreflang="tr" href="https://yoji-studio.com/tr/seo-fiyatlari/" />
+    <link rel="alternate" hreflang="x-default" href="https://yoji-studio.com/seo-stoimost/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="yoji studio" />
+    <meta property="og:title" content="Стоимость SEO-продвижения в 2026: цены агентств в рублях" />
+    <meta property="og:description" content="Реальные цены на SEO в 2026, от чего зависит стоимость, расчёт окупаемости и почему дешёвое продвижение опасно для сайта." />
+    <meta property="og:url" content="https://yoji-studio.com/seo-stoimost/" />
+    <meta property="og:image" content="https://yoji-studio.com/assets/img/og-cover.png" />
+    <meta property="og:locale" content="ru_RU" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://yoji-studio.com/"}, {"@type": "ListItem", "position": 2, "name": "Сколько стоит SEO", "item": "https://yoji-studio.com/seo-stoimost/"}]}, {"@type": "FAQPage", "inLanguage": "ru", "mainEntity": [{"@type": "Question", "name": "Сколько стоит SEO-продвижение в агентствах из топа?", "acceptedAnswer": {"@type": "Answer", "text": "В 12 агентствах, которые мы проверили 26 октября 2026 года, стартовые цены – от 35 000 ₽ в месяц (Яльстудио, Siteclinic) до 150 000 ₽ (Rush Agency); у семи из двенадцати вход стоит 35 000–80 000 ₽. Продвижение по Москве, всей России и интернет-магазинов обычно начинается от 95 000–150 000 ₽ в месяц."}}, {"@type": "Question", "name": "Какая средняя стоимость SEO-продвижения?", "acceptedAnswer": {"@type": "Answer", "text": "Единой средней цены нет. По опубликованным прайсам агентств из топа Яндекса на октябрь 2026: 40 000–55 000 ₽ в месяц для сайта, который работает в одном регионе, 65 000–98 000 ₽ у среднего агентства и для крупных городов, от 110 000–150 000 ₽ для конкурентных ниш и продвижения по всей России."}}, {"@type": "Question", "name": "Почему цены на SEO у агентств отличаются в разы?", "acceptedAnswer": {"@type": "Answer", "text": "Под одной ценой продают разный объём работ. Сравнивайте не сумму, а состав: технические правки, новые страницы, тексты, коммерческие факторы, аналитику заявок и то, у кого остаются доступы. Дешёвое предложение обычно экономит именно на страницах и аналитике."}}, {"@type": "Question", "name": "Сколько стоит SEO-продвижение в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "По опубликованным прайсам агентств из топ-10 Яндекса (октябрь 2026): абонентское SEO-продвижение у региональных и небольших агентств — от 40–55 тысяч рублей в месяц, в среднем сегменте — 65–98 тысяч, у крупных агентств — от 110–150 тысяч рублей в месяц и выше. Свою стоимость мы называем после бесплатного разбора вашего сайта. Сколько стоит продвижение сайта в Москве?По опубликованным прайсам агентств из топа Яндекса, продвижение в крупных городах, включая Москву, обычно стоит 65 000–98 000 ₽ в месяц, в конкурентных нишах — от 110 000–150 000 ₽, а сайт в одном небольшом регионе — от 40 000 ₽. Разница — в конкуренции: в Москве в топе стоят сайты, которые вкладываются в SEO годами."}}, {"@type": "Question", "name": "Что выгоднее: оплата за позиции или за трафик?", "acceptedAnswer": {"@type": "Answer", "text": "Позиции легко показать по редким запросам, которые никто не ищет, поэтому оплата за них выгодна прежде всего подрядчику. Трафик честнее, но и он не равен заявкам. Ближе всего к интересу бизнеса — оплата, привязанная к заявкам, при общей аналитике."}}, {"@type": "Question", "name": "От чего зависит цена?", "acceptedAnswer": {"@type": "Answer", "text": "От конкурентности ниши, региона, технического состояния сайта, объёма семантики, количества языков и модели оплаты."}}, {"@type": "Question", "name": "Когда окупится вложение?", "acceptedAnswer": {"@type": "Answer", "text": "Первые заявки — через 3–5 месяцев, окупаемость — в среднем 6–12 месяцев. В нишах с высоким чеком быстрее: работу окупают даже несколько заявок в месяц."}}, {"@type": "Question", "name": "SEO или контекстная реклама — что выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "Контекст даёт трафик сразу, но вы платите за каждый клик и теряете поток, как только кончается бюджет. SEO дороже на старте, но со временем стоимость заявки падает, а трафик остаётся. Оптимально — совмещать: контекст на старте, SEO — как основной канал надолго."}}]}]}</script>
+    <link rel="preload" href="/assets/fonts/Actay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/ActayWide-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/fonts.css?v=61" />
+    <link rel="stylesheet" href="../assets/css/tokens.css?v=61" />
+    <link rel="stylesheet" href="../assets/css/landing.css?v=73" />
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Сколько стоит SEO-продвижение и от чего зависит цена", "description": "Сколько стоит SEO-продвижение сайта: реальные цены и тарифы 2026, от чего зависит стоимость, когда окупается и почему дешёвое SEO опасно. Разбор от агентства yoji studio.", "url": "https://yoji-studio.com/seo-stoimost/", "inLanguage": "ru", "provider": {"@type": "Organization", "name": "yoji studio", "url": "https://yoji-studio.com/"}, "areaServed": ["Germany", "Austria", "Cyprus", "Netherlands", "Türkiye", "Europe"]}</script>
+  <style id="acalc-css">
+.acalc{margin:6px 0 30px;padding:28px;border-radius:22px;background:#fff;border:1px solid rgba(10,19,48,.08);box-shadow:0 12px 34px rgba(10,19,48,.06);color:var(--yoji-ink,#0a1330)}
+.acalc__h{margin:0 0 4px;font-family:var(--font-wide);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--yoji-blue,#013ad1)}
+.acalc__lead{margin:0 0 20px;color:var(--muted-on-light,#515f86);font-size:15px}
+.acalc fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+.acalc legend{padding:0;margin:0 0 10px;font-weight:600;font-size:15px}
+.acalc__opts{display:flex;flex-wrap:wrap;gap:8px}
+.acalc__opt{position:relative}
+.acalc__opt input{position:absolute;opacity:0;width:1px;height:1px}
+.acalc__opt span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(10,19,48,.14);background:#f6f7fb;font-size:14.5px;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.acalc__opt input:checked+span{background:var(--yoji-blue,#013ad1);border-color:var(--yoji-blue,#013ad1);color:#fff}
+.acalc__opt input:focus-visible+span{outline:3px solid #7c8bff;outline-offset:2px}
+.acalc__opt input:disabled+span{opacity:.4;cursor:not-allowed}
+.acalc__opt--chk span::before{content:"";width:14px;height:14px;margin-right:9px;border-radius:4px;border:1.5px solid currentColor;flex:none}
+.acalc__opt--chk input:checked+span::before{background:#fff;box-shadow:inset 0 0 0 3px var(--yoji-blue,#013ad1)}
+.acalc__out{margin-top:6px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,#013ad1,#3b5aff);color:#fff}
+.acalc__price{display:block;font-family:var(--font-display);font-size:clamp(26px,4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.acalc__meta{display:block;margin-top:8px;font-size:15px;opacity:.92}
+.acalc__note{display:block;margin-top:10px;font-size:13.5px;opacity:.8}
+.acalc__cta{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--yoji-blue,#013ad1);font-weight:600;font-size:15px;text-decoration:none}
+.acalc__cta:hover{background:#eef1ff}
+.acalc__src{margin:12px 0 0;font-size:13px;color:var(--muted-on-light,#515f86)}
+@media (max-width:600px){.acalc{padding:20px 16px}.acalc__out{padding:18px}}
+</style>
+  </head>
+  <body>
+    <div class="cbg" aria-hidden="true"><span></span><span></span></div>
+
+    <div class="ctop">
+      <div class="wrap">
+        <a class="brand" href="https://yoji-studio.com/"><img src="../assets/logo/yoji-logo-blue.webp" alt="yoji studio" width="474" height="223" /></a>
+        <div class="ctop__right">
+          <nav class="nav">
+            <a href="https://yoji-studio.com/#cases">Кейсы</a>
+            <a href="https://yoji-studio.com/#journey">Как работаем</a>
+          </nav>
+          <div class="ctop__lang" role="group" aria-label="Язык сайта">
+            <a class="is-active" aria-current="page" href="https://yoji-studio.com/seo-stoimost/">RU</a>
+            <a href="https://yoji-studio.com/en/seo-pricing/">EN</a>
+            <a href="https://yoji-studio.com/de/seo-kosten/">DE</a>
+            <a href="https://yoji-studio.com/tr/seo-fiyatlari/">TR</a>
+          </div>
+          <a class="cta-mini" href="#cta"><span class="cta-mini__full">Бесплатный </span>аудит</a>
+          <details class="ctop__menu"><summary aria-label="Меню"><span aria-hidden="true">☰</span></summary><nav class="ctop__menu-nav"><a href="https://yoji-studio.com/">Главная</a><a href="https://yoji-studio.com/#cases">Кейсы</a><a href="https://yoji-studio.com/#journey">Как работаем</a><a href="https://yoji-studio.com/o-studii/">О студии</a><a href="https://yoji-studio.com/blog/">Блог</a><a href="#cta">Бесплатный аудит</a></nav></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <main>
+      <nav class="crumbs"><a href="https://yoji-studio.com/">Главная</a> → <span>Сколько стоит SEO</span></nav>
+
+      <header class="hero">
+        <p class="eyebrow">Цены на SEO · 2026</p>
+        <h1>Цены на SEO-продвижение сайта: сколько стоит в месяц и от чего зависит</h1>
+        <p class="lead">Разбираем честно: реальные диапазоны цен на SEO в 2026 году, что формирует стоимость, когда продвижение окупается — и почему самое дешёвое предложение обычно обходится дороже всего.</p>
+        <p class="updated" style="margin:-10px 0 20px;font-size:14px;color:rgba(10,19,48,.62)">Обновлено <time datetime="2026-10-26">26 октября 2026</time> · прайсы 12 агентств проверены 26 октября</p>
+        <div class="hero-cta">
+          <a class="btn" href="#cta">Рассчитать стоимость для вашего сайта</a>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <p><b>Коротко.</b> Абонентское SEO-продвижение в России стоит <b>от 40 000 до 150 000 ₽ в месяц</b> и выше — так выглядят опубликованные прайсы агентств из топа Яндекса на октябрь 2026. Точная цифра зависит от конкуренции, региона, состояния сайта и объёма работ. Свою стоимость мы называем после бесплатного разбора сайта. Окупаемость SEO — в среднем 6–12 месяцев.</p>
+      </div>
+
+      <section class="block">
+        <h2>Из чего складывается цена SEO</h2>
+        <p>SEO — это не одна услуга, а набор работ: техническая оптимизация, сбор семантики, создание контента, внутренняя перелинковка, наращивание ссылочного профиля и аналитика. Поэтому «средней цены на SEO» не существует — стоимость всегда считается под конкретный сайт и цель. Ниже — реальные рыночные диапазоны, на которые можно ориентироваться.</p>
+
+        <div class="tbl-wrap">
+          <table class="ptable">
+            <thead>
+              <tr><th>Сегмент</th><th>Что обычно входит</th><th>Цена в прайсах</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Региональное агентство, сайт в одном городе</b></td><td>Техническая оптимизация, семантика, тексты, позиции в своём регионе</td><td><b>от 40 000–55 000 ₽/мес</b></td></tr>
+              <tr><td><b>Среднее агентство</b></td><td>То же плюс контент, ссылки, работа по трафику или позициям, аналитика</td><td><b>65 000–98 000 ₽/мес</b></td></tr>
+              <tr><td><b>Крупное агентство, конкурентная ниша или вся Россия</b></td><td>Команда из нескольких специалистов под большой каталог и высокую конкуренцию</td><td><b>от 110 000–150 000 ₽/мес</b></td></tr>
+              <tr><td><b>Отдельно продвижение в Google</b></td><td>Часть агентств считает Google отдельно и дороже, чем Яндекс</td><td><b>от 65 000 ₽/мес</b></td></tr>
+              <tr><td><b>Разовые работы</b></td><td>Аудит, экспертные статьи, консультации — под конкретную задачу. Сколько аудит стоит на рынке, мы разобрали по прайсам агентств: <a href="https://yoji-studio.com/blog/skolko-stoit-seo-audit/">стоимость SEO-аудита в рублях</a></td><td><b>от 12 000 ₽ за аудит</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13.5px">Цифры — нижние границы из опубликованных прайсов агентств из первой десятки Яндекса по запросам о стоимости SEO, октябрь 2026. Итоговая сумма почти всегда выше: «от» называют для самого простого сайта. Свою стоимость мы считаем под конкретный объём работ и нишу и называем после бесплатного разбора сайта.</p>
+      
+      <form class="acalc" id="scalc" aria-labelledby="scalc-h" onsubmit="return false">
+        <p class="acalc__h" id="scalc-h">Калькулятор стоимости SEO-продвижения</p>
+        <p class="acalc__lead">Четыре вопроса — и вы увидите, в какую строку рыночного прайса попадает ваш проект.</p>
+        <fieldset><legend>Где нужны клиенты?</legend><div class="acalc__opts">
+          <label class="acalc__opt"><input type="radio" name="geo" value="city" checked /><span>Один город или регион</span></label><label class="acalc__opt"><input type="radio" name="geo" value="msk" /><span>Москва или Санкт-Петербург</span></label><label class="acalc__opt"><input type="radio" name="geo" value="ru" /><span>Вся Россия</span></label></div></fieldset>
+        <fieldset><legend>Какой сайт?</legend><div class="acalc__opts">
+          <label class="acalc__opt"><input type="radio" name="site" value="services" checked /><span>Сайт услуг</span></label><label class="acalc__opt"><input type="radio" name="site" value="b2b" /><span>Корпоративный B2B</span></label><label class="acalc__opt"><input type="radio" name="site" value="shop" /><span>Интернет-магазин</span></label></div></fieldset>
+        <fieldset><legend>Насколько высокая конкуренция?</legend><div class="acalc__opts">
+          <label class="acalc__opt"><input type="radio" name="comp" value="norm" checked /><span>Обычная</span></label><label class="acalc__opt"><input type="radio" name="comp" value="high" /><span>Высокая: медицина, юристы, недвижимость, финансы</span></label></div></fieldset>
+        <fieldset><legend>Что ещё важно?</legend><div class="acalc__opts">
+          <label class="acalc__opt acalc__opt--chk"><input type="checkbox" name="google" value="1" /><span>Нужен и Google, не только Яндекс</span></label><label class="acalc__opt acalc__opt--chk"><input type="checkbox" name="lang" value="1" /><span>Несколько языков или стран</span></label></div></fieldset>
+        <div class="acalc__out" aria-live="polite">
+          <span class="acalc__price" data-k="price">от 40&nbsp;000&nbsp;₽ — 55&nbsp;000&nbsp;₽ в месяц</span>
+          <span class="acalc__meta" data-k="meta">Обычно входит: техническая оптимизация, семантика, тексты, позиции в своём регионе.</span>
+          <span class="acalc__note" data-k="note"></span>
+          <a class="acalc__cta" href="https://yoji-studio.com/besplatnyj-seo-audit/">Узнать точную цифру для вашего сайта — бесплатно <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="acalc__src">Ориентир по опубликованным прайсам агентств из топа Яндекса, октябрь 2026 — те же вилки, что в таблице выше. Это не оферта: свою стоимость мы называем после разбора сайта.</p>
+      </form>
+      <script id="scalc-js">(function(){var R={"reg": [40000, 55000, "техническая оптимизация, семантика, тексты, позиции в своём регионе"], "mid": [65000, 98000, "то же плюс контент, ссылки, работа по трафику или позициям, аналитика"], "big": [110000, 150000, "команда из нескольких специалистов под большой каталог и высокую конкуренцию"]},f=document.getElementById('scalc');if(!f)return;
+function rub(n){return n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽'}
+function v(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
+var used=false;
+function calc(){var pts=(v('geo')==='msk'?1:0)+(v('site')==='shop'?1:0)+(v('comp')==='high'?1:0);
+var key=v('geo')==='ru'||pts>=2?'big':pts===1?'mid':'reg',r=R[key],notes=[];
+if(v('google'))notes.push('Часть агентств считает Google отдельно — от '+rub(65000)+' в месяц.');
+if(v('lang'))notes.push('Каждый язык — своя семантика, тексты и hreflang; в прайсах это обычно отдельный проект.');
+notes.push('Окупаемость SEO — в среднем 6–12 месяцев.');
+f.querySelector('[data-k="price"]').textContent=r[0].toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'–'+rub(r[1])+(key==='big'?' и выше':'')+' в месяц';
+f.querySelector('[data-k="meta"]').textContent='Обычно входит: '+r[2]+'.';
+f.querySelector('[data-k="note"]').textContent=notes.join(' ');
+if(!used){used=true;try{window.YOJI_goal&&window.YOJI_goal('seo_calc')}catch(e){}}}
+f.addEventListener('change',calc);})();</script>
+      </section>
+
+      <section class="block" id="prajsy-agentstv">
+        <h2>Цены на SEO-продвижение в агентствах: проверили 12 прайсов</h2>
+        <p>Мы открыли сайты агентств из выдачи по запросу «seo продвижение цена» и выписали стартовые цены в месяц так, как они опубликованы. Проверено 26 октября 2026 года.</p>
+        <div class="tbl-wrap">
+          <table class="ptable">
+            <thead><tr><th>Агентство</th><th>Тариф</th><th>Цена в месяц на сайте агентства</th></tr></thead>
+            <tbody>
+              <tr><td><b>Яльстудио (yalstudio.ru)</b></td><td>сайт услуг / интернет-магазин / портал</td><td>от 35 000 / 45 000 / 60 000 ₽</td></tr>
+              <tr><td><b>Siteclinic (siteclinic.ru)</b></td><td>«Бюджетник» / по трафику / по позициям</td><td>от 35 000 / 59 000 / 65 000 ₽</td></tr>
+              <tr><td><b>Demis Group (demis.ru)</b></td><td>по позициям «Стандарт» / «Турбо»</td><td>от 36 204 / 58 989 ₽</td></tr>
+              <tr><td><b>Seojazz (seojazz.ru)</b></td><td>1 город / Москва или регион / Москва + РФ</td><td>от 45 000 / 65 000 / 95 000 ₽</td></tr>
+              <tr><td><b>Kokoc (kokoc.com)</b></td><td>оплата за топ-10 / за трафик / за лиды</td><td>от 60 480 / 69 000 / 108 000 ₽</td></tr>
+              <tr><td><b>Aspro (aspro.ru)</b></td><td>сайт / интернет-магазин</td><td>от 70 000 / 85 000 ₽</td></tr>
+              <tr><td><b>Pixel Plus (pixelplus.ru)</b></td><td>по позициям / SEO+AEO</td><td>от 79 500 / 149 900 ₽ без НДС</td></tr>
+              <tr><td><b>SEO.ru (seo.ru)</b></td><td>регион / Москва / интернет-магазин</td><td>от 80 000 / 94 500 / 100 000 ₽</td></tr>
+              <tr><td><b>Интерволга (intervolga.ru)</b></td><td>SEO под ключ, от 30 часов в месяц</td><td>от 100 000 ₽</td></tr>
+              <tr><td><b>Ашманов и партнёры (ashmanov.com)</b></td><td>поисковая оптимизация / интернет-магазин</td><td>от 110 000 / 150 000 ₽</td></tr>
+              <tr><td><b>Rush Agency (rush-agency.ru)</b></td><td>продвижение / SEO+GEO</td><td>от 150 000 / 200 000 ₽</td></tr>
+              <tr><td><b>Ingate (ingate.ru)</b></td><td>SEO</td><td>по запросу</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="did">
+          <li><b>Вход у большинства – 35 000–80 000 ₽ в месяц:</b> так у семи агентств из двенадцати. Это сайт в одном городе или регионе.</li>
+          <li><b>Москва, вся Россия и интернет-магазины</b> – 95 000–150 000 ₽, у крупных агентств и комплексных тарифов – до 200 000 ₽ и выше.</li>
+          <li><b>Почти все цены – «от».</b> Итог зависит от ниши, региона и объёма сайта, а рекламный бюджет в эти суммы не входит.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>6 факторов, которые определяют стоимость</h2>
+        <div class="grid">
+          <div class="gc"><h3>Конкурентность ниши</h3><p>Чем больше сильных сайтов уже в топе, тем дороже их обойти. «SEO для юриста в небольшом городе» и «пластиковые окна в Москве» — разные бюджеты.</p></div>
+          <div class="gc"><h3>Регион продвижения</h3><p>Локальное продвижение дешевле федерального, а международное (несколько стран и языков) — самое дорогое из-за объёма и hreflang-архитектуры.</p></div>
+          <div class="gc"><h3>Состояние сайта</h3><p>Если сайт технически «болен», часть бюджета первых месяцев уходит на исправление ошибок, а не на рост. Чистый сайт продвигать дешевле.</p></div>
+          <div class="gc"><h3>Объём семантики</h3><p>10 запросов под лендинг и 3 000 запросов под интернет-магазин — принципиально разный объём контента и работ.</p></div>
+          <div class="gc"><h3>Количество языков</h3><p>Мультиязычный сайт — это в несколько раз больше контента и оптимизации, плюс корректная языковая архитектура. Дороже, но открывает новые рынки.</p></div>
+          <div class="gc"><h3>Модель оплаты</h3><p>Фикс за работы, оплата за позиции, за трафик или за заявки — у каждой модели своя цена риска, и она заложена в стоимость.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Модели оплаты SEO: за позиции, трафик, заявки или абонентская плата</h2>
+        <p>Одна и та же работа стоит по-разному в зависимости от того, за что вы платите. В прайсах агентств из топа Яндекса (октябрь 2026) это хорошо видно: у одного и того же агентства продвижение «по позициям» начинается от 70 000 ₽ в месяц, «по трафику» — от 75 000 ₽, а простое продвижение в Яндексе — от 50 000 ₽.</p>
+        <p><b>Абонентская плата за работы.</b> Фиксированная сумма в месяц за согласованный план. Самая прозрачная модель, если в договоре прописано, что именно делается каждый месяц и как вы это проверяете.</p>
+        <p><b>Оплата за позиции.</b> Платите за запросы в топе. Звучит надёжно, но позиции легко «нарисовать» по редким фразам, которые никто не ищет. Перед договором проверяйте частотность каждого запроса в Вордстате.</p>
+        <p><b>Оплата за трафик.</b> Платите за посетителей из поиска. Честнее позиций, но трафик ещё не заявки: можно привести много людей по информационным запросам, которые ничего не купят.</p>
+        <p><b>Оплата за заявки или долю продаж.</b> Подрядчик зарабатывает, только когда у вас появляются клиенты. Модель ближе всего к интересу бизнеса, но требует общей аналитики: обе стороны должны видеть одни и те же заявки.</p>
+        <p>Чем больше риска берёт на себя подрядчик, тем выше цена или процент — риск всегда заложен в стоимость. Мы считаем результат в заявках — в вашей аналитике, а не в своих отчётах.</p>
+      </section>
+
+      <section class="block">
+        <h2>Сколько стоит SEO-продвижение в Москве и в регионах</h2>
+        <p>Регион — один из главных множителей цены. В тех же прайсах: продвижение сайта, который работает в одном регионе, начинается от 40 000 ₽ в месяц, продвижение по всей России и в конкурентных нишах — от 110 000–150 000 ₽, а между ними — крупные города, где агентства называют 65 000–98 000 ₽.</p>
+        <p>Дело не в аппетитах агентств, а в конкуренции: по запросу с «москва» в топе стоят сайты, которые вкладываются в SEO годами, и обойти их дороже. В небольшом городе той же цели можно добиться в разы дешевле — и быстрее.</p>
+        <p>Практический вывод: если вы работаете на один город, не платите за «продвижение по всей России». А если продаёте по стране — проверьте, что подрядчик понимает, как Яндекс показывает сайт в разных регионах.</p>
+      </section>
+
+      <section class="block">
+        <h2>Что должно входить в абонентскую плату</h2>
+        <p>Сравнивать предложения по цене бессмысленно, пока непонятно, что за неё делают. Минимум, который стоит требовать за ежемесячную оплату:</p>
+        <ol class="steps">
+          <li><b>Техническая работа</b> — исправление ошибок индексации, скорости, дублей, а не разовый отчёт о них.</li>
+          <li><b>Семантика с частотностью</b> — список запросов с реальным спросом из Вордстата и привязкой к страницам.</li>
+          <li><b>Новые и доработанные страницы</b> — под услуги, товары и запросы, которых на сайте не хватает.</li>
+          <li><b>Коммерческие факторы</b> — цены, контакты, отзывы, реквизиты: для Яндекса это не мелочь.</li>
+          <li><b>Аналитика заявок</b> — цели в Метрике и разбор, какие страницы приносят заявки.</li>
+          <li><b>Доступы у вас</b> — Метрика, Вебмастер и Search Console оформлены на вашу компанию.</li>
+        </ol>
+        <p>Тревожные признаки: отчёт только по позициям, отказ показывать Метрику, «закупка ссылок» отдельной строкой без объяснения, где и какие ссылки будут.</p>
+      </section>
+
+      <section class="block">
+        <h2>Когда SEO окупается</h2>
+        <p>SEO — это инвестиция, а не расход: вы платите за <b>актив</b>, который продолжает приводить клиентов даже без ежемесячных вложений в рекламу. Первые заявки из органики обычно приходят через <b>3–5 месяцев</b>, выход на окупаемость — в среднем через <b>6–12 месяцев</b>. Дальше стоимость привлечения одной заявки только падает.</p>
+        <div class="proof">
+          <div class="big">×15</div>
+          <div class="txt"><p>В нашем кейсе <a href="https://yoji-studio.com/cases/morgan/">инвестнедвижимости на Кипре</a> органический трафик вырос с ~40 до 600–750 визитов в месяц — <b>11 заявок в месяц без единого евро на рекламу</b>. При среднем чеке услуг €2 000–20 000+ такой канал окупает себя многократно.</p></div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Почему дешёвое SEO обходится дороже всего</h2>
+        <p>Предложения «топ за 9 900 ₽» почти всегда работают по одной схеме: массовая закупка ссылок и накрутка поведенческих факторов. Это даёт всплеск на пару месяцев — а затем поисковые системы применяют санкции, и сайт теряет позиции надолго, иногда безвозвратно.</p>
+        <div class="callout">
+          <p><b>Белое SEO</b> дороже, потому что строится на реальной ценности: технически исправном сайте, полезном контенте и естественном росте. Оно не даёт «топа завтра», зато результат устойчив и не рушится от очередного апдейта алгоритмов. Мы работаем только так — иначе рискует бизнес клиента, а не мы.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Как мы считаем стоимость</h2>
+        <ol class="steps">
+          <li>Проводим бесплатный разбор: смотрим сайт, нишу и конкурентов, находим точки роста.</li>
+          <li>Собираем семантику и оцениваем реальный объём работ под вашу цель.</li>
+          <li>Считаем прогноз трафика и заявок — и окупаемость на ваших цифрах, а не «в среднем по рынку».</li>
+          <li>Фиксируем KPI и стоимость в договоре.</li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>Частые вопросы</h2>
+        <div class="faq">
+          <details><summary>Сколько стоит SEO-продвижение в агентствах из топа?<span></span></summary><div class="a"><p>В 12 агентствах, которые мы проверили 26 октября 2026 года, стартовые цены – от 35 000 ₽ в месяц (Яльстудио, Siteclinic) до 150 000 ₽ (Rush Agency); у семи из двенадцати вход стоит 35 000–80 000 ₽. Продвижение по Москве, всей России и интернет-магазинов обычно начинается от 95 000–150 000 ₽ в месяц.</p></div></details>
+          <details><summary>Какая средняя стоимость SEO-продвижения?<span></span></summary><div class="a"><p>Единой средней цены нет. По опубликованным прайсам агентств из топа Яндекса на октябрь 2026: 40 000–55 000 ₽ в месяц для сайта, который работает в одном регионе, 65 000–98 000 ₽ у среднего агентства и для крупных городов, от 110 000–150 000 ₽ для конкурентных ниш и продвижения по всей России.</p></div></details>
+          <details><summary>Почему цены на SEO у агентств отличаются в разы?<span></span></summary><div class="a"><p>Под одной ценой продают разный объём работ. Сравнивайте не сумму, а состав: технические правки, новые страницы, тексты, коммерческие факторы, аналитику заявок и то, у кого остаются доступы. Дешёвое предложение обычно экономит именно на страницах и аналитике.</p></div></details>
+          <details><summary>Сколько стоит SEO-продвижение в месяц?<span></span></summary><div class="a"><p>По опубликованным прайсам агентств из топ-10 Яндекса (октябрь 2026): абонентское SEO-продвижение у региональных и небольших агентств — от 40–55 тысяч рублей в месяц, в среднем сегменте — 65–98 тысяч, у крупных агентств — от 110–150 тысяч рублей в месяц и выше. Свою стоимость мы называем после бесплатного разбора вашего сайта.</p>
+          <details><summary>Сколько стоит продвижение сайта в Москве?<span></span></summary><div class="a"><p>По опубликованным прайсам агентств из топа Яндекса, продвижение в крупных городах, включая Москву, обычно стоит 65 000–98 000 ₽ в месяц, в конкурентных нишах — от 110 000–150 000 ₽, а сайт в одном небольшом регионе — от 40 000 ₽. Разница — в конкуренции: в Москве в топе стоят сайты, которые вкладываются в SEO годами.</p></div></details>
+          <details><summary>Что выгоднее: оплата за позиции или за трафик?<span></span></summary><div class="a"><p>Позиции легко показать по редким запросам, которые никто не ищет, поэтому оплата за них выгодна прежде всего подрядчику. Трафик честнее, но и он не равен заявкам. Ближе всего к интересу бизнеса — оплата, привязанная к заявкам, при общей аналитике.</p></div></details>
+        </div></details>
+          <details><summary>От чего зависит цена?<span></span></summary><div class="a"><p>От конкурентности ниши, региона, технического состояния сайта, объёма семантики, количества языков и модели оплаты.</p></div></details>
+          <details><summary>Когда окупится вложение?<span></span></summary><div class="a"><p>Первые заявки — через 3–5 месяцев, окупаемость — в среднем 6–12 месяцев. В нишах с высоким чеком быстрее: работу окупают даже несколько заявок в месяц.</p></div></details>
+          <details><summary>SEO или контекстная реклама — что выбрать?<span></span></summary><div class="a"><p>Контекст даёт трафик сразу, но вы платите за каждый клик и теряете поток, как только кончается бюджет. SEO дороже на старте, но со временем стоимость заявки падает, а трафик остаётся. Оптимально — совмещать: контекст на старте, SEO — как основной канал надолго.</p></div></details>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Смотрите также</h2>
+        <div class="related">
+          <a href="https://yoji-studio.com/seo-dlya-evropy/"><b>Выход на европейский рынок</b><span>Продвижение и мультиязычное SEO в ЕС</span></a>
+          <a href="https://yoji-studio.com/seo-internet-magazina/"><b>SEO для интернет-магазина</b><span>Продвижение товаров и категорий в поиске</span></a>
+          <a href="https://yoji-studio.com/landing-dlya-zayavok/"><b>Лендинг для заявок</b><span>Посадочная страница, которая превращает трафик в заявки</span></a>
+          <a href="https://yoji-studio.com/cases/morgan/"><b>Кейс: инвестнедвижимость · Кипр</b><span>×15 трафика и 11 заявок/мес из поиска</span></a>
+        </div>
+      </section>
+
+      <div class="cta" id="cta">
+        <h2>Узнайте точную стоимость для вашего сайта</h2>
+        <p>Разберём ваш сайт и нишу, покажем, где вы теряете заявки, и посчитаем окупаемость на ваших цифрах. Бесплатно и без обязательств.</p>
+        <form class="cta__mini js-leadform" novalidate>
+          <input type="text" name="company_url" class="cta__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="cta__mini-row">
+            <input class="cta__mini-input" name="first" required autocomplete="given-name" placeholder="Ваше имя" aria-label="Ваше имя" />
+            <input class="cta__mini-input" type="text" name="email" required autocomplete="email" inputmode="text" placeholder="Почта или мессенджер" aria-label="Почта или мессенджер" />
+            <input class="cta__mini-input" type="text" name="website" autocomplete="url" inputmode="url" placeholder="Сайт (если есть)" aria-label="Сайт (если есть)" />
+            <button type="submit" class="btn btn--dark">Получить бесплатный аудит</button>
+          </div>
+          <p class="cta__mini-msg" role="alert" aria-live="assertive"></p>
+          <label class="consent-check">
+          <input type="checkbox" name="consent" value="yes" required />
+          <span class="consent-check__box" aria-hidden="true"></span>
+          <span class="consent-check__text">Я согласен с <a href="https://yoji-studio.com/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+        </label>
+        </form>
+      </div>
+
+      </main>
+
+      <footer class="cfoot"><nav class="cfoot__nav" aria-label="Услуги" style="display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:0 0 10px;font-size:13px"><a href="https://yoji-studio.com/seo-stoimost/">Стоимость SEO</a><a href="https://yoji-studio.com/besplatnyj-seo-audit/">Бесплатный SEO-аудит</a><a href="https://yoji-studio.com/geo-prodvizhenie/">GEO-продвижение</a><a href="https://yoji-studio.com/blog/skolko-stoit-seo-audit/">Цены на SEO-аудит</a><a href="https://yoji-studio.com/seo-dlya-klinik/">Продвижение клиник</a><a href="https://yoji-studio.com/prodvizhenie-stomatologii/">Стоматология</a><a href="https://yoji-studio.com/prodvizhenie-narkologii/">Наркология и реабилитация</a><a href="https://yoji-studio.com/prodvizhenie-nedvizhimosti/">Застройщики и недвижимость</a><a href="https://yoji-studio.com/prodvizhenie-stroitelnoj-kompanii/">Строительные компании</a><a href="https://yoji-studio.com/prodvizhenie-proizvoditelya/">Производство</a><a href="https://yoji-studio.com/kontakty/">Контакты</a></nav>
+        © <span>2026</span> yoji studio · <a href="https://yoji-studio.com/blog/">Блог</a> · <a href="https://yoji-studio.com/o-studii/">О студии</a> · <a href="https://yoji-studio.com/">yoji-studio.com</a>
+      </footer>
+    </div>
+      <script src="../assets/js/leadform.js?v=2"></script>
+  </body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="generator" content="BotBlocker v. 1.6.21" />
+	<meta name="author" content="BotBlocker project by GLOBUS.studio" />
+	<meta name="referrer" content="unsafe-url" />
+	<meta name="robots" content="noindex" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<link rel="icon" href="data:,">
+	<title>Плагин безопасности BotBlocker</title>
+	<style>
+	html,
+	body {
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		font-family: Arial, sans-serif;
+		background-color: #ffffff;
+	}
+ 
+	body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	h1 {
+		color: #bd2426;
+	}
+
+	h2 {
+		text-align: center;
+	}
+
+	.header {
+		height: 85px;
+		background-color: #f0f5f7;
+		box-shadow: 0px 3px 7px 3px rgba(0, 0, 0, 0.1);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.logo {
+		height: 65px;
+	}
+
+	.content {
+		flex-grow: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		padding: 20px;
+	}
+
+	.footer {
+		height: 50px;
+		background-color: #f0f5f7;
+		box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-content: center;
+		font-size: 13px;
+	}
+
+	.footer small a {
+		text-decoration: none;
+		color: #2f2f2f;
+		margin: 0 10px;
+	}
+
+	.info {
+		display: flex;
+		text-align: center;
+		font-size: 20px;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-content: center;
+		justify-content: center;
+		align-items: center;
+	}
+
+	/* Button Styles Fallback */
+	.s2ec721fa67a931c5227a24a6170e0256 {
+		border: 1px solid transparent;
+		background: #7785ef;
+		color: #ffffff;
+		font-size: 16px;
+		line-height: 15px;
+		padding: 10px 15px;
+		text-decoration: none;
+		text-shadow: none;
+		border-radius: 5px;
+		box-shadow: none;
+		transition: 0.25s;
+		display: block;
+		margin: 0 auto;
+		font-weight: 600;
+	}
+
+	.s2ec721fa67a931c5227a24a6170e0256:hover {
+		background-color: #bfc7ff;
+	}
+
+	.sea68d35035e1005dcd1cf4ff8dd5215e {
+		cursor: pointer;
+		padding: 14px 14px;
+		text-decoration: none;
+		display: inline-block;
+		width: 16px;
+		height: 16px;
+		border-radius: 80px;
+	}
+
+	.sea68d35035e1005dcd1cf4ff8dd5215e:hover {
+		width: 16px;
+		height: 16px;
+	}
+	/* Button Styles Fallback */
+
+	.block1 {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-content: center;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.block2 {
+		display: flex;
+		align-content: center;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		flex-direction: column;
+		width: 100%;
+	}
+
+	#bbcs-status {
+		text-align: center;
+		min-height: 24px;
+		padding: 6px 0;
+		font-size: 14px;
+		color: #555;
+		width: 100%;
+	}
+
+	.user-data {
+		display: flex;
+		padding-top: 14px;
+		font-size: 10px;
+		font-weight: 600;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-content: center;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.con-center {
+		text-align: center;
+		padding-top: 3px;
+	}
+
+	.info-block {
+		font-size: 26px;
+		margin: 0;
+	}
+
+	.block-string {
+		font-weight: normal !important;
+	}
+
+	/* Loading Spinner Style */
+	.lds-dual-ring,
+	.lds-dual-ring:after {
+		box-sizing: border-box;
+	}
+
+	.lds-dual-ring {
+		display: inline-block;
+		width: 40px;
+		height: 40px;
+		color: #333;
+	}
+
+	.lds-dual-ring:after {
+		content: " ";
+		display: block;
+		width: 32px;
+		height: 32px;
+		margin: 8px;
+		border-radius: 50%;
+		border: 3px solid currentColor;
+		border-color: currentColor transparent currentColor transparent;
+		animation: lds-dual-ring 1.2s linear infinite;
+	}
+
+	@keyframes lds-dual-ring {
+		0% {
+		transform: rotate(0deg);
+		}
+
+		100% {
+		transform: rotate(360deg);
+		}
+	}
+	</style>
+</head>
+
+<body>
+	<header class="header">
+		<img src="https://resultup.agency/wp-content/plugins/botblocker-security/admin/img/logo-small-transparent.webp" alt="BotBlocker WordPress Plugin" class="logo">
+	</header>
+
+	<div class="content">
+	<noscript>
+		<h1>Пожалуйста, включите JavaScript и перезагрузите страницу.</h1>
+	</noscript>
+
+	<div class="lds-dual-ring"></div>
+	<br />
+
+	<h2>Проверка вашего браузера перед доступом к сайту</h2>
+	<div class="block1">
+		<div class="block2">
+				<div class="info" id="content">Загрузка...</div>
+		</div>
+	</div>
+	<div class="user-data">
+		<span class="">Информация о подключении: 95.154.153.47</span>
+		<span class="con-center">Идентификатор соединения: 0e4b448c97627eb9c44501204aed7c ~ 1796726741.25678</span>
+	</div>
+	</div>
+
+	<footer class="footer">
+	<small><a href="https://botblocker.top/" title="BotBlocker plugin for WordPress" target="_blank">Protected by <b>BotBlocker</b> plugin</a></small>
+	<small><a href="https://globus.studio" title="Project by GLOBUS.studio" target="_blank">BotBlocker is <b>GLOBUS.studio</b> project</a></small>
+	<small>2026</small>
+	</footer>
+
+	<script>
+	var userip = "95.154.153.47";
+	</script>
+
+<script id="bbcs-inline-js-after">
+var adb_var = 1;
+//# sourceURL=bbcs-inline-js-after
+</script>
+<script id="adblock-blocker-js" src="https://resultup.agency/wp-content/plugins/botblocker-security/public/js/rails.js?bannerid=1796726741"></script>
+<script id="bbcs-detection-utils-js" src="https://resultup.agency/wp-content/plugins/botblocker-security/public/js/detection-utils.js?ver=1796726741&#038;ver=1796726741"></script>
+<script id="bbcs-bbidentfunc-js" src="https://resultup.agency/wp-content/plugins/botblocker-security/public/js/bbidentfunc.js?ver=1796726741&#038;ver=1796726741"></script>
+<script nonce="2cvQZabkn732aj4oL3xQfw==">
+
+	var bbcsDebugEnabled = false;
+
+	function bbcsDebugLog(...args) {
+		if (bbcsDebugEnabled) {
+			console.log('[BBCS DEBUG]', ...args);
+		}
+	}
+	
+	function bbcsDebugWarn(...args) {
+		if (bbcsDebugEnabled) {
+			console.warn('[BBCS DEBUG]', ...args);
+		}
+	}
+	
+	function bbcsDebugError(...args) {
+		if (bbcsDebugEnabled) {
+			console.error('[BBCS DEBUG]', ...args);
+		}
+	}
+ 
+	bbcsDebugLog('BotBlocker v.1.6.21');
+
+	var bbcsDdosRetryCount = 0;
+	var bbcsDdosMaxRetries = 3;
+
+	window.bbcsCheckUI = {
+		timerInterval: null,
+		secondsLeft: 6,
+		attempt: 0,
+		maxAttempts: 3,
+		_lastMsg: '',
+
+		showVerifying: function () {
+			this._stopTimer();
+			this.secondsLeft = 6;
+			this.attempt = 0;
+			this._render('Verifying...');
+		},
+
+		showRetry: function (attemptNum) {
+			this.attempt = attemptNum;
+			this._render('Retrying... (' + attemptNum + '/' + this.maxAttempts + ')');
+			this._startTimer();
+		},
+
+		showCAPTCHA: function () {
+			this._stopTimer();
+			this._render('Verification failed. Please complete the challenge below.');
+		},
+
+		showFallback: function () {
+			this._stopTimer();
+			this._render('Verification is temporarily unavailable. Please wait and reload the page.');
+		},
+
+		showSuccess: function () {
+			this._stopTimer();
+			this._render('Access approved. Redirecting...');
+		},
+
+		hide: function () {
+			this._stopTimer();
+			var el = document.getElementById('bbcs-status');
+			if (el) { el.innerHTML = ''; }
+		},
+
+		_render: function (msg) {
+			this._lastMsg = msg;
+			var el = document.getElementById('bbcs-status');
+			if (!el) return;
+			el.innerHTML = '<div style="margin-bottom:2px;">' + msg + '</div>'
+				+ '<div style="font-size:12px;color:#999;">' + this.secondsLeft + 's</div>';
+		},
+
+		_startTimer: function () {
+			var self = this;
+			this.timerInterval = setInterval(function () {
+				if (self.secondsLeft > 0) {
+					self.secondsLeft--;
+					self._render(self._lastMsg);
+				}
+				if (self.secondsLeft <= 0) {
+					self._stopTimer();
+				}
+			}, 1000);
+		},
+
+		_stopTimer: function () {
+			if (this.timerInterval) {
+				clearInterval(this.timerInterval);
+				this.timerInterval = null;
+			}
+		}
+	};
+
+	function bbcs_isDdosResponse(responseText) {
+		if (!responseText) return false;
+		try {
+			JSON.parse(responseText.trim());
+			return false;
+		} catch(e) {}
+		return responseText.indexOf('<') !== -1 || responseText.indexOf('document.cookie') !== -1;
+	}
+
+	function bbcs_extractDdosCookie(responseText) {
+		if (!responseText) return false;
+		var cookiePatterns = [
+			/document\.cookie\s*=\s*"([^"]+)"/,
+			/document\.cookie\s*=\s*'([^']+)'/
+		];
+		for (var i = 0; i < cookiePatterns.length; i++) {
+			var cookieMatch = responseText.match(cookiePatterns[i]);
+			if (cookieMatch && cookieMatch[1]) {
+				bbcsDebugLog('DDoS protection cookie detected, setting: ' + cookieMatch[1].substring(0, 20) + '...');
+				document.cookie = cookieMatch[1];
+				return true;
+			}
+		}
+		return false;
+	}
+
+	function bbcs_handleDdosResponse(responseText, s, d, x) {
+		bbcs_extractDdosCookie(responseText);
+		if (bbcsDdosRetryCount < bbcsDdosMaxRetries) {
+			bbcsDdosRetryCount++;
+						var delay = bbcsDdosRetryCount * 1000;
+			bbcsDebugLog('DDoS retry ' + bbcsDdosRetryCount + '/' + bbcsDdosMaxRetries + ' in ' + delay + 'ms');
+			setTimeout(function() {
+				fb7c5c00468b342f67f7edf02a3f9998c(s, d, x);
+			}, delay);
+			return true;
+		}
+				bbcsDebugLog('DDoS retries exhausted, redirecting to page');
+		window.location.href = "/stoimost-seo-prodvizhenija";
+		return true;
+	}
+
+	function bbcs_detectAll() {
+		const results = {
+			navigatorMismatch: bbcs_detectNavigatorMismatch(),
+			unsupportedFeatures: bbcs_detectUnsupportedFeatures(),
+			fakePlugins: bbcs_detectFakePlugins(),
+			fontRenderMismatch: bbcs_detectFontRenderMismatch(),
+			chromiumProperties: bbcs_detectChromiumProperties(),
+			jitter: bbcs_detectJitter(), 
+			webGLMismatch: bbcs_detectWebGL(),
+			touchEventMismatch: bbcs_detectTouchEvent(),
+			batteryAPIMismatch: bbcs_detectBatteryAPI(),
+			mediaDevicesMismatch: bbcs_detectMediaDevices(),
+			permissionsMismatch: bbcs_detectPermissions(),
+			languageMismatch: bbcs_detectLanguageMismatch(),
+			crossbrowserIncognito: bbcs_isIncognito(),
+			browserFingerprint: bbcs_computeFingerprint() 
+		};
+		
+		return results;
+	}
+
+	function bbcs_getDetectionParam() {
+		const startTime = Date.now();
+		const timeoutLimit = 1000;
+
+		try {
+			const detectionResult = bbcs_detectAll();
+
+			if (Date.now() - startTime > timeoutLimit) {
+				bbcsDebugWarn('Detection methods took too long, returning partial results');
+			}
+
+			detectionResult.browserFingerprint = detectionResult.browserFingerprint.fingerprint;
+
+			let detectionParams = '';
+			for (const [key, value] of Object.entries(detectionResult)) {
+				detectionParams += '&' + key + '=' + encodeURIComponent(value);
+			}
+			return detectionParams;
+		} catch (e) {
+			bbcsDebugError('Error during detection:', e);
+			return '&error=detection_failed';
+		}
+	}
+
+	function areCookiesEnabled() {
+	var cookieEnabled = navigator.cookieEnabled;
+	if (cookieEnabled === undefined) {
+		document.cookie = "testcookie";
+		cookieEnabled = document.cookie.indexOf("testcookie") != -1;
+	}
+	return cookieEnabled;
+	}
+
+	if (!areCookiesEnabled()) {
+	var cookieoff = 1;
+	} else {
+	var cookieoff = 0;
+	}
+
+	if (window.location.hostname !== window.atob("cmVzdWx0dXAuYWdlbmN5") && window.location.hostname !== window.atob("cmVzdWx0dXAuYWdlbmN5")) {
+	window.location = window.atob("aHR0cHM6Ly9yZXN1bHR1cC5hZ2VuY3kvc3RvaW1vc3Qtc2VvLXByb2R2aXpoZW5pamE=");
+	throw "stop";
+	}
+
+	function clean_and_decode_base64_to_utf8(str) {
+	str = str.replace(/\s/g, '');
+	return decodeURIComponent(escape(window.atob(str)));
+	}
+
+	document.getElementById("content").innerHTML = "Загрузка...";
+
+	function handleWorkerSignal() {
+	return new Promise(function(resolve) {
+				rct = ''; 
+		resolve('HWS');
+			});
+	}
+
+	function dispatchServiceEvent() {
+	return new Promise(function(resolve) {
+						ipv4 = '';
+		ipdbc = '';
+		resolve('Result DSE');
+			});
+	}
+
+	function initProcessHandler(result1, result2) {
+	bbcs_detectionParam = bbcs_getDetectionParam();
+	data = 'test=a569a6a0a74137e5da97dbb52538b9976318fb5054ee8f1178416e673bde8016&h1=0f68a5a1c03d7f794a7ffaf57cb01700702a0bd690e76f05b2fab0b36af75b97&date=1796726741&hdc=-&a=' + adb_var + '&country=RU&ip=95.154.153.47&version=1.6.21&cid=1796726741.25678&ptr=95.154.153.47&w=' + screen.width + '&h=' + screen.height + '&cw=' + document.documentElement.clientWidth + '&ch=' + document.documentElement.clientHeight + '&co=' + screen.colorDepth + '&pi=' + screen.pixelDepth + '&ref=' + encodeURIComponent(document.referrer) + '&accept=%2A%2F%2A&tz=' + Intl.DateTimeFormat().resolvedOptions().timeZone + '&ipdbc=' + ipdbc + '&ipv4=' + ipv4 + '&rct=' + rct + '&cookieoff=' + cookieoff + bbcs_detectionParam;
+	fb7c5c00468b342f67f7edf02a3f9998c('botblocker-security', data, '');
+	bbcsDebugLog('initProcessHandler -> ', result1, result2);
+	}
+
+	async function performAsyncStep() {
+	try {
+		const result1 = await handleWorkerSignal();
+		const result2 = await dispatchServiceEvent();
+		initProcessHandler(result1, result2);
+	} catch (error) {
+		bbcsDebugError(error);
+	}
+	}
+
+	performAsyncStep();
+ 
+	function botblocker_captcha_render() {
+	window.bbcs_challenge_token = "Txbc4VPcnsjzf4Z/zu6oMD3pZlN5Tq6YzuZJNDA8BAkE8JGvAUwcMpR8NNQAQwxRJeH80jnbUfeKgj6MRIIzSWUNZC30tiV/fbTbuSbvEs37JSktvoG8n276wOXNRKHiyakbv4hG3UqsgarSKJsw6CocDkv7HXGXLsLz4O+4BEA=";
+    var bbcsM8r = 0;
+    try { bbcsM8r = parseInt(sessionStorage.getItem("bbcsMode8Retries") || "0", 10); } catch(e) {}
+    if (bbcsM8r < 2) {
+        try { sessionStorage.setItem("bbcsMode8Retries", String(bbcsM8r + 1)); } catch(e) {}
+        fb7c5c00468b342f67f7edf02a3f9998c("post", data, "f1a2b4e3b6b200a0ea3a368ab04ab7a8b223ac68592271b1f46fef1871a08108");
+    } else {
+        try { sessionStorage.removeItem("bbcsMode8Retries"); } catch(e) {}
+        var bbcsM8c = document.getElementById("content");
+        if (bbcsM8c) { bbcsM8c.innerHTML = '<p style="text-align:center;color:#c0392b;">Доступ запрещен. Пожалуйста, включите JavaScript и cookie.</p>'; }
+    }		window.bbcs_challenge_token = "Txbc4VPcnsjzf4Z/zu6oMD3pZlN5Tq6YzuZJNDA8BAkE8JGvAUwcMpR8NNQAQwxRJeH80jnbUfeKgj6MRIIzSWUNZC30tiV/fbTbuSbvEs37JSktvoG8n276wOXNRKHiyakbv4hG3UqsgarSKJsw6CocDkv7HXGXLsLz4O+4BEA=";
+		}
+
+	var bbcsVerifyUrl = 'https://resultup.agency/bbcs-verify/';
+	var bbcsAjaxUrl = 'https://resultup.agency/wp-admin/admin-ajax.php';
+
+	function fb7c5c00468b342f67f7edf02a3f9998c(s, d, x, ajaxEndpoint) {
+		if (!ajaxEndpoint) ajaxEndpoint = bbcsAjaxUrl;
+		document.getElementById("content").innerHTML = "Загрузка...";
+		
+	var data = new FormData();
+	data.append('action', 'bbcs_botblocker_check');
+	data.append('nonce', '2e129fca43');
+	data.append('x8e7d563d2fe3ac2dbe8d39ecb4d6420c', s);
+	data.append('xxx', x);
+	data.append('rowid', '0');
+	data.append('from_suspect', '2');
+
+	data.append('suspect_reason', '');
+	data.append('check_result', 'No cookies users(Human?)');
+	if (typeof bbcs_challenge_token !== 'undefined' && bbcs_challenge_token) {
+		data.append('challenge_token', bbcs_challenge_token);
+	}
+
+	var additionalParams = new URLSearchParams(d);
+	for (var pair of additionalParams.entries()) {
+		data.append(pair[0], pair[1]);
+	}
+
+	var xhr = new XMLHttpRequest();
+	xhr.open('POST', ajaxEndpoint, true);
+	xhr.timeout = bbcsDdosRetryCount > 0 ? 10000 : 5000;
+
+	xhr.onload = function() {
+		if (xhr.status == 200) {
+			bbcsDebugLog('Plugin status: ' + xhr.status);
+			try {
+				var responseText = xhr.responseText.trim(); 
+				bbcsDebugLog('Response text:', responseText); 
+
+				if (responseText) {
+					var obj = JSON.parse(responseText); 
+
+					
+					if (typeof(obj.cookie) == "string") {
+												var d = new Date();
+						d.setTime(d.getTime() + (604800 * 1000)); 
+						var expires = "expires=" + d.toUTCString();
+						try { sessionStorage.removeItem('bbcsMode8Retries'); } catch(e) {}
+						document.cookie = "0e4b448c97627eb9c44501204aed7c=" + obj.cookie + "-1796726741; SameSite=Lax;; " + expires + "; path=/;";
+												document.getElementById("content").innerHTML = "Доступ разрешен. Перенаправление...";
+						setTimeout(function() { window.location.href = "/stoimost-seo-prodvizhenija"; }, 0);
+											} else {
+						botblocker_captcha_render(); 
+						bbcsDebugLog('Bad bot detected');
+					}
+
+					if (typeof(obj.error) == "string") {
+													if (obj.error == "CiberSecure Account Not Found" 
+							|| obj.error == "This domain don't have a valid license" 
+							|| obj.error == "Subscription Expired" 
+							|| obj.error == "This domain is not registered or not active"
+							|| obj.error == "Your request has been denied.") {
+								const ErrorMsg = document.createElement('div');
+								ErrorMsg.innerHTML = '<h1 style="text-align:center; color:red;">' + obj.error + '</h1>';
+								document.body.insertAdjacentElement('afterbegin', ErrorMsg);
+								document.getElementById("content").style.visibility = "hidden";
+								document.getElementById("content").innerHTML = '';
+							} else if (obj.error == "Cookies disabled") {
+								document.getElementById("content").innerHTML = "<h2 style=\"text-align:center; color:red;\">В вашем браузере отключены файлы cookie. Включите cookies, чтобы продолжить.</h2>";
+							}
+												if (obj.error == "timeout" || obj.error == "Wrong Click") {
+														var r = 0;
+							try { r = parseInt(sessionStorage.getItem('bbcsMode8Retries') || '0', 10); } catch(e) {}
+							if (r < 2) {
+								try { sessionStorage.setItem('bbcsMode8Retries', String(r + 1)); } catch(e) {}
+								window.location.reload();
+								return;
+							}
+														document.getElementById("content").innerHTML = "Загрузка...";
+							window.location.href = "/stoimost-seo-prodvizhenija";
+						}
+					}
+				} else {
+					bbcsDebugWarn('Empty or invalid response from server.');
+				}
+			} catch (e) {
+				bbcsDebugError('Error parsing JSON:', e);
+				bbcsDebugLog('Response text received:', xhr.responseText);
+				if (bbcs_isDdosResponse(xhr.responseText)) {
+					if (bbcs_handleDdosResponse(xhr.responseText, s, d, x)) return;
+				}
+								botblocker_captcha_render(); 
+			}
+
+		} else {
+			bbcsDebugLog('Error: ' + xhr.status);
+			if (ajaxEndpoint !== bbcsVerifyUrl && bbcsVerifyUrl) {
+				bbcsDebugLog('admin-ajax.php returned ' + xhr.status + ', trying verify endpoint');
+				fb7c5c00468b342f67f7edf02a3f9998c(s, d, x, bbcsVerifyUrl);
+				return;
+			}
+			if (bbcs_isDdosResponse(xhr.responseText)) {
+				if (bbcs_handleDdosResponse(xhr.responseText, s, d, x)) return;
+			}
+						botblocker_captcha_render(); 
+		}
+	};
+
+	xhr.ontimeout = function() {
+		bbcsDebugLog('timeout');
+		if (ajaxEndpoint !== bbcsVerifyUrl && bbcsVerifyUrl) {
+			bbcsDebugLog('admin-ajax.php timeout, trying verify endpoint');
+			fb7c5c00468b342f67f7edf02a3f9998c(s, d, x, bbcsVerifyUrl);
+			return;
+		}
+		if (bbcsDdosRetryCount > 0) {
+			bbcsDebugLog('Timeout during DDoS retry, redirecting');
+			window.location.href = "/stoimost-seo-prodvizhenija";
+			return;
+		}
+				botblocker_captcha_render();
+	};
+
+	xhr.onerror = function() {
+		bbcsDebugLog('error');
+		if (ajaxEndpoint !== bbcsVerifyUrl && bbcsVerifyUrl) {
+			bbcsDebugLog('admin-ajax.php error, trying verify endpoint');
+			fb7c5c00468b342f67f7edf02a3f9998c(s, d, x, bbcsVerifyUrl);
+			return;
+		}
+		if (bbcsDdosRetryCount > 0) {
+			bbcsDebugLog('Error during DDoS retry, redirecting');
+			window.location.href = "/stoimost-seo-prodvizhenija";
+			return;
+		}
+				botblocker_captcha_render();
+	};
+
+	xhr.send(data);
+}
+
+</script>
+
+<noscript>
+	<h2 style="text-align:center; color:red;">
+	В вашем браузере отключён JavaScript. Включите JavaScript, чтобы продолжить.	</h2>
+</noscript>
+</body>
+
+</html>
