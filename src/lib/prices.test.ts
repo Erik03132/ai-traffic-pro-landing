@@ -32,25 +32,27 @@ test('цены: только целые рубли и только «мес» / 
   }
 });
 
-test('цены: вилка ниже публичного рыночного ориентира', () => {
-  // docs/pricing-and-positioning.md: рынок − 20%. Если цифру поднимут выше
-  // ориентира, «дешевле рынка» перестаёт быть правдой — это ловим здесь.
-  // Обновлено 08.12.2026: цены подняты (GEO-аудит 60k, лендинг 60k, SEO 40k),
-  // ориентиры рынка пересчитаны по правилу «рынок × 0,8».
-  const market: Record<string, Record<string, number>> = {
+test('цены: не выше утверждённого потолка', () => {
+  // Потолок — решение владельца 08.12.2026 (docs/pricing-and-positioning.md §1,
+  // §1.2), а НЕ замер рынка: с этого дня цена не «рынок − 20 %», поэтому цифры
+  // ниже — верхняя граница, за которую цена не должна уехать при правке данных.
+  // Потолок = действующая цена / 0,8, то есть запас ~25 % на будущее повышение.
+  // Публичные ориентиры конкурентов живут в документе, а не здесь: у аудита мы
+  // уже дороже рынка на 54 %, и тест это не скрывает, а не проверяет.
+  const ceiling: Record<string, Record<string, number>> = {
     seo: { 'SEO-продвижение, база': 50_000, 'SEO-продвижение, расширенный': 70_000 },
     geo: { 'GEO-продвижение': 94_000, 'GEO-аудит': 75_000, 'GEO-консультация': 25_000 },
-    advertising: { 'Настройка и ведение рекламы': 37_500 },
+    advertising: { 'Настройка и ведение рекламы': 30_000 },
     landing: { 'Лендинг под ключ': 75_000, 'Сайт компании': 75_000 },
   };
 
-  for (const [slug, prices] of Object.entries(market)) {
+  for (const [slug, prices] of Object.entries(ceiling)) {
     const service = ALL.find((s) => s.slug === slug);
     assert.ok(service, `${slug}: услуга не найдена`);
-    for (const [label, ceiling] of Object.entries(prices)) {
+    for (const [label, max] of Object.entries(prices)) {
       const found: { from: number } | undefined = service.prices?.find((p) => p.label === label);
       assert.ok(found, `${slug}: нет цены «${label}»`);
-      assert.ok(found.from < ceiling, `${slug}/${label}: цена ${found.from} не ниже рынка ${ceiling}`);
+      assert.ok(found.from < max, `${slug}/${label}: цена ${found.from} выше потолка ${max}`);
     }
   }
 });
