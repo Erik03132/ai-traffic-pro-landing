@@ -104,8 +104,8 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- Hero -->
   <section class="w-full border-b border-stone-200 bg-white">
-    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8">
           <div class="flex items-center gap-3 mb-6">
             <span class="w-11 h-11 rounded-2xl bg-white border border-stone-200 flex items-center justify-center font-mono-index text-mono-index font-semibold text-terracotta-600">
@@ -146,80 +146,111 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
           <div class="mt-8">
             <a
+              href="#includes"
+              class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:text-terracotta-600 hover:decoration-terracotta-600 transition-colors"
+            >
+              Что входит в работу
+              <span class="material-symbols-outlined text-base align-middle">arrow_downward</span>
+            </a>
+          </div>
+
+          <!-- Короткие факты под CTA: заполняют левую колонку и снимают
+               базовые вопросы до скролла. Цифры берём из данных услуги. -->
+          <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-5">
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Первый этап
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">{service.steps[0]?.period}</dd>
+            </div>
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Стоимость
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">
+                {service.prices?.length ? `от ${fmtPrice(service.prices[0].from)} ₽` : 'по запросу'}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 mb-1">
+                Формат
+              </dt>
+              <dd class="font-body-md text-body-md text-stone-900">договор, план и отчёт</dd>
+            </div>
+          </dl>
+
+          <!-- Мини-таймлайн: весь процесс виден до скролла, данные — service.steps. -->
+          <ol class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
+            {service.steps.map((s, i) => (
+              <li class="relative border-t border-stone-300 pt-3">
+                <span class="absolute -top-[5px] left-0 w-2.5 h-2.5 rounded-full bg-terracotta-600" />
+                <span class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 block mb-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="font-body-sm text-body-sm text-stone-900 font-medium block leading-snug">{s.title}</span>
+                <span class="font-mono-label text-mono-label text-stone-500 block mt-1">{s.period}</span>
+              </li>
+            ))}
+          </ol>
+
+          <!-- Каналы видимости: только для поиска и GEO, на остальных услугах нерелевантно. -->
+          {(service.slug === 'seo' || service.slug === 'geo') && (
+            <p class="mt-8 max-w-2xl font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600">
+              Ищут в:{' '}
+              <span class="text-stone-700">Яндекс · Google · ChatGPT · Perplexity · Яндекс Нейро</span>
+            </p>
+          )}
+        </div>
+
+        <!-- Светлая панель-резюме: типографика вместо контраста, цвет — только в цене. -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl border border-stone-200 bg-stone-50 p-6 sm:p-8">
+            <span class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 block mb-1">
+              Метрика
+            </span>
+            <span class="font-body-md text-body-md text-stone-900 block">{service.metric}</span>
+
+            <div class="mt-6 pt-6 border-t border-stone-200">
+              <span class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600 block mb-2">
+                Стоимость
+              </span>
+              {service.prices?.length ? (
+                <>
+                  <span class="accent-italic text-3xl text-terracotta-600 block leading-tight">
+                    от {fmtPrice(service.prices[0].from)} ₽
+                  </span>
+                  <span class="font-body-sm text-body-sm text-stone-500 block mt-1">
+                    {service.prices[0].unit === 'мес' ? 'в месяц' : 'разово'} · {service.prices[0].label}
+                  </span>
+                  {service.prices.length > 1 && (
+                    <span class="font-body-sm text-body-sm text-stone-500 block mt-2">
+                      расширенный тариф — от {fmtPrice(service.prices[1].from)} ₽
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span class="font-body-md text-body-md text-stone-900 block">по запросу</span>
+              )}
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-stone-200 flex items-baseline justify-between gap-4">
+              <span class="font-mono-label text-mono-label uppercase tracking-wider text-terracotta-600">
+                Первый этап
+              </span>
+              <span class="font-body-sm text-body-sm text-stone-900 text-right">{service.steps[0]?.period}</span>
+            </div>
+
+            <a
               href="#lead"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-stone-900 text-on-primary font-body-sm text-body-sm font-semibold hover:bg-stone-800 transition-all duration-150 text-center active:scale-[0.99]"
+              class="mt-8 inline-flex items-center gap-2 font-body-sm text-body-sm font-semibold text-stone-900 underline decoration-terracotta-400 underline-offset-4 hover:text-terracotta-600 hover:decoration-terracotta-600 transition-colors"
             >
               Оставить заявку
               <span class="material-symbols-outlined text-base align-middle">arrow_outward</span>
             </a>
-          </div>
-        </div>
 
-        <div class="lg:col-span-4">
-          <div class="rounded-2xl border border-stone-200 bg-stone-100 p-4 sm:p-6 space-y-5">
-            <div>
-              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
-                Метрика
-              </span>
-              <span class="font-body-md text-body-md text-stone-900">{service.metric}</span>
-            </div>
-            <div class="border-t border-sage-200 pt-4">
-              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
-                Кому подходит
-              </span>
-              <span class="font-body-md text-body-md text-stone-900">{service.forWhom}</span>
-            </div>
-            <div class="border-t border-sage-200 pt-4">
-              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-3">
-                Что получите
-              </span>
-              <ul class="space-y-3">
-                {service.outcomes.slice(0, 3).map((o) => (
-                  <li class="flex items-start gap-2.5">
-                    <span class="material-symbols-outlined text-sage-600 text-base mt-0.5 shrink-0">
-                      check_circle
-                    </span>
-                    <span class="font-body-sm text-body-sm text-stone-900 leading-relaxed">{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="border-t border-sage-200 pt-4">
-              {service.prices?.length ? (
-                <div class="space-y-3">
-                  <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
-                    Стоимость
-                  </span>
-                  {service.prices.map((p) => (
-                    <div>
-                      <div class="flex items-baseline gap-x-2 flex-wrap">
-                        <span class="font-body-md text-body-md font-semibold text-stone-900">
-                          от {fmtPrice(p.from)} ₽
-                        </span>
-                        <span class="font-body-sm text-body-sm text-stone-500">
-                          {p.unit === 'мес' ? 'в месяц' : 'разово'}
-                        </span>
-                      </div>
-                      <span class="font-body-sm text-body-sm text-stone-900 block">{p.label}</span>
-                      {p.note && (
-                        <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed block">
-                          {p.note}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                  <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed block">
-                    Нижняя граница вилки. Итог зависит от объёма и фиксируется в договоре.
-                  </span>
-                </div>
-              ) : (
-                <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
-                  Стоимость:{' '}
-                  <span class="font-semibold text-stone-900">по запросу</span>
-                  — считаем после короткой вводной.
-                </span>
-              )}
-            </div>
+            <p class="mt-4 font-body-sm text-body-sm text-stone-500 leading-relaxed">
+              {service.forWhom}. Нижняя граница вилки: итог зависит от объёма и фиксируется в договоре.
+            </p>
           </div>
         </div>
       </div>
@@ -254,9 +285,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   )}
 
   <!-- С какой проблемой приходят -->
-  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [01 / ПРОБЛЕМЫ]
         </span>
@@ -283,10 +314,33 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
     </div>
   </section>
 
-  <!-- Как это работает -->
-  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+  <!-- Кому подходит -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [01.5 / КОМУ ПОДХОДИТ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
+          Кому это <span class="accent-italic">подходит</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {service.audience.map((a) => (
+          <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+            <h3 class="text-lg font-medium text-stone-900 mb-1.5">{a.title}</h3>
+            <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Как это работает -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [02 / КАК ЭТО РАБОТАЕТ]
         </span>
@@ -299,7 +353,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
         <!-- Вертикальная линия прогресса — только между первым и последним шагом -->
         <div class="hidden lg:block absolute left-[70px] top-[7px] bottom-[7px] w-px bg-stone-200" />
         
-        <div class="space-y-10 lg:space-y-16">
+        <div class="space-y-8 lg:space-y-10">
           {service.steps.map((s, i) => (
             <div class="relative flex gap-4 sm:gap-6 group">
               <!-- Номер шага -->
@@ -332,9 +386,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   </section>
 
   <!-- Как решаем -->
-  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-      <div class="mb-14">
+      <div class="mb-8">
         <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
           [03 / КАК РЕШАЕМ]
         </span>
@@ -363,9 +417,43 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
     </div>
   </section>
 
+  <!-- Что входит в работу -->
+  {service.includes && service.includes.length > 0 && (
+    <section id="includes" class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+      <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-4">
+            <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+              [03.1 / СОСТАВ РАБОТ]
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
+              Что входит <span class="accent-italic">в работу</span>
+            </h2>
+            <p class="font-body-md text-body-md text-stone-700 leading-relaxed mt-3">
+              Полный список по направлению, без «и другие работы по договорённости». Объём под ваш проект фиксируем в договоре.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              {service.includes.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-sage-600 text-base mt-0.5 shrink-0">
+                    check_circle
+                  </span>
+                  <span class="font-body-sm text-body-sm text-stone-900 leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- GEO-слой (только для SEO) -->
   {service.slug === 'seo' && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -435,7 +523,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ИНТЕГРАЦИОННЫЙ СЛОЙ (только для CRM) -->
   {service.slug === 'crm' && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -505,9 +593,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ТЕХНОЛОГИЧЕСКИЙ СТЕК (только для CRM) -->
   {service.slug === 'crm' && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.6 / ТЕХНОЛОГИЧЕСКИЙ СТЕК]
           </span>
@@ -556,9 +644,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ПЛОЩАДКИ ПРОДАЖ (только для ecommerce) -->
   {service.slug === 'ecommerce' && service.salesChannels && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.5 / ПЛОЩАДКИ ПРОДАЖ]
           </span>
@@ -588,7 +676,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ИЗ ЧЕГО СОСТОИТ КАРТОЧКА (только для ecommerce) -->
   {service.slug === 'ecommerce' && service.cardParts && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -627,9 +715,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- СИНХРОНИЗАЦИЯ ДАННЫХ (только для ecommerce) -->
   {service.slug === 'ecommerce' && service.dataSync && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.7 / ЕДИНЫЙ КАТАЛОГ]
           </span>
@@ -659,9 +747,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ПУТЬ ЗАЯВКИ (у услуг, где важен процесс обработки обращения) -->
   {service.flow && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.4 / ОТ ЗАЯВКИ ДО СДЕЛКИ]
           </span>
@@ -686,7 +774,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
                 {st.desc}
               </p>
               <div class="mt-4 pt-4 border-t border-stone-200">
-                <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+                <span class="font-mono-label text-mono-label uppercase text-terracotta-600 block mb-1">
                   Метрика этапа
                 </span>
                 <span class="font-body-sm text-body-sm text-stone-900 font-medium">
@@ -715,9 +803,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ЭТАПЫ ВОРОНКИ (только для leadgen) -->
   {service.slug === 'leadgen' && service.funnelStages && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.5 / ЭТАПЫ ВОРОНКИ]
           </span>
@@ -742,7 +830,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
                 {f.desc}
               </p>
               <div class="mt-4 pt-4 border-t border-stone-200">
-                <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+                <span class="font-mono-label text-mono-label uppercase text-terracotta-600 block mb-1">
                   Метрика
                 </span>
                 <span class="font-body-sm text-body-sm text-stone-900 font-medium">
@@ -758,9 +846,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- КАНАЛЫ ПРИВЛЕЧЕНИЯ (только для leadgen) -->
   {service.slug === 'leadgen' && service.leadChannels && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.6 / КАНАЛЫ ПРИВЛЕЧЕНИЯ]
           </span>
@@ -787,7 +875,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- КВАЛИФИКАЦИЯ ОБРАЩЕНИЙ (только для leadgen) -->
   {service.slug === 'leadgen' && service.qualification && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -826,9 +914,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ТИПЫ САЙТОВ (только для landing) -->
   {service.slug === 'landing' && service.siteTypes && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.5 / ЧТО СОБИРАЕМ]
           </span>
@@ -855,9 +943,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ТЕХНОЛОГИИ (только для landing) -->
   {service.slug === 'landing' && service.techStack && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.6 / ТЕХНОЛОГИИ]
           </span>
@@ -884,7 +972,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ЧЕК-ЛИСТ ПЕРЕД ЗАПУСКОМ (только для landing) -->
   {service.slug === 'landing' && service.launchChecks && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -923,9 +1011,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ПЛОЩАДКИ (только для SMM) -->
   {service.slug === 'smm' && service.platforms && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.5 / ПЛОЩАДКИ]
           </span>
@@ -952,7 +1040,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ФОРМАТЫ КОНТЕНТА (только для SMM) -->
   {service.slug === 'smm' && service.contentFormats && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -991,9 +1079,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- КАНАЛЫ РЕКЛАМЫ (только для advertising) -->
   {service.slug === 'advertising' && service.channels && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.5 / КАНАЛЫ РЕКЛАМЫ]
           </span>
@@ -1020,7 +1108,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- ФОРМАТЫ И ИНСТРУМЕНТЫ (только для advertising) -->
   {service.slug === 'advertising' && service.adFormats && (
-    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
           <div class="lg:col-span-5">
@@ -1059,9 +1147,9 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
 
   <!-- КОНТЕНТ-ПЛАН И БЕСПЛАТНЫЕ ПОСТЫ (только для advertising) -->
   {service.slug === 'advertising' && service.contentPlan && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
       <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-14">
+        <div class="mb-8">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
             [03.7 / КОНТЕНТ-ПЛАН И БЕСПЛАТНЫЕ ПОСТЫ]
           </span>
@@ -1155,7 +1243,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   -->
   {
     (service.comparison || service.facts || service.sources) && (
-      <section class="w-full border-b border-stone-200 bg-white py-8 md:py-28">
+      <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
         <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
           {service.comparison && (
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16">
@@ -1212,7 +1300,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
           )}
 
           {service.facts && service.facts.length > 0 && (
-            <div class="mt-14 border-t border-stone-200 pt-8">
+            <div class="mt-8 border-t border-stone-200 pt-8">
               <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
                 [03.85 / ПРОВЕРЯЕМЫЕ ФАКТЫ]
               </span>
@@ -1244,7 +1332,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
           )}
 
           {service.sources && (
-            <div class="mt-14 border-t border-stone-200 pt-8">
+            <div class="mt-8 border-t border-stone-200 pt-8">
               <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-4">
                 [03.9 / ИСТОЧНИКИ]
               </span>
@@ -1342,7 +1430,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   <!-- Статьи блога по теме (перелинковка услуга ↔ блог, задача 2.7 ROADMAP) -->
   {
     relatedArticles.length > 0 && (
-      <section class="w-full border-t border-stone-200 bg-white py-8 md:py-28">
+      <section class="w-full border-t border-stone-200 bg-white py-8 md:py-16">
         <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
           <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
             [04 / МАТЕРИАЛЫ]
@@ -1385,10 +1473,10 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
   />
 
   <!-- Форма заявки -->
-  <section class="w-full border-t border-stone-200 bg-stone-100 py-8 md:py-28" id="lead">
+  <section class="w-full border-t border-stone-200 bg-stone-100 py-8 md:py-16" id="lead">
     <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
       <div class="border border-stone-200 bg-white rounded-2xl p-4 sm:p-8 md:p-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5">
             <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
               [06 / ЗАЯВКА]
