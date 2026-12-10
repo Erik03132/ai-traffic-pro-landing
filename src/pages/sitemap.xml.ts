@@ -46,6 +46,7 @@ const CONTENT_LASTMOD: Record<string, string> = {
   '/geo-audit/': '2026-11-24',
   '/geo-audit/methodology/': '2026-11-24',
   '/requisites/': '2026-11-09',
+  '/llm-info/': '2026-12-10',
   '/privacy/': '2026-11-09',
 };
 
