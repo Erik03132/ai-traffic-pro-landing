@@ -70,8 +70,8 @@ test('Offer: собирается из данных и несёт период',
   }
   const audit = offers.find((o) => o.name === 'GEO-аудит');
   assert.ok(audit);
-  // Цена поднята 08.12.2026: 29 000 → 60 000 (перестал быть «якорем входа»). 
-  assert.equal(audit.price, 60_000);
+  // 08.12.2026 поднимали до 60 000, 10.12.2026 владелец вернул 29 000.
+  assert.equal(audit.price, 29_000);
   assert.equal(audit.priceSpecification.unitText, 'разово');
 });
 
