@@ -1,5 +1,5 @@
 /**
- * AI-TRAFFIC-PRO — ЕДИНЫЙ ИСТОЧНИК ИСТОЧНИК ИСТИНЫ ПО КОНТЕНТУ.
+ * Нейроцит — ЕДИНЫЙ ИСТОЧНИК ИСТОЧНИК ИСТИНЫ ПО КОНТЕНТУ.
  *
  * Из этого файла генерируются: страницы, `<title>`/description/canonical, sitemap,
  * robots, JSON-LD, footer, навигация, FAQ и ответы чат-бота.
@@ -9,7 +9,7 @@
  */
 
 /** Канон. Меняем здесь — меняется везде: canonical, sitemap, robots, JSON-LD, Open Graph. */
-export const SITE_URL = 'https://ai-traffic-pro.ru';
+export const SITE_URL = 'https://neyrocite.ru';
 
 /**
  * Адреса API. Слэш на конце обязателен: в Astro включён `trailingSlash: 'always'`,
@@ -24,7 +24,7 @@ export const SITE_URL = 'https://ai-traffic-pro.ru';
  * `PUBLIC_API_FALLBACK_URL` — резервный адрес API на другой инфраструктуре.
  * Если Worker недоступен (сеть, троттлинг CF, лимит), заявка уходит туда:
  * терять её нельзя, это деньги. Пусто = резерва нет.
- * С 10.11.2026 резерв отключён: VPS выведен, `api.ai-traffic-pro.ru` не
+ * С 10.11.2026 резерв отключён: VPS выведен, `api.neyrocite.ru` не
  * отвечает, Worker — единственный API. Механизм остаётся в коде на случай,
  * когда появится вторая площадка. Повтор — только при сетевой ошибке: на 5xx
  * запрещён, иначе клиент получит две заявки (см. `src/lib/submit-lead.ts`).
@@ -55,7 +55,7 @@ export const YM_COUNTER_ID = (import.meta.env.PUBLIC_YM_COUNTER_ID ?? '').trim()
 
 export const SITE = {
   url: SITE_URL,
-  name: 'AI-TRAFFIC-PRO',
+  name: 'Нейроцит',
   tagline: 'Маркетинг, технологии и системный подход.',
   description:
     'Маркетинговое агентство полного цикла: реклама, SEO, GEO, SMM, сайты и e-commerce. Считаем стоимость заявки, а не клики. Отчётность и договор.',
@@ -87,10 +87,10 @@ export const SITE = {
     okved: '82.11 — Деятельность административно-хозяйственная комплексная',
     /**
      * Email для связи. Доменная почта: Cloudflare Email Routing пересылает
-     * `info@ai-traffic-pro.ru` на личный gmail владельца (проверено 22.11.2026 —
+     * `info@neyrocite.ru` на личный gmail владельца (проверено 22.11.2026 —
      * тестовое письмо с Mail.ru дошло). Отдельного ящика нет, это пересылка.
      */
-    email: 'info@ai-traffic-pro.ru',
+    email: 'info@neyrocite.ru',
     phone: '+7 (495) 923-46-44',
     telegram: 'erik03132',
     /** Банковские реквизиты для оплаты по счёту. */
@@ -125,7 +125,7 @@ export const SITE = {
    * Публичные профили бренда — для `Organization.sameAs` в JSON-LD.
    *
    * Зачем: поиск и нейросети склеивают сущность по внешним ссылкам. Без
-   * `sameAs` «AI-TRAFFIC-PRO» на сайте и тот же бренд в Дзене/VK для модели
+   * `sameAs` «Нейроцит» на сайте и тот же бренд в Дзене/VK для модели
    * разные организации. Список — из `docs/distribution/channels.md`
    * (единый источник ссылок): службный бот публикации сюда не попадает.
    */
@@ -144,10 +144,9 @@ export const SITE = {
    * свою сущность — значит помогать подмене (замер 24.11.2026, B1/C7).
    */
   alternateNames: [
-    'AI Traffic PRO',
-    'AI-Traffic PRO',
-    'AI-Traffic ПРО',
-    'Ай-Трафик Про',
+    'Нейроцит',
+    'Neyrocite',
+    'AI-TRAFFIC-PRO',
   ],
 } as const;
 
@@ -371,10 +370,10 @@ export const SERVICE_OPTIONS = [
  */
 export const HOME = {
   meta: {
-    title: 'AI-Traffic Pro — реклама, SEO, GEO, SMM и сайты с ИИ',
+    title: 'Нейроцит — реклама, SEO, GEO, SMM и сайты с ИИ',
     description:
       'Маркетинговое агентство полного цикла: реклама, SEO, GEO, SMM, сайты и e-commerce. Считаем стоимость заявки, а не клики. Отчётность и договор.',
-    ogTitle: 'ai-traffic-pro — маркетинговое агентство полного цикла',
+    ogTitle: 'Нейроцит — маркетинговое агентство полного цикла',
     ogDescription:
       'Диагностика → план → запуск → измерение. Реклама, SEO, GEO, SMM, сайты, e-commerce. Считаем стоимость заявки, а не клики.',
   },

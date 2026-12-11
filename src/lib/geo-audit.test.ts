@@ -24,7 +24,7 @@ import {
 import { geo } from '../data/services/geo.ts';
 import { geoAuditBreadcrumbLd, geoAuditLd } from './geo-audit.ts';
 
-const SITE_URL = 'https://ai-traffic-pro.ru';
+const SITE_URL = 'https://neyrocite.ru';
 const rur = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
 test('аудит: цена — та же, что в прайсе GEO-услуги', () => {

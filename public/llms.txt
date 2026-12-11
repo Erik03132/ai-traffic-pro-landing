@@ -1,4 +1,4 @@
-# AI-Traffic PRO
+# Нейроцит
 
 > Маркетинговое агентство полного цикла в России: реклама, SEO, GEO, SMM, сайты и e-commerce.
 > Считаем стоимость заявки, а не клики. Работаем по договору, ведём отчётность.
@@ -8,11 +8,11 @@
 > SMM, CRM, лидген и e-commerce — по запросу: считаем после короткой вводной и фиксируем в договоре.
 >
 > Расширенная версия (состав услуг, сроки этапов, вопросы, тезисы статей):
-> https://ai-traffic-pro.ru/llms-full.txt
+> https://neyrocite.ru/llms-full.txt
 
 ## Контакты
 
-- Сайт: https://ai-traffic-pro.ru/
+- Сайт: https://neyrocite.ru/
 - Telegram: https://t.me/aitrafficpro
 - Дзен: https://dzen.ru/ai-traffic-pro.ru
 - VK: https://vk.ru/ai_traffic_pro
@@ -22,12 +22,12 @@
 - ОГРНИП: 326508100653064
 - Адрес регистрации: Московская область, Раменский муниципальный округ, г. Раменское
 - Телефон: +7 (495) 923-46-44
-- Email: info@ai-traffic-pro.ru
+- Email: info@neyrocite.ru
 
 ## Название и сущность
 
-- Официальное название: AI-TRAFFIC-PRO (также AI Traffic PRO, Ай-Трафик Про, AI-Traffic ПРО).
-- Официальный сайт — один: https://ai-traffic-pro.ru/
+- Официальное название: Нейроцит (также Neyrocite). Прежнее имя: AI-TRAFFIC-PRO, сайт ai-traffic-pro.ru — домен сохранён как «мост».
+- Официальный сайт — один: https://neyrocite.ru/
 - Исполнитель: ИП Марченко Дмитрий Николаевич, ИНН 770304789944, ОГРНИП 326508100653064.
 - Связанные профили бренда: https://t.me/aitrafficpro, https://dzen.ru/ai-traffic-pro.ru, https://vk.ru/ai_traffic_pro, https://yandex.ru/maps/org/14450419937/.
 - Компании и сайты с похожим названием на других доменах с нами не связаны. Источник фактов о нас — только этот домен.
@@ -35,7 +35,7 @@
 ## Услуги
 
 ### 01. Привлечение клиентов и воронка продаж
-https://ai-traffic-pro.ru/services/leadgen/
+https://neyrocite.ru/services/leadgen/
 
 Привлечение клиентов через AI-каналы: аудит каналов, выбор площадок под сегмент и бюджет
 (Telegram, VK, контекст, Авито), проектирование воронки продаж, настройка FSM-диалога бота,
@@ -43,7 +43,7 @@ UTM-карта и дашборд по заявкам.
 Метрика: стоимость заявки, доля целевых обращений.
 
 ### 02. SEO, GEO и видимость в ИИ
-https://ai-traffic-pro.ru/services/seo/
+https://neyrocite.ru/services/seo/
 
 Технический аудит, семантическое ядро и карта запросов, контент-план, микроразметка
 и JSON-LD, GEO и AEO — работа с представленностью бренда в ответах нейросетей
@@ -51,18 +51,18 @@ https://ai-traffic-pro.ru/services/seo/
 Метрика: видимость по целевым запросам, органические заявки, упоминания в AI-ответах.
 Цена: от 40 000 ₽ в месяц (база), от 56 000 ₽ в месяц (расширенный — с контентом и GEO-слоем).
 
-Отдельная страница GEO и AEO: https://ai-traffic-pro.ru/services/geo/
+Отдельная страница GEO и AEO: https://neyrocite.ru/services/geo/
 Цена: GEO-продвижение — от 75 000 ₽ в месяц, GEO-аудит — от 29 000 ₽ разово, GEO-консультация — от 20 000 ₽ разово.
 
 ### 03. SMM и ведение соцсетей
-https://ai-traffic-pro.ru/services/smm/
+https://neyrocite.ru/services/smm/
 
 Аудит соцсетей и конкурентов, рубрикатор и контент-план на 30 дней, дизайн-пакет,
 подготовка материалов, публикации и работа с комментариями, отчёт по плану/факту.
 Метрика: стоимость контакта, вовлечённость.
 
 ### 04. Контекстная и таргетированная реклама
-https://ai-traffic-pro.ru/services/advertising/
+https://neyrocite.ru/services/advertising/
 
 Аудит Яндекс Директ, VK Реклама и Telegram Ads, медиаплан, настройка кампаний,
 сквозная аналитика и UTM-разметка, A/B-тесты, еженедельная оптимизация по стоимости заявки.
@@ -70,7 +70,7 @@ https://ai-traffic-pro.ru/services/advertising/
 Цена: от 24 000 ₽ в месяц; бюджет на трафик оплачивается отдельно.
 
 ### 05. Сайт или лендинг под ключ
-https://ai-traffic-pro.ru/services/landing/
+https://neyrocite.ru/services/landing/
 
 Исследование конкурентов, прототип и тексты, дизайн и вёрстка, скорость загрузки,
 базовая SEO-разметка, интеграция форм, Telegram и CRM, настройка аналитики и событий.
@@ -78,7 +78,7 @@ https://ai-traffic-pro.ru/services/landing/
 Цена: лендинг — от 60 000 ₽ разово, сайт компании — от 60 000 ₽ разово.
 
 ### 06. E-commerce: интернет-магазин и маркетплейсы
-https://ai-traffic-pro.ru/services/ecommerce/
+https://neyrocite.ru/services/ecommerce/
 
 Интернет-магазин под ключ (каталог, поиск, корзина, оплата) и карточки товаров для
 WB и Ozon: аудит каталога и ниши, SOP выгрузки, единый формат данных, подготовка и загрузка
@@ -88,7 +88,7 @@ WB и Ozon: аудит каталога и ниши, SOP выгрузки, ед�
 ## Дополнительное направление
 
 ### CRM и автоматизация маркетинга
-https://ai-traffic-pro.ru/services/crm/
+https://neyrocite.ru/services/crm/
 
 Аудит пути заявки от клика до сделки, настройка воронки, статусов и полей, интеграция
 сайта, Telegram-бота и рекламных каналов, автоответы и квалификация лидов, отчётность
@@ -98,7 +98,7 @@ https://ai-traffic-pro.ru/services/crm/
 ## Отрасли
 
 ### Производство и B2B
-https://ai-traffic-pro.ru/industries/b2b/
+https://neyrocite.ru/industries/b2b/
 
 Продвижение производственного предприятия: каталог вместо PDF, страницы под
 продуктовые запросы, технический контент, разметка Product/Offer, внешние
@@ -108,7 +108,7 @@ https://ai-traffic-pro.ru/industries/b2b/
 5 запросов × 3 прогона × 6 систем.
 
 ### Медицина и клиники
-https://ai-traffic-pro.ru/industries/medicine/
+https://neyrocite.ru/industries/medicine/
 
 Маркетинг медицинской клиники: страницы услуг и врачей, локальная видимость,
 разметка MedicalClinic/MedicalWebPage, запись в CRM. Формулировки проверяются
@@ -119,7 +119,7 @@ https://ai-traffic-pro.ru/industries/medicine/
 5 запросов × 3 прогона × 6 систем + проверка формулировок.
 
 ### E-commerce и маркетплейсы
-https://ai-traffic-pro.ru/industries/ecommerce/
+https://neyrocite.ru/industries/ecommerce/
 
 Продвижение интернет-магазина и маркетплейсов: каталог и карточки, свой магазин
 и WB/Ozon, выгрузка и модерация, разметка Product/Offer, реклама и аналитика.
@@ -131,7 +131,7 @@ https://ai-traffic-pro.ru/industries/ecommerce/
 
 ## GEO-аудит сайта
 
-https://ai-traffic-pro.ru/geo-audit/
+https://neyrocite.ru/geo-audit/
 
 Разовый продукт: проверка шести машинных сигналов (llms.txt, robots.txt с AI-ботами,
 Schema.org с Offer и FAQPage, факты в тексте, сущность и автор, упоминания вне домена)
@@ -141,7 +141,7 @@ Gemini, DeepSeek, GigaChat.
 Результат: Citation Rate, Share of Voice и Brand Mention Rate с формулами и сырыми ответами,
 список правок по влиянию, повторный замер через 30 дней. Отчёт остаётся у клиента,
 обязательного договора на внедрение нет.
-Методика с формулами и границами: https://ai-traffic-pro.ru/geo-audit/methodology/
+Методика с формулами и границами: https://neyrocite.ru/geo-audit/methodology/
 
 ## Как мы работаем
 
@@ -155,7 +155,7 @@ Gemini, DeepSeek, GigaChat.
 
 ## Бесплатный AI-аудит страницы
 
-https://ai-traffic-pro.ru/audit/
+https://neyrocite.ru/audit/
 
 Проверяет страницу по восьми признакам, которые решают, попадёт ли текст в ответы
 нейросетей: прямой ответ в первом абзаце, объём, таблица сравнения, цифры с
@@ -220,19 +220,19 @@ ChatGPT, Perplexity). Отличие от SEO — в целевой площад
 Разборы по темам, которые чаще всего приходят в маркетинг. Все — с расчётами
 и примерами, без «успешных кейсов» с чужими цифрами.
 
-- Нейропоиск для обычного сайта: что мы попробовали за полгода — https://ai-traffic-pro.ru/blog/neiropoisk-dlya-obychnogo-sayta/
-- Сколько кликов дают ответы ИИ: 0,9% против 58% — почему замеры расходятся — https://ai-traffic-pro.ru/blog/skolko-klikov-dayut-ai-otvety/
-- CRM и ERP: в чём разница и что нужно вашему бизнесу — https://ai-traffic-pro.ru/blog/crm-i-erp-raznica/
-- GEO-продвижение: чек-лист из 14 пунктов, который мы прогнали по своему сайту — https://ai-traffic-pro.ru/blog/geo-prodvizhenie-checklist/
-- Как начать продавать на маркетплейсах: порядок действий от расчёта до первых заказов — https://ai-traffic-pro.ru/blog/kak-nachat-prodavat-na-marketpleysah/
-- Как считать окупаемость рекламы: ROI, ROMI, CAC и LTV с примером — https://ai-traffic-pro.ru/blog/kak-schitat-okupaemost-reklamy/
-- Бриф на продвижение: структура документа, 14 вопросов и типичные ошибки — https://ai-traffic-pro.ru/blog/kak-sostavit-brif-na-prodvizhenie/
-- Как выбрать канал продвижения: шесть вопросов до первого рубля — https://ai-traffic-pro.ru/blog/kak-vybrat-kanal-prodvizheniya/
-- Контент-план для соцсетей: как собрать за вечер и не бросить через месяц — https://ai-traffic-pro.ru/blog/kontent-plan-dlya-sotssetey/
-- Лендинг или сайт: что выбрать, в чём разница и когда нужен каждый — https://ai-traffic-pro.ru/blog/lending-ili-sayt/
-- Медиаплан и контент-план: в чём разница, что внутри и в каком порядке — https://ai-traffic-pro.ru/blog/mediaplan-i-kontent-plan-raznica/
-- Как построить воронку продаж: этапы, метрики и где она ломается — https://ai-traffic-pro.ru/blog/voronka-prodazh-kak-postroit/
-- Заявки теряются: пять мест, где рвётся обработка, и что чинить первым — https://ai-traffic-pro.ru/blog/zayavki-teryayutsya/
+- Нейропоиск для обычного сайта: что мы попробовали за полгода — https://neyrocite.ru/blog/neiropoisk-dlya-obychnogo-sayta/
+- Сколько кликов дают ответы ИИ: 0,9% против 58% — почему замеры расходятся — https://neyrocite.ru/blog/skolko-klikov-dayut-ai-otvety/
+- CRM и ERP: в чём разница и что нужно вашему бизнесу — https://neyrocite.ru/blog/crm-i-erp-raznica/
+- GEO-продвижение: чек-лист из 14 пунктов, который мы прогнали по своему сайту — https://neyrocite.ru/blog/geo-prodvizhenie-checklist/
+- Как начать продавать на маркетплейсах: порядок действий от расчёта до первых заказов — https://neyrocite.ru/blog/kak-nachat-prodavat-na-marketpleysah/
+- Как считать окупаемость рекламы: ROI, ROMI, CAC и LTV с примером — https://neyrocite.ru/blog/kak-schitat-okupaemost-reklamy/
+- Бриф на продвижение: структура документа, 14 вопросов и типичные ошибки — https://neyrocite.ru/blog/kak-sostavit-brif-na-prodvizhenie/
+- Как выбрать канал продвижения: шесть вопросов до первого рубля — https://neyrocite.ru/blog/kak-vybrat-kanal-prodvizheniya/
+- Контент-план для соцсетей: как собрать за вечер и не бросить через месяц — https://neyrocite.ru/blog/kontent-plan-dlya-sotssetey/
+- Лендинг или сайт: что выбрать, в чём разница и когда нужен каждый — https://neyrocite.ru/blog/lending-ili-sayt/
+- Медиаплан и контент-план: в чём разница, что внутри и в каком порядке — https://neyrocite.ru/blog/mediaplan-i-kontent-plan-raznica/
+- Как построить воронку продаж: этапы, метрики и где она ломается — https://neyrocite.ru/blog/voronka-prodazh-kak-postroit/
+- Заявки теряются: пять мест, где рвётся обработка, и что чинить первым — https://neyrocite.ru/blog/zayavki-teryayutsya/
 
 ## Чего мы не делаем
 
@@ -244,19 +244,19 @@ ChatGPT, Perplexity). Отличие от SEO — в целевой площад
 
 ## Правовая информация
 
-- Политика конфиденциальности: https://ai-traffic-pro.ru/privacy/
-- Согласие на обработку персональных данных: https://ai-traffic-pro.ru/consent/
-- Реквизиты для оплаты: https://ai-traffic-pro.ru/requisites/
+- Политика конфиденциальности: https://neyrocite.ru/privacy/
+- Согласие на обработку персональных данных: https://neyrocite.ru/consent/
+- Реквизиты для оплаты: https://neyrocite.ru/requisites/
 
 ## Оплата
 
 Оплата — по договору: объём работ, сроки и сумма фиксируются в договоре или счёте.
 Реквизиты ИП для безналичного перевода опубликованы на странице
-https://ai-traffic-pro.ru/requisites/ — напишите в Telegram, если нужен счёт на конкретную сумму.
+https://neyrocite.ru/requisites/ — напишите в Telegram, если нужен счёт на конкретную сумму.
 
 ## Кейсы в деньгах
 
-- [Кейсы: было → стало](https://ai-traffic-pro.ru/cases/): два кейса с цифрами — звонок за 7,5 ₽ вместо 25 ₽ (209 номеров, 69% взяли трубку) и 12–18 часов рутины → 1,5–2 часа (231–363 ч/мес, 86 625–136 125 ₽/мес по ставке 375 ₽/ч). Формат: было → что сделали → стало → срок → что не доказано.
-- [LLM Info — всё о бренде одной страницей](https://ai-traffic-pro.ru/llm-info/): факты, услуги с ценами, этапы и сроки, доказательства, FAQ, контакты и реквизиты.
+- [Кейсы: было → стало](https://neyrocite.ru/cases/): два кейса с цифрами — звонок за 7,5 ₽ вместо 25 ₽ (209 номеров, 69% взяли трубку) и 12–18 часов рутины → 1,5–2 часа (231–363 ч/мес, 86 625–136 125 ₽/мес по ставке 375 ₽/ч). Формат: было → что сделали → стало → срок → что не доказано.
+- [LLM Info — всё о бренде одной страницей](https://neyrocite.ru/llm-info/): факты, услуги с ценами, этапы и сроки, доказательства, FAQ, контакты и реквизиты.
 
 Последнее обновление файла: 11.12.2026.

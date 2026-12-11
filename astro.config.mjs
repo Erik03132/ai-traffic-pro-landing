@@ -15,7 +15,7 @@ import tailwindcss from '@tailwindcss/vite';
  */
 export default defineConfig({
   // Канон сайта. Используется для canonical, sitemap, robots, JSON-LD.
-  site: 'https://ai-traffic-pro.ru',
+  site: 'https://neyrocite.ru',
   output: 'static',
   trailingSlash: 'always',
   integrations: [],

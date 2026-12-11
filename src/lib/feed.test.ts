@@ -12,7 +12,7 @@ import {
   rfc822,
 } from './feed.ts';
 
-const SITE = 'https://ai-traffic-pro.ru';
+const SITE = 'https://neyrocite.ru';
 
 const article = (patch: Partial<Article> = {}): Article => ({
   slug: 'test-article',
@@ -85,7 +85,7 @@ test('renderArticleHtml: текст, подразделы, таблица, FAQ �
     SITE,
   );
 
-  assert.match(html, /<figure><img src="https:\/\/ai-traffic-pro\.ru\/blog\/test-article\.jpg"/);
+  assert.match(html, /<figure><img src="https:\/\/neyrocite\.ru\/blog\/test-article\.jpg"/);
   assert.match(html, /<p>Лид статьи\.<\/p>/);
   assert.match(html, /<h2>Раздел<\/h2>/);
   assert.match(html, new RegExp(`<a href="${SITE}/services/seo/">ссылкой</a>`));

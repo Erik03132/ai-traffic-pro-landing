@@ -54,7 +54,7 @@ export function organizationLd() {
     // одноимённых доменов, которые она цитирует вместо нас (замер 24.11.2026).
     alternateName: [...SITE.alternateNames],
     disambiguatingDescription:
-      'Российское маркетинговое агентство AI-TRAFFIC-PRO. Официальный сайт один — ai-traffic-pro.ru; компании и сайты с похожими названиями на других доменах с нами не связаны.',
+      'Российское маркетинговое агентство Нейроцит. Официальный сайт один — neyrocite.ru; компании и сайты с похожими названиями на других доменах с нами не связаны.',
     areaServed: { '@type': 'Country', name: 'Россия' },
     knowsLanguage: 'ru-RU',
     // Внешние профили бренда: склеивают сайт, Дзен, VK и Telegram в одну
@@ -298,7 +298,7 @@ export function blogLd(
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${SITE_URL}/blog/#blog`,
-    name: 'Блог AI-TRAFFIC-PRO',
+    name: 'Блог Нейроцит',
     url: `${SITE_URL}/blog/`,
     inLanguage: 'ru-RU',
     publisher: { '@id': `${SITE_URL}/#organization` },

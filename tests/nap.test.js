@@ -19,17 +19,17 @@ const footer = read('../src/components/Footer.astro');
 const requisites = read('../src/pages/requisites.astro');
 
 test('site.ts держит один канон NAP', () => {
-  assert.match(site, /name: 'AI-TRAFFIC-PRO'/, 'имя бренда разошлось с каноном');
-  assert.match(site, /SITE_URL = 'https:\/\/ai-traffic-pro\.ru'/, 'домен разошёлся с каноном');
+  assert.match(site, /name: 'Нейроцит'/, 'имя бренда разошлось с каноном');
+  assert.match(site, /SITE_URL = 'https:\/\/neyrocite\.ru'/, 'домен разошёлся с каноном');
   assert.match(site, /phone: '\+7 \(495\) 923-46-44'/, 'телефон разошёлся с каноном');
-  assert.match(site, /email: 'info@ai-traffic-pro\.ru'/, 'email разошёлся с каноном');
+  assert.match(site, /email: 'info@neyrocite\.ru'/, 'email разошёлся с каноном');
   assert.match(site, /entity: 'ИП Марченко Дмитрий Николаевич'/, 'исполнитель разошёлся с каноном');
 });
 
 test('публичные файлы не содержат второй копии контактов', () => {
   assert.ok(llms.includes('+7 (495) 923-46-44'), 'llms.txt: нет канонического телефона');
-  assert.ok(llms.includes('info@ai-traffic-pro.ru'), 'llms.txt: нет канонической почты');
-  assert.ok(llms.includes('AI-TRAFFIC-PRO'), 'llms.txt: нет канонического имени');
+  assert.ok(llms.includes('info@neyrocite.ru'), 'llms.txt: нет канонической почты');
+  assert.ok(llms.includes('Нейроцит'), 'llms.txt: нет канонического имени');
   assert.ok(footer.includes('SITE.legal.email'), 'футер: почта не из канона');
   assert.ok(footer.includes('SITE.legal.phone'), 'футер: телефон не из канона');
   assert.ok(footer.includes('{SITE.name}'), 'футер: копирайт не из канона');

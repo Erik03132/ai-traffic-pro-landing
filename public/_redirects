@@ -15,11 +15,19 @@
 # На GitHub Pages это делалось само (CNAME + редирект площадки). На Cloudflare
 # Pages автоматического редиректа между доменами НЕТ: если привязать и www, и
 # apex к проекту, оба отдадут одинаковый контент — то есть дубль для Google.
-# Условие работы правила: домен www.ai-traffic-pro.ru привязан к проекту
+# Условие работы правила: домен www.neyrocite.ru привязан к проекту
 # (Pages → Custom domains) и проксируется Cloudflare (оранжевое облако).
 # Если после переезда правило не сработает — сделать то же самое зональным
-# правилом: Rules → Redirect Rules, `http.host eq "www.ai-traffic-pro.ru"`.
-https://www.ai-traffic-pro.ru/*  https://ai-traffic-pro.ru/:splat  301!
+# правилом: Rules → Redirect Rules, `http.host eq "www.neyrocite.ru"`.
+# Мост со старого домена: главная = страница-уведомление (200),
+# остальные URL = 301 на новый домен. Правила срабатывают, только если
+# старый домен привязан к этому же проекту Cloudflare Pages.
+https://ai-traffic-pro.ru/  /bridge/index.html  200
+https://ai-traffic-pro.ru/*  https://neyrocite.ru/:splat  301!
+https://www.ai-traffic-pro.ru/*  https://neyrocite.ru/:splat  301!
+
+# www -> apex нового домена, 301 в один хоп.
+https://www.neyrocite.ru/*  https://neyrocite.ru/:splat  301!
 
 # Файл подтверждения Google Search Console (задача 0.2).
 # Cloudflare Pages по умолчанию нормализует `/foo.html` -> `/foo` кодом 308.

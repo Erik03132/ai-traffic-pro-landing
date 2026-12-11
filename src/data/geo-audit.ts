@@ -353,7 +353,7 @@ export const GEO_AUDIT_REPORT = [
 export const GEO_AUDIT_SAMPLE = {
   caption: 'Фрагмент отчёта: наш замер 22.11.2026',
   lines: [
-    'GEO-АУДИТ · ai-traffic-pro.ru',
+    'GEO-АУДИТ · neyrocite.ru',
     'Замер 22.11.2026 · Яндекс: веб-выдача и блок Алисы',
     '5 промптов × 1 прогон',
     '',

@@ -60,7 +60,7 @@ test('цены: не выше утверждённого потолка', () => 
 
 test('Offer: собирается из данных и несёт период', () => {
   const service = geo;
-  const offers = offersLd(service, 'https://ai-traffic-pro.ru');
+  const offers = offersLd(service, 'https://neyrocite.ru');
   assert.equal(offers.length, service.prices?.length);
   for (const o of offers) {
     assert.equal(o.priceCurrency, 'RUB');
@@ -77,5 +77,5 @@ test('Offer: собирается из данных и несёт период',
 
 test('Offer: нет цен — нет разметки (пустой Offer читается как «бесплатно»)', () => {
   assert.equal(smm.prices, undefined);
-  assert.deepEqual(offersLd(smm, 'https://ai-traffic-pro.ru'), []);
+  assert.deepEqual(offersLd(smm, 'https://neyrocite.ru'), []);
 });

@@ -19,7 +19,7 @@ import type { Article } from '../data/types';
 
 export interface FeedOptions {
   articles: Article[];
-  /** Канон сайта без слэша на конце: `https://ai-traffic-pro.ru`. */
+  /** Канон сайта без слэша на конце: `https://neyrocite.ru`. */
   siteUrl: string;
   title: string;
   description: string;
@@ -228,7 +228,7 @@ export function buildRss(opts: FeedOptions): string {
     `    <description>${escapeXml(opts.description)}</description>`,
     `    <language>${escapeXml(opts.language ?? 'ru-RU')}</language>`,
     `    <lastBuildDate>${lastBuildDate}</lastBuildDate>`,
-    '    <generator>AI-TRAFFIC-PRO</generator>',
+    '    <generator>Нейроцит</generator>',
     `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml"/>`,
   ];
 
