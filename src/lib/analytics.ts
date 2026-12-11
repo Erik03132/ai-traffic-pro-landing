@@ -12,7 +12,16 @@
  */
 
 /** Имена целей. Совпадают с целями, заведёнными в счётчике. */
-export type Goal = 'lead_submit' | 'phone_click' | 'chat_open' | 'scroll_75' | 'widget_lead';
+export type Goal =
+  | 'lead_submit'
+  | 'phone_click'
+  | 'chat_open'
+  | 'scroll_75'
+  | 'widget_lead'
+  /** Pop-up «мини-аудит»: показ, клик по кнопке, закрытие (вариант B). */
+  | 'popup_show'
+  | 'popup_click'
+  | 'popup_close';
 
 type YmFn = (counterId: number, action: string, ...rest: unknown[]) => void;
 
