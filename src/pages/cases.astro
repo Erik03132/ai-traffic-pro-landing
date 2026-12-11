@@ -1,0 +1,266 @@
+---
+/**
+ * Кейсы в деньгах — страница /cases/.
+ *
+ * Источник текстов: `vault/01-Projects/ai-traffic-pro/cases-money.md` (версия
+ * 11.12.2026). Формат жёсткий: было → что сделали → стало → срок → что не
+ * доказано. Блок «что не доказано» — часть кейса, а не приложение: без него
+ * цифры превращаются в обещания.
+ *
+ * Что здесь НЕ публикуется:
+ * - кейс 1 (1 509 сделок, 20,7 млн ₽) — в нём нет маркетингового оффера,
+ *   он живёт на ai-bureau.online/cases/angela/;
+ * - имена клиентов и названия их продуктов — на них нужно отдельное
+ *   письменное разрешение, которого пока нет.
+ *
+ * Кейсы 2 и 3 — наши собственные системы, поэтому цифры открыты. Формулировки
+ * «внедрили у клиента» здесь нет и быть не должно: это проверяется первым
+ * вопросом.
+ */
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+/** Метрики кейса: три цифры в шапке блока. */
+interface Metric {
+  value: string;
+  label: string;
+}
+
+/** Шаги «что сделали» — 2–3 пункта, каждый про конкретную систему. */
+interface CaseStep {
+  num: string;
+  text: string;
+}
+
+interface CaseItem {
+  slug: string;
+  eyebrow: string;
+  /** Заголовок = результат, а не название работы. */
+  title: string;
+  lede: string;
+  metrics: Metric[];
+  was: string;
+  steps: CaseStep[];
+  became: string;
+  term: string;
+  /** «Что не доказано» — границы цифр. Не удалять и не смягчать. */
+  notProven: string;
+  stack: string;
+}
+
+const CASES: CaseItem[] = [
+  {
+    slug: 'golosovoy-agent',
+    eyebrow: '[01 / ГОЛОСОВОЙ АГЕНТ · ТЕЛЕФОНИЯ]',
+    title: 'Звонок за 7,5 ₽ вместо 25 ₽: 209 номеров, 69% взяли трубку',
+    lede: 'Обзвон базы голосовым агентом на Mango SIP-транке: разговор ведёт LiveKit Agents, лид уходит в Bitrix24 без ручного ввода.',
+    metrics: [
+      { value: '7,5 ₽', label: 'за звонок вместо 25 ₽ — в 3,3 раза дешевле' },
+      { value: '69%', label: 'взяли трубку: 130 из 189 обработанных номеров' },
+      { value: '4,9 с', label: 'задержка ответа агента вместо 8,4 с' },
+    ],
+    was: 'Обзвон базы по прайсу: телефонистка — 25 ₽ за разговор, половина звонков заканчивается на «здравствуйте». Лид попадает в CRM, только когда менеджер вобьёт его руками. Задержка реакции голосового агента на старте — 8,4 секунды.',
+    steps: [
+      {
+        num: '01',
+        text: 'Mango SIP-транк, разговор ведёт LiveKit Agents: потоковое распознавание, модель, синтез. Каждый звонок — своя комната.',
+      },
+      {
+        num: '02',
+        text: 'Воронка детерминированная: интерес → объём → цена → доставка. Цена считается локально, модель отвечает на свободные вопросы.',
+      },
+      {
+        num: '03',
+        text: 'Лид уходит в Bitrix24 методом crm.lead.add — без ручного ввода и без потери заявки.',
+      },
+    ],
+    became:
+      'Кампания 09.09.2026: 209 номеров, 189 обработано. 130 человек взяли трубку — 69%; 105 соединённых разговоров за ~41 минуту, расходы 80–125 ₽ в день. Звонок стоит 7,5 ₽ против 25 ₽ у телефонистки: на 1 000 звонков это 7 500 ₽ против 25 000 ₽. Задержка ответа агента сократилась с 8,4 до 4,9 секунды.',
+    term: 'Сентябрь 2026, кампания 09.09.2026.',
+    notProven:
+      '69% — «взяли трубку», а не «купили»: конверсию в лиды, сделки и оплаты не замеряли. 7,5 ₽ — цена звонка, а не лида. A/B с телефонисткой не проводился, поэтому сравнение «в 3,3 раза дешевле» — арифметика цены за звонок, а не за результат.',
+    stack: 'LiveKit Agents · Mango SIP · Bitrix24 REST (crm.lead.add) · потоковое ASR · синтез речи',
+  },
+  {
+    slug: 'bitrix24-mango',
+    eyebrow: '[02 / CRM + АВТОМАТИЗАЦИЯ]',
+    title: '12–18 часов рутины в день → 2 часа: заявка из Telegram сама становится сделкой в Bitrix24',
+    lede: 'Связка Telegram-бот + Bitrix24 + Mango VPBX: заявка из чата приходит в CRM сама, звонок цепляется к карточке клиента, каждый шаг записан в лог.',
+    metrics: [
+      { value: '8–10×', label: 'меньше ручной работы в день' },
+      { value: '231–363 ч', label: 'в месяц рутины: 10,5–16,5 ч/день × 22 рабочих дня' },
+      { value: '86 625–136 125 ₽', label: 'в месяц по ставке оператора 375 ₽/ч' },
+    ],
+    was: 'Заявки приходили в Telegram, а работа велась в Bitrix24 и по телефону: между системами ручной перенос и устные статусы. 12–18 часов в день только на перекладывание информации, заявки терялись, спор «кто не обработал» решался по памяти.',
+    steps: [
+      {
+        num: '01',
+        text: 'Telegram-бот на Aiogram: FSM-сценарии приёма заявки, сделка в Bitrix24 по REST-вебхуку.',
+      },
+      {
+        num: '02',
+        text: 'Телефония Mango VPBX цепляет звонок к карточке клиента — история разговора рядом со сделкой.',
+      },
+      {
+        num: '03',
+        text: 'Очереди на Redis, история в PostgreSQL, лог каждого шага: спор «кто не обработал» решается просмотром записи.',
+      },
+    ],
+    became:
+      '1,5–2 часа в день вместо 12–18 — в 8–10 раз меньше ручной работы. В месяц освобождается 231–363 часа (10,5–16,5 ч/день × 22 рабочих дня). По ставке оператора 375 ₽/ч (60 000 ₽/мес ÷ 160 ч) эти часы стоят 86 625–136 125 ₽ в месяц. Заявок, потерянных без записи в логе, — ноль, статус каждой виден на экране.',
+    term: 'Первый месяц работы связки.',
+    notProven:
+      'Конверсию и выручку не замеряли: «в 8–10 раз» — про часы, а не про деньги. 375 ₽/ч — цена часа оператора, а не подтверждённая экономия: освободившиеся часы надо чем-то загрузить, иначе рублей не появится — только время.',
+    stack: 'Python · Aiogram · Telegram Bot API · Bitrix24 REST · Mango VPBX · PostgreSQL · Redis',
+  },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Кейсы в цифрах: голосовой агент и автоматизация CRM',
+    description:
+      'Два разобранных кейса с цифрами: обзвон голосовым агентом за 7,5 ₽ вместо 25 ₽ за звонок и автоматизация заявок из Telegram в Bitrix24 — 231–363 часа рутины в месяц.',
+    url: 'https://ai-traffic-pro.ru/cases/',
+    isPartOf: { '@type': 'WebSite', name: 'AI-TRAFFIC-PRO', url: 'https://ai-traffic-pro.ru' },
+  },
+];
+---
+
+<Base
+  meta={{
+    title: 'Кейсы в цифрах: голосовой агент и CRM-автоматизация | AI-TRAFFIC-PRO',
+    description:
+      'Два кейса с цифрами до и после: звонок голосовым агентом за 7,5 ₽ вместо 25 ₽, 69% взяли трубку; автоматизация заявок из Telegram в Bitrix24 — 12–18 часов рутины в день превратились в 1,5–2, 231–363 часа и 86 625–136 125 ₽ в месяц по ставке 375 ₽/ч.',
+    path: '/cases/',
+    type: 'article',
+  }}
+  ld={ld as Record<string, unknown>[]}
+>
+  <section class="max-w-7xl mx-auto px-margin md:px-margin-desktop pt-8 md:pt-14 pb-6 md:pb-10">
+    <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+      [КЕЙСЫ В ЦИФРАХ]
+    </p>
+    <h1 class="font-headline-lg text-headline-lg text-stone-900 max-w-4xl mb-4">
+      Два кейса «было → стало»: часы и рубли, а не «стало удобнее»
+    </h1>
+    <p class="font-body-md text-body-md text-stone-600 max-w-3xl">
+      Формат один и тот же: что было, что сделали, что стало, за какой срок — и отдельным блоком
+      то, что этими цифрами <b>не</b> доказано. Это наши собственные системы, а не чужие внедрения:
+      поэтому цифры открыты. Имена контрагентов и записи разговоров не публикуем.
+    </p>
+  </section>
+
+  {
+    CASES.map((item, index) => (
+      <section
+        class:list={[
+          'border-t border-stone-200 py-10 md:py-16',
+          index % 2 === 1 ? 'bg-stone-50' : '',
+        ]}
+        id={item.slug}
+      >
+        <div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+          <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+            {item.eyebrow}
+          </p>
+          <h2 class="font-headline-md text-headline-md text-stone-900 max-w-4xl mb-3">{item.title}</h2>
+          <p class="font-body-md text-body-md text-stone-600 max-w-3xl mb-6">{item.lede}</p>
+
+          {/* Три цифры кейса: то, ради чего страницу открывают. */}
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            {item.metrics.map((m) => (
+              <div class="rounded-2xl border border-stone-200 bg-white p-5">
+                <div class="font-headline-sm text-headline-sm text-stone-900 tabular-nums mb-1">{m.value}</div>
+                <div class="font-body-sm text-body-sm text-stone-600">{m.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div>
+                <h3 class="font-mono-label text-mono-label uppercase text-stone-500 tracking-widest font-semibold mb-2">
+                  [БЫЛО]
+                </h3>
+                <p class="font-body-sm text-body-sm text-stone-700">{item.was}</p>
+              </div>
+
+              <div>
+                <h3 class="font-mono-label text-mono-label uppercase text-stone-500 tracking-widest font-semibold mb-2">
+                  [ЧТО СДЕЛАЛИ]
+                </h3>
+                <ol class="flex flex-col gap-3">
+                  {item.steps.map((s) => (
+                    <li class="flex gap-3">
+                      <span class="w-7 h-7 shrink-0 rounded-full border-2 border-stone-900 text-stone-900 font-mono text-[11px] font-semibold flex items-center justify-center leading-none">
+                        {s.num}
+                      </span>
+                      <span class="font-body-sm text-body-sm text-stone-700">{s.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div>
+                <h3 class="font-mono-label text-mono-label uppercase text-stone-500 tracking-widest font-semibold mb-2">
+                  [СТАЛО]
+                </h3>
+                <p class="font-body-sm text-body-sm text-stone-700">{item.became}</p>
+              </div>
+
+              <div>
+                <h3 class="font-mono-label text-mono-label uppercase text-stone-500 tracking-widest font-semibold mb-2">
+                  [СРОК]
+                </h3>
+                <p class="font-body-sm text-body-sm text-stone-700">{item.term}</p>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-5">
+              {/* Блок «что не доказано» — часть кейса. Удалять нельзя:
+                  без него цифры читаются как обещание результата. */}
+              <div class="rounded-2xl border border-stone-300 bg-white p-5 md:p-6">
+                <h3 class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+                  [ЧТО НЕ ДОКАЗАНО]
+                </h3>
+                <p class="font-body-sm text-body-sm text-stone-700">{item.notProven}</p>
+                <h4 class="font-mono-label text-mono-label uppercase text-stone-500 tracking-widest font-semibold mt-5 mb-2">
+                  [СТЕК]
+                </h4>
+                <p class="font-body-sm text-body-sm text-stone-600">{item.stack}</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="border-t border-stone-200 py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+      <h2 class="font-headline-sm text-headline-sm text-stone-900 mb-3">Третий кейс — в деньгах, но не здесь</h2>
+      <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl">
+        Разбор про 1 509 «забытых» сделок на 20,7 млн ₽ живёт на отдельной странице агентства —
+        в нём нет маркетингового оффера, поэтому на этот сайт мы его не переносим. Кейсы без цифр
+        и отзывов мы не публикуем: где замера нет, там стоит формулировка без числа.
+      </p>
+      <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl mt-3">
+        Как мы считаем цену заявки и часы до запуска — в услугах
+        <a
+          class="underline decoration-terracotta-400 underline-offset-2 hover:text-stone-900"
+          href="/services/leadgen/">лидогенерации</a
+        >
+        и
+        <a class="underline decoration-terracotta-400 underline-offset-2 hover:text-stone-900" href="/services/crm/"
+          >CRM и автоматизации</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+    <ContactSection />
+  </section>
+</Base>

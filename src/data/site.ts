@@ -167,6 +167,7 @@ export const NAV = [
   { label: 'Подход', href: '#approach' },
   { label: 'Процесс', href: '#process' },
   { label: 'Аудит', href: '/audit/' },
+  { label: 'Кейсы', href: '/cases/' },
   { label: 'Блог', href: '/blog/' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
