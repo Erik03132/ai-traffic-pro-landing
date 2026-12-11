@@ -352,7 +352,7 @@ export const SERVICE_OPTIONS = [
  */
 export const HOME = {
   meta: {
-    title: 'ai-traffic-pro — реклама, SEO, SMM и сайты в РФ',
+    title: 'AI-Traffic Pro — реклама, SEO, GEO, SMM и сайты с ИИ',
     description:
       'Маркетинговое агентство полного цикла: реклама, SEO, GEO, SMM, сайты и e-commerce. Считаем стоимость заявки, а не клики. Отчётность и договор.',
     ogTitle: 'ai-traffic-pro — маркетинговое агентство полного цикла',

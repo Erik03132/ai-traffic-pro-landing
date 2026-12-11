@@ -32,23 +32,28 @@ test('цены: только целые рубли и только «мес» / 
   }
 });
 
-test('цены: вилка ниже публичного рыночного ориентира', () => {
-  // docs/pricing-and-positioning.md: рынок − 20%. Если цифру поднимут выше
-  // ориентира, «дешевле рынка» перестаёт быть правдой — это ловим здесь.
-  const market: Record<string, Record<string, number>> = {
-    seo: { 'SEO-продвижение, база': 40_000, 'SEO-продвижение, расширенный': 70_000 },
-    geo: { 'GEO-продвижение': 86_000, 'GEO-аудит': 39_000, 'GEO-консультация': 20_000 },
-    advertising: { 'Настройка и ведение рекламы': 29_990 },
-    landing: { 'Лендинг под ключ': 30_000, 'Сайт компании': 30_000 },
+test('цены: не выше утверждённого потолка', () => {
+  // Потолок — решение владельца 08.12.2026 (docs/pricing-and-positioning.md §1,
+  // §1.2), а НЕ замер рынка: с этого дня цена не «рынок − 20 %», поэтому цифры
+  // ниже — верхняя граница, за которую цена не должна уехать при правке данных.
+  // Потолок = действующая цена / 0,8, то есть запас ~25 % на будущее повышение.
+  // Публичные ориентиры конкурентов живут в документе, а не здесь:
+  // docs/seo/competitor-prices-2026-12-08.md (замер 08.12.2026). Аудит у нас дороже
+  // базовых 30–39 тыс. и дешевле расширенного тарифа 79 тыс. — тест это не проверяет.
+  const ceiling: Record<string, Record<string, number>> = {
+    seo: { 'SEO-продвижение, база': 50_000, 'SEO-продвижение, расширенный': 70_000 },
+    geo: { 'GEO-продвижение': 94_000, 'GEO-аудит': 75_000, 'GEO-консультация': 25_000 },
+    advertising: { 'Настройка и ведение рекламы': 30_000 },
+    landing: { 'Лендинг под ключ': 75_000, 'Сайт компании': 75_000 },
   };
 
-  for (const [slug, prices] of Object.entries(market)) {
+  for (const [slug, prices] of Object.entries(ceiling)) {
     const service = ALL.find((s) => s.slug === slug);
     assert.ok(service, `${slug}: услуга не найдена`);
-    for (const [label, ceiling] of Object.entries(prices)) {
+    for (const [label, max] of Object.entries(prices)) {
       const found: { from: number } | undefined = service.prices?.find((p) => p.label === label);
       assert.ok(found, `${slug}: нет цены «${label}»`);
-      assert.ok(found.from < ceiling, `${slug}/${label}: цена ${found.from} не ниже рынка ${ceiling}`);
+      assert.ok(found.from < max, `${slug}/${label}: цена ${found.from} выше потолка ${max}`);
     }
   }
 });
@@ -65,6 +70,7 @@ test('Offer: собирается из данных и несёт период',
   }
   const audit = offers.find((o) => o.name === 'GEO-аудит');
   assert.ok(audit);
+  // 08.12.2026 поднимали до 60 000, 10.12.2026 владелец вернул 29 000.
   assert.equal(audit.price, 29_000);
   assert.equal(audit.priceSpecification.unitText, 'разово');
 });

@@ -45,6 +45,16 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 UA = "Mozilla/5.0 (compatible; geo-lint/1.0)"
 TIMEOUT = 20
@@ -106,7 +116,7 @@ BLOCKS = [
 
 def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with net.open_url(req, timeout=TIMEOUT) as r:
         charset = r.headers.get_content_charset() or "utf-8"
         return r.read().decode(charset, errors="replace")
 

@@ -26,6 +26,16 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BASE = "https://ai-traffic-pro-api.erik03132.workers.dev"
@@ -147,7 +157,7 @@ def main() -> int:
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with net.open_url(request, timeout=30) as response:
             body = response.read().decode("utf-8")
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", "replace")

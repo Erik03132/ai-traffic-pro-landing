@@ -34,6 +34,16 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import date
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -49,7 +59,7 @@ def fetch(url: str, timeout: int = 12) -> tuple[int | None, str]:
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
     try:
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+        with net.open_url(req, timeout=timeout, context=ctx) as r:
             raw = r.read()
             if r.headers.get("Content-Encoding") == "gzip":
                 raw = gzip.decompress(raw)

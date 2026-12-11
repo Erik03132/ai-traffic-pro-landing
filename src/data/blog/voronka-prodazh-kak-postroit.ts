@@ -11,7 +11,7 @@ export const voronkaProdazhKakPostroit: Article = {
   lead: 'Воронка продаж — это путь от первого касания до оплаты, разбитый на этапы. Строить её начинают не с картинки, а с выгрузки того, что уже происходит: сколько обращений пришло, сколько дошло до счёта и где именно теряется остальное. Ниже — этапы, метрики, шесть шагов сборки и пять мест, где воронки ломаются чаще всего.',
   date: '2026-11-16',
   readingTime: 9,
-  image: '/blog/voronka-prodazh-kak-postroit.jpg',
+  image: '/blog/voronka-prodazh-kak-postroit-cover.png',
   tag: 'ПРОДАЖИ',
   author: {
     name: IGOR_VASIN.name,

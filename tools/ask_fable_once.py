@@ -11,6 +11,16 @@ import pathlib
 import sys
 import urllib.error
 import urllib.request
+# --- общая сеть проекта: игнор env-прокси + CA certifi (tools/net.py) ---
+import pathlib as _pl
+import sys as _sys
+
+for _p in _pl.Path(__file__).resolve().parents:
+    if (_p / "tools" / "net.py").is_file():
+        _sys.path.insert(0, str(_p / "tools"))
+        break
+import net  # noqa: E402
+# --- /общая сеть ---
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ENV = pathlib.Path.home() / ".config/opencode/.env"
@@ -70,7 +80,7 @@ def main() -> None:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
+        with net.open_url(req, timeout=180) as resp:
             body = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:600]
