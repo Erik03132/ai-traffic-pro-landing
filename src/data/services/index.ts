@@ -16,6 +16,7 @@ import { advertising } from './advertising';
 import { landing } from './landing';
 import { crm } from './crm';
 import { ecommerce } from './ecommerce';
+import { neuro } from './neuro';
 
 /** 6 направлений — канон из дизайна Stitch. Входят в карточки главной и футера. */
 export const SERVICES: Service[] = [leadgen, seo, smm, advertising, landing, crm];
@@ -25,6 +26,6 @@ export const SERVICES: Service[] = [leadgen, seo, smm, advertising, landing, crm
  * направления (`num: '—'`, `inMain: false` — их нет на главной, но они есть
  * в футере, сайте и sitemap.
  */
-export const ALL_SERVICES: Service[] = [...SERVICES, ecommerce, geo];
+export const ALL_SERVICES: Service[] = [...SERVICES, ecommerce, geo, neuro];
 
 export type { Service };

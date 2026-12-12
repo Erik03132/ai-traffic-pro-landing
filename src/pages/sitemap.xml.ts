@@ -61,6 +61,7 @@ const SERVICE_LASTMOD: Record<string, string> = {
   '/services/crm/': '2026-11-04',
   '/services/ecommerce/': '2026-11-09',
   '/services/geo/': '2026-11-23',
+  '/services/neuro/': '2026-12-12',
 };
 
 /**
