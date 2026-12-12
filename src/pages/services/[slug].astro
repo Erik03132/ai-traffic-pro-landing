@@ -222,10 +222,21 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
                   <span class="font-body-sm text-body-sm text-stone-500 block mt-1">
                     {service.prices[0].unit === 'мес' ? 'в месяц' : 'разово'} · {service.prices[0].label}
                   </span>
-                  {service.prices.length > 1 && (
-                    <span class="font-body-sm text-body-sm text-stone-500 block mt-2">
-                      расширенный тариф — от {fmtPrice(service.prices[1].from)} ₽
-                    </span>
+                  {service.slug === 'neuro' ? (
+                    <ul class="mt-2 space-y-1 font-body-sm text-body-sm text-stone-500">
+                      {service.prices.slice(1).map((p) => (
+                        <li class="flex items-baseline justify-between gap-3">
+                          <span>{p.label}</span>
+                          <span class="shrink-0">от {fmtPrice(p.from)} ₽</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    service.prices.length > 1 && (
+                      <span class="font-body-sm text-body-sm text-stone-500 block mt-2">
+                        расширенный тариф — от {fmtPrice(service.prices[1].from)} ₽
+                      </span>
+                    )
                   )}
                 </>
               ) : (
