@@ -21,7 +21,7 @@ export const IGOR_VASIN = {
   photo2x: '/author/igor-vasin@2x.jpg',
   sameAs: [
     'https://t.me/aitrafficpro',
-    'https://dzen.ru/ai-traffic-pro.ru',
+    'https://dzen.ru/neyrocit',
     'https://vk.ru/ai_traffic_pro',
   ],
 } as const;
