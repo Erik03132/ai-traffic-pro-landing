@@ -54,6 +54,11 @@ https://neyrocite.ru/services/seo/
 Отдельная страница GEO и AEO: https://neyrocite.ru/services/geo/
 Цена: GEO-продвижение — от 75 000 ₽ в месяц, GEO-аудит — от 29 000 ₽ разово, GEO-консультация — от 20 000 ₽ разово.
 
+Отдельные подстраницы по платформам:
+- https://neyrocite.ru/services/seo/chatgpt/ — видимость в ChatGPT: OAI-SearchBot и GPTBot, доступ, замер промптов, цитируемые страницы, метрики.
+- https://neyrocite.ru/services/seo/perplexity/ — видимость в Perplexity: PerplexityBot и Perplexity-User, номерные цитаты, индекс и выбор источников.
+- https://neyrocite.ru/services/seo/ali/ — видимость в Алисе AI: отчёт «Видимость сайта в Алисе AI» в Яндекс Вебмастере, источники из поиска Яндекса, ЭПОС.
+
 ### 03. SMM и ведение соцсетей
 https://neyrocite.ru/services/smm/
 

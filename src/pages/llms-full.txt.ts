@@ -17,6 +17,7 @@ import type { APIRoute } from 'astro';
 import { ALL_SERVICES, SITE, SITE_URL, FAQ } from '../data/site';
 import { ARTICLES } from '../data/blog';
 import { INDUSTRIES } from '../data/industries';
+import { platforms } from '../data/platforms';
 import { IGOR_VASIN } from '../data/authors';
 import {
   GEO_AUDIT_FAQ,
@@ -34,6 +35,97 @@ import {
 const line = (s = '') => s;
 
 const rur = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+/**
+ * Подстраницы по платформам — отдельные продуктовые маршруты, а не раздел
+ * услуги: у каждой свой механизм отбора источников и свой замер. Файл должен
+ * содержать те же факты, что и страница, иначе модель возьмёт не тот URL.
+ */
+const platformsSection = () =>
+  platforms
+    .map((p) => {
+      const url = `${SITE_URL}/services/seo/${p.slug}/`;
+      const specifics = p.specifics.map((s) => `- ${s.title}: ${s.text}`).join('\n');
+      const actions = p.actions.map((a) => `- ${a.title}: ${a.text}`).join('\n');
+      const promptLab = p.promptLab
+        .map((r) => `- ${r.query} — что проверяем: ${r.check}`)
+        .join('\n');
+      const metrics = p.metrics
+        .map((m) => `- ${m.name} = ${m.formula}. ${m.means}`)
+        .join('\n');
+      const includes = p.includes.map((i) => `- ${i}`).join('\n');
+      const outcomes = p.outcomes.map((o) => `- ${o}`).join('\n');
+      const steps = p.steps
+        .map((s, i) => `${i + 1}. ${s.title} — ${s.period}. ${s.text}`)
+        .join('\n');
+      const limits = p.limits.map((l) => `- ${l}`).join('\n');
+      const faq = p.faq.map((f) => `**${f.q}** ${f.a}`).join('\n\n');
+      const sources = p.sources
+        .map((s) => `- ${s.title}: ${s.url}${s.note ? ` — ${s.note}` : ''}`)
+        .join('\n');
+      const facts = p.facts
+        .map(
+          (f) =>
+            `- ${f.claim} — ${f.source}: ${f.url.startsWith('/') ? `${SITE_URL}${f.url}` : f.url} (проверено ${f.checkedAt}).`,
+        )
+        .join('\n');
+
+      return [
+        `## ${p.title} (${p.shortName})`,
+        '',
+        url,
+        '',
+        p.subtitle,
+        '',
+        `Метрика: ${p.metrics.map((m) => m.name).join(', ')}.`,
+        '',
+        '### Что специфично',
+        '',
+        specifics,
+        '',
+        '### Что делаем',
+        '',
+        actions,
+        '',
+        '### Промпты и что проверяем',
+        '',
+        promptLab,
+        '',
+        '### Метрики',
+        '',
+        metrics,
+        '',
+        '### Что входит',
+        '',
+        includes,
+        '',
+        '### Что получаете',
+        '',
+        outcomes,
+        '',
+        '### Этапы и сроки',
+        '',
+        steps,
+        '',
+        '### Границы',
+        '',
+        limits,
+        '',
+        '### Вопросы',
+        '',
+        faq,
+        '',
+        '### Источники',
+        '',
+        sources,
+        '',
+        '### Проверяемые факты',
+        '',
+        facts,
+        '',
+      ].join('\n');
+    })
+    .join('\n\n---\n\n');
 
 const servicesSection = () =>
   ALL_SERVICES.map((s) => {
@@ -251,6 +343,7 @@ export const GET: APIRoute = () => {
     '## Услуги',
     '',
     servicesSection(),
+    platformsSection(),
     geoAuditSection(),
     '## Отрасли',
     '',

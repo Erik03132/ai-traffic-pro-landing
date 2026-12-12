@@ -1,0 +1,469 @@
+---
+/**
+ * `/services/seo/chatgpt/`, `/services/seo/perplexity/`, `/services/seo/ali/`
+ * — подстраницы по платформам. Тексты — в `src/data/platforms.ts`.
+ *
+ * Зачем: главная страница SEO объясняет GEO целиком, а бизнес спрашивает
+ * конкретно: «нас цитируют в Perplexity? в ChatGPT? Алисе?». Одна страница
+ * на все три даёт тонкое повторение и не решает, как проверить именно эту
+ * модель. Поэтому отдельный маршрут, отдельные факты и отдельный замер.
+ */
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import ContactSection from '../../../components/ContactSection.astro';
+
+import { platforms } from '../../../data/platforms';
+import { SITE_URL } from '../../../data/site';
+import { faqLd } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return platforms.map((p) => ({
+    params: { platform: p.slug },
+    props: { platform: p },
+  }));
+}
+
+const { platform: p } = Astro.props;
+const path = `/services/seo/${p.slug}/`;
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'Услуги', item: `${SITE_URL}/#services` },
+    { '@type': 'ListItem', position: 3, name: 'SEO, GEO и видимость в ИИ', item: `${SITE_URL}/services/seo/` },
+    { '@type': 'ListItem', position: 4, name: p.name, item: `${SITE_URL}${path}` },
+  ],
+};
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    '@id': `${SITE_URL}${path}#article`,
+    headline: `${p.title}: ${p.accent}`,
+    description: p.seoDescription,
+    url: `${SITE_URL}${path}`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    author: { '@id': `${SITE_URL}/author/#person` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    datePublished: '2026-12-12',
+    dateModified: p.updated,
+    inLanguage: 'ru-RU',
+    proficiencyLevel: 'Expert',
+    about: { '@type': 'Thing', name: p.title },
+    isPartOf: { '@id': `${SITE_URL}/services/seo/#service` },
+  },
+  faqLd(p.faq),
+  breadcrumbs,
+];
+---
+
+<Base
+  meta={{
+    title: p.seoTitle,
+    description: p.seoDescription,
+    path,
+    image: '/og/geo-audit.png',
+    type: 'article',
+  }}
+  ld={ld as Record<string, unknown>[]}
+  localFaq
+  localContact
+>
+  <nav aria-label="Хлебные крошки" class="bg-white border-b border-stone-200">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-4">
+      <ol class="flex flex-wrap items-center gap-2 font-mono-index text-mono-index text-stone-700">
+        <li><a href="/" class="hover:text-terracotta-600 transition-colors">Главная</a></li>
+        <li aria-hidden="true" class="text-stone-400">/</li>
+        <li><a href="/services/seo/" class="hover:text-terracotta-600 transition-colors">SEO, GEO и видимость в ИИ</a></li>
+        <li aria-hidden="true" class="text-stone-400">/</li>
+        <li class="text-stone-900" aria-current="page">{p.name}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold">
+          [{p.badge}]
+        </span>
+        <span class="font-mono text-[11px] uppercase tracking-wider text-stone-400">
+          обновлено {p.updated}
+        </span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-light text-stone-900 tracking-tight leading-[1.08] max-w-4xl mb-5">
+        {p.title}
+        <span class="accent-italic block">{p.accent}</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-stone-700 max-w-3xl leading-relaxed">
+        {p.subtitle}
+      </p>
+      <p class="font-body-sm text-body-sm text-stone-500 mt-4 max-w-3xl leading-relaxed">
+        {p.intro}
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <a
+          href="#lead"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 text-white px-5 py-3 text-sm font-medium hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
+        >
+          Оставить заявку
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+        <a
+          href="/services/seo/"
+          class="inline-flex items-center justify-center rounded-xl border border-stone-300 px-5 py-3 text-sm font-medium text-stone-800 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
+        >
+          К странице SEO, GEO и видимости в ИИ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что специфично для платформы -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [01 / СПЕЦИФИКА]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Почему ответ на этой платформе&nbsp;<span class="accent-italic">отличается</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Общий GEO-слой — доступ, прямой ответ, цитируемость. Но механизм отбора
+          у каждой модели свой: индекс, поиск, пересказ, формат ссылок. Поэтому
+          проверка начинается с конкретной платформы, а не с общего «сделаем нейро».
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {p.specifics.map((s, i) => (
+          <div class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-2">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-lg font-medium text-stone-900 mb-2">{s.title}</h3>
+            <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Что делаем -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [02 / ЧТО ДЕЛАЕМ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Объём, который закрывает&nbsp;<span class="accent-italic">эту платформу</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Не «поставим на небо»: четыре блока, которые можно проверить до старта.
+          Техника даёт доступ, замер даёт базовую линию, контент — готовые факты,
+          мониторинг — сравнение с прошлым периодом.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {p.actions.map((a, i) => (
+          <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-6">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-stone-500 block mb-2">
+              ЭТАП {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-lg font-medium text-stone-900 mb-2">{a.title}</h3>
+            <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{a.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Промпт-лаб -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12" id="prompt-lab">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [03 / ПРОМПТ-ЛАБ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Что проверяем на&nbsp;<span class="accent-italic">реальных вопросах</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Не абстрактные ключи, а формулировки, которые люди реально пишут: выбрать,
+          сравнить, оценить цену, решить задачу. Для каждого — что должно быть в
+          ответе и какая страница может его подтвердить.
+        </p>
+      </div>
+
+      <div class="overflow-x-clip rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-left border-collapse">
+          <caption class="sr-only">Примеры промптов и что проверяем</caption>
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50">
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Промпт</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Что проверяем</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-stone-700">
+            {p.promptLab.map((row) => (
+              <tr class="border-b border-stone-100 last:border-0 align-top">
+                <th scope="row" class="px-4 py-4 font-medium text-stone-900">{row.query}</th>
+                <td class="px-4 py-4 text-stone-600">{row.check}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Метрики -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-12" id="metrics">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [04 / МЕТРИКИ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Как считаем видимость&nbsp;<span class="accent-italic">без ощущений</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Три метрики: упоминание, цитата и переход. Они отвечают на разные вопросы:
+          называет ли модель бренд, выбирает ли сайт источником и приводит ли ответ
+          к визиту. Общий балл не заменяет конкретику.
+        </p>
+      </div>
+
+      <div class="overflow-x-clip rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-left border-collapse">
+          <caption class="sr-only">Метрики видимости: формула и смысл</caption>
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50">
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Метрика</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Формула</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Что означает</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-stone-700">
+            {p.metrics.map((m) => (
+              <tr class="border-b border-stone-100 last:border-0 align-top">
+                <th scope="row" class="px-4 py-4 font-medium text-stone-900">{m.name}</th>
+                <td class="px-4 py-4 font-mono text-[12px] text-stone-900">{m.formula}</td>
+                <td class="px-4 py-4 text-stone-600">{m.means}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Входит / получите -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [05 / ОБЪЁМ И РЕЗУЛЬТАТ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Что входит и&nbsp;<span class="accent-italic">что получите</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Полный список без «и другие работы по договорённости». Объём под проект
+          фиксируем в договоре: сроки и бюджет зависят от отрасли, конкуренции
+          и состояния сайта.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-6">
+          <h3 class="text-xl font-medium text-stone-900 mb-4">Что входит</h3>
+          <ul class="space-y-3">
+            {p.includes.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-sage-600 text-base mt-0.5 shrink-0">check_circle</span>
+                <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="md:col-span-6">
+          <h3 class="text-xl font-medium text-stone-900 mb-4">Что получите</h3>
+          <ul class="space-y-3">
+            {p.outcomes.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-terracotta-600 text-base mt-0.5 shrink-0">trending_up</span>
+                <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как проходит работа -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [06 / КАК ПРОХОДИТ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Сроки и этапы&nbsp;<span class="accent-italic">до договора</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Первый этап — диагностика и замер. Дальше — техника, контент и повторный
+          замер. Сроки в таблице — ориентир: финальные фиксируем после вводной.
+        </p>
+      </div>
+
+      <div class="overflow-x-clip rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full text-left border-collapse">
+          <caption class="sr-only">Этапы работ и сроки</caption>
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50">
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Этап</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Что делаем</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Срок</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-stone-700">
+            {p.steps.map((s, i) => (
+              <tr class="border-b border-stone-100 last:border-0 align-top">
+                <th scope="row" class="px-4 py-4 font-medium text-stone-900">
+                  {String(i + 1).padStart(2, '0')}. {s.title}
+                </th>
+                <td class="px-4 py-4 text-stone-600">{s.text}</td>
+                <td class="px-4 py-4 font-mono text-[12px] text-stone-900">{s.period}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="font-body-sm text-body-sm text-stone-500 mt-4 max-w-3xl leading-relaxed">
+        Цифры — рабочие ориентиры по опыту, а не оферта. Точные сроки и бюджет
+        фиксируем после вводной: они зависят от отрасли, конкуренции и объёма
+        правок.
+      </p>
+    </div>
+  </section>
+
+  <!-- Границы -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-6">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [07 / ГРАНИЦЫ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          Чего мы&nbsp;<span class="accent-italic">не обещаем</span>
+        </h2>
+      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {p.limits.map((limit) => (
+          <li class="flex items-start gap-2.5 rounded-2xl border border-stone-200 bg-white p-4">
+            <span class="material-symbols-outlined text-stone-400 text-base mt-0.5 shrink-0">remove_circle</span>
+            <span class="font-body-sm text-body-sm text-stone-700 leading-relaxed">{limit}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Источники и проверяемые факты -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="mb-8">
+        <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+          [08 / ИСТОЧНИКИ]
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+          По чему это можно&nbsp;<span class="accent-italic">проверить</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-3xl">
+          Факты ниже привязаны к первоисточнику и дате проверки. Это не обещание
+          результата: сроки и бюджет уточняются после вводной.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-lg font-medium text-stone-900 mb-4">Первоисточники</h3>
+          <ul class="space-y-3">
+            {p.sources.map((s) => (
+              <li class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+                <a
+                  class="underline decoration-terracotta-400 underline-offset-2 hover:text-stone-900 font-medium rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{s.title}</a>
+                {s.note ? <> — {s.note}.</> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium text-stone-900 mb-4">Проверяемые факты</h3>
+          <ul class="space-y-3">
+            {p.facts.map((f) => (
+              <li class="rounded-2xl border border-stone-200 bg-stone-50 p-4 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+                <span class="block text-stone-900 font-medium mb-1">{f.claim}</span>
+                <span class="text-stone-600">
+                  {f.source}
+                  {f.url.startsWith('/') ? ' — ' + f.url : ` — ${f.url}`}.
+                </span>
+                <span class="block mt-1 text-stone-500 text-xs">проверено {f.checkedAt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={p.faq} eyebrow="[FAQ]" title={`Вопросы о видимости в ${p.name}`} />
+
+  <!-- CTA -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-2">
+            Сначала замер — потом решайте про подрядчика
+          </h2>
+          <p class="font-body-md text-body-md text-stone-700">
+            Покажем балл и список правок: где нет прямого ответа, цифр, таблицы
+            сравнения и разметки. Часто после отчёта становится понятно, что часть
+            работы можно сделать своими силами — так и честнее.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="#lead"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-stone-900 text-white px-5 py-3 text-sm font-medium hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
+          >
+            Оставить заявку
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </a>
+          <a
+            href="/services/seo/"
+            class="inline-flex items-center justify-center rounded-xl border border-stone-300 px-5 py-3 text-sm font-medium text-stone-800 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
+          >
+            Все платформы и общий GEO
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
