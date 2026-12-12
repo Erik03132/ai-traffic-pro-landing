@@ -1004,18 +1004,27 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
     </section>
   )}
 
-  <!-- ПЛОЩАДКИ (только для SMM) -->
-  {service.slug === 'smm' && service.platforms && (
-    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
-      <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
-        <div class="mb-8">
-          <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
-            [03.5 / ПЛОЩАДКИ]
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
-            Где ведём&nbsp;<span class="accent-italic">соцсети</span>
-          </h2>
-        </div>
+  {/* ПЛОЩАДКИ И МОДЕЛИ (SMM и нейро) */}
+    {(service.slug === 'smm' || service.slug === 'neuro') && service.platforms && (
+      <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+        <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+          <div class="mb-8">
+            <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+              [{service.slug === 'neuro' ? '03.5 / МОДЕЛИ' : '03.5 / ПЛОЩАДКИ'}]
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
+              {service.slug === 'neuro' ? (
+                <>Где ищут: <span class="accent-italic">модели и платформы</span></>
+              ) : (
+                <>Где ведём&nbsp;<span class="accent-italic">соцсети</span></>
+              )}
+            </h2>
+            {service.slug === 'neuro' && (
+              <p class="font-body-md text-body-md text-stone-700 leading-relaxed mt-3 max-w-3xl">
+                У каждой модели свои правила доступа, источники и формат ответа. Один и тот же текст может работать в одной системе и не работать в другой — поэтому замер делаем по набору вопросов, а не «на глаз».
+              </p>
+            )}
+          </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {service.platforms.map((p) => (
@@ -1386,10 +1395,38 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
     )
   }
 
-  <!-- Инструмент: аудит страницы. Только на SEO/GEO — там он уместен как
-       следующий шаг разговора, а не рекламная вставка на каждой услуге. -->
-  {
-    (service.slug === 'seo' || service.slug === 'geo') && (
+  {/* ШИРОКИЙ ПАКЕТ: GEO → нейропродвижение */}
+  {service.slug === 'geo' && (
+    <section class="w-full border-b border-stone-200 bg-white py-8 md:py-10">
+      <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-2">
+              [03.9 / ШИРОКИЙ ПАКЕТ]
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-2">
+              Нужен не аудит, а система работы в нейросетях
+            </h2>
+            <p class="font-body-md text-body-md text-stone-700 leading-relaxed">
+              Отдельный пакет: доступ ботов, замер упоминаний, цитируемый контент, источники и ежемесячный мониторинг под ChatGPT, Яндекс Нейро, Perplexity и Алису.
+            </p>
+          </div>
+          <a
+            href="/services/neuro/"
+            class="inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1e2329] text-on-primary font-body-sm text-body-sm font-semibold hover:bg-[#2a3038] transition-colors duration-150"
+          >
+            Продвижение в нейросетях
+            <span class="material-symbols-outlined text-base align-middle">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* Инструмент: аудит страницы. Только на SEO/GEO/нейро — там он уместен как
+         следующий шаг разговора, а не рекламная вставка на каждой услуге. */}
+    {
+      (service.slug === 'seo' || service.slug === 'geo' || service.slug === 'neuro') && (
       <section class="w-full border-t border-stone-200 bg-[#1e2329] text-white py-8 md:py-20" id="audit-cta">
         <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
