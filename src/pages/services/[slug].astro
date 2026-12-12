@@ -528,7 +528,16 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
             </div>
           </div>
 
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="mt-8">
+            <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-1">
+              [ОТДЕЛЬНЫЕ ПОДСТРАНИЦЫ]
+            </p>
+            <p class="font-body-sm text-body-sm text-stone-600">
+              Если вопрос уже про конкретную платформу — идите прямо на неё, а не в общий GEO-слой.
+            </p>
+          </div>
+
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <a
               href="/services/seo/chatgpt/"
               class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
