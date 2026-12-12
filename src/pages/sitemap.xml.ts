@@ -65,6 +65,8 @@ const SERVICE_LASTMOD: Record<string, string> = {
   '/services/seo/chatgpt/': '2026-12-12',
   '/services/seo/perplexity/': '2026-12-12',
   '/services/seo/ali/': '2026-12-12',
+  '/services/seo/google/': '2026-12-12',
+  '/services/seo/yandex/': '2026-12-12',
 };
 
 /**
