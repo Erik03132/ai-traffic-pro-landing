@@ -60,6 +60,55 @@ const otherServices = SERVICES.filter((s) => s.slug !== service.slug);
  * `Intl`, поэтому «75 000 ₽» не разрывается по строке на мобильном.
  */
 const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+
+/**
+ * Пять подстраниц платформ. Один блок на всю ширину страницы: большие
+ * названия, короткое описание и цветовая метка механизма.
+ */
+const platformBlocks = [
+  {
+    slug: 'google',
+    name: 'Google',
+    type: 'ПОИСК / ВЫДАЧА',
+    color: '#4285F4',
+    text: 'Видимость в выдаче: Googlebot, сниппеты, Search Console и AI-ответы',
+  },
+  {
+    slug: 'yandex',
+    name: 'Яндекс',
+    type: 'ПОИСК / ВЫДАЧА',
+    color: '#FACC15',
+    text: 'Видимость в выдаче: YandexBot, Вебмастер, позиции и сниппеты',
+  },
+  {
+    slug: 'chatgpt',
+    name: 'ChatGPT',
+    type: 'ИИ / ОТВЕТ',
+    color: '#10A37F',
+    text: 'Видимость в поисковых ответах: OAI-SearchBot, промпты и цитаты',
+  },
+  {
+    slug: 'perplexity',
+    name: 'Perplexity',
+    type: 'ИИ / ОТВЕТ',
+    color: '#7C3AED',
+    text: 'Видимость в ответах с номерными источниками и цитатами',
+  },
+  {
+    slug: 'ali',
+    name: 'Алиса',
+    type: 'ИИ / ОТВЕТ',
+    color: '#F59E0B',
+    text: 'Видимость в ответах на источниках из поиска Яндекса',
+  },
+  {
+    slug: 'tavily',
+    name: 'Tavily',
+    type: 'AI / SEARCH API',
+    color: '#0EA5E9',
+    text: 'Видимость в AI-поиске и кредите источников для агентов',
+  },
+];
 ---
 
 <Base
@@ -157,7 +206,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
                 href="#platform-subpages"
                 class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:text-terracotta-600 hover:decoration-terracotta-600 transition-colors"
               >
-                Отдельные страницы: Google, Яндекс, ChatGPT, Perplexity, Алиса AI
+                Отдельные страницы: Google, Яндекс, ChatGPT, Perplexity, Алиса, Tavily
                 <span class="material-symbols-outlined text-base align-middle">arrow_downward</span>
               </a>
             )}
@@ -536,66 +585,54 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
               </div>
             </div>
 
-          <div id="platform-subpages" class="mt-8 scroll-mt-24 rounded-3xl border border-stone-200 bg-white p-4 sm:p-6">
-            <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-1">
-              [ОТДЕЛЬНЫЕ СТРАНИЦЫ]
-            </p>
-            <h3 class="text-xl sm:text-2xl font-medium text-stone-900 tracking-tight mb-1">
-              Платформы и поисковики
-            </h3>
-            <p class="font-body-sm text-body-sm text-stone-600 mb-4">
-              Google и Яндекс — выдача; ChatGPT, Perplexity и Алиса AI — ответы.
-            </p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="mt-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <a
-              href="/services/seo/google/"
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-1">Google</span>
-              <span class="font-body-sm text-body-sm text-stone-800 leading-relaxed group-hover:text-stone-900">
-                Видимость в выдаче: Googlebot, сниппеты, Search Console и AI-ответы
-              </span>
-            </a>
-            <a
-              href="/services/seo/yandex/"
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-1">Яндекс</span>
-              <span class="font-body-sm text-body-sm text-stone-800 leading-relaxed group-hover:text-stone-900">
-                Видимость в выдаче: YandexBot, Вебмастер, позиции и сниппеты
-              </span>
-            </a>
-            <a
-              href="/services/seo/chatgpt/"
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-1">ChatGPT</span>
-              <span class="font-body-sm text-body-sm text-stone-800 leading-relaxed group-hover:text-stone-900">
-                Видимость в поисковых ответах: OAI-SearchBot, промпты и цитаты
-              </span>
-            </a>
-            <a
-              href="/services/seo/perplexity/"
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-1">Perplexity</span>
-              <span class="font-body-sm text-body-sm text-stone-800 leading-relaxed group-hover:text-stone-900">
-                Видимость в ответах с номерными источниками и цитатами
-              </span>
-            </a>
-            <a
-              href="/services/seo/ali/"
-              class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
-            >
-              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 block mb-1">Алиса AI</span>
-              <span class="font-body-sm text-body-sm text-stone-800 leading-relaxed group-hover:text-stone-900">
-                Видимость в ответах на источниках из поиска Яндекса
-              </span>
-            </a>
-          </div>
+  <!-- Платформы: отдельный полноширинный блок -->
+  <section id="platform-subpages" class="w-full scroll-mt-24 bg-stone-950 py-12 md:py-20">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-8 mb-8 md:mb-10">
+        <div>
+          <p class="font-mono-label text-mono-label uppercase tracking-widest font-semibold text-terracotta-400 mb-2">
+            [ОТДЕЛЬНЫЕ СТРАНИЦЫ]
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-light text-white tracking-tight leading-tight">
+            Конкретная платформа — <span class="font-semibold text-stone-100">конкретная страница</span>
+          </h2>
         </div>
-        </div>
+        <p class="max-w-md font-body-sm text-body-sm text-stone-300 leading-relaxed">
+          Google и Яндекс — выдача; ChatGPT, Perplexity, Алиса и Tavily — ответы для агентов. Выберите, где вас ищут, и идите на подстраницу с проверкой именно там.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {platformBlocks.map((p, i) => (
+          <a
+            href={`/services/seo/${p.slug}/`}
+            aria-label={`Видимость в ${p.name}`}
+            class="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-800 bg-stone-900 p-5 sm:p-6 transition-colors hover:border-stone-600 hover:bg-stone-800/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
+          >
+            <span class="absolute inset-x-0 top-0 h-[3px]" style={{ backgroundColor: p.color }} />
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="inline-flex items-center gap-1.5 font-mono-label text-mono-label uppercase tracking-wider text-stone-400">
+                <span class="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: p.color }} />
+                {String(i + 1).padStart(2, '0')} / {p.type}
+              </span>
+              <span class="material-symbols-outlined text-lg text-stone-500 transition-transform group-hover:-translate-y-0.5 group-hover:text-white">
+                arrow_outward
+              </span>
+            </div>
+            <h3 class="text-xl sm:text-2xl lg:text-[1.75rem] xl:text-3xl font-semibold text-white tracking-tight leading-none">
+              {p.name}
+            </h3>
+            <p class="mt-3 text-sm text-stone-300 leading-relaxed">
+              {p.text}
+            </p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
