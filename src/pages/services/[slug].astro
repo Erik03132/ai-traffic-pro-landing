@@ -144,7 +144,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
             {service.subtitle}
           </p>
 
-          <div class="mt-8">
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href="#includes"
               class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:text-terracotta-600 hover:decoration-terracotta-600 transition-colors"
@@ -152,6 +152,15 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
               Что входит в работу
               <span class="material-symbols-outlined text-base align-middle">arrow_downward</span>
             </a>
+            {service.slug === 'seo' && (
+              <a
+                href="#platform-subpages"
+                class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:text-terracotta-600 hover:decoration-terracotta-600 transition-colors"
+              >
+                Отдельные страницы: Google, Яндекс, ChatGPT, Perplexity, Алиса AI
+                <span class="material-symbols-outlined text-base align-middle">arrow_downward</span>
+              </a>
+            )}
           </div>
 
           <!-- Короткие факты под CTA: заполняют левую колонку и снимают
@@ -527,16 +536,18 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
               </div>
             </div>
 
-          <div class="mt-8">
+          <div id="platform-subpages" class="mt-8 scroll-mt-24 rounded-3xl border border-stone-200 bg-white p-4 sm:p-6">
             <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-1">
-              [ОТДЕЛЬНЫЕ ПОДСТРАНИЦЫ]
+              [ОТДЕЛЬНЫЕ СТРАНИЦЫ]
             </p>
-            <p class="font-body-sm text-body-sm text-stone-600">
-              Если вопрос уже про конкретную платформу — идите прямо на неё, а не в общий GEO-слой.
+            <h3 class="text-xl sm:text-2xl font-medium text-stone-900 tracking-tight mb-1">
+              Платформы и поисковики
+            </h3>
+            <p class="font-body-sm text-body-sm text-stone-600 mb-4">
+              Google и Яндекс — выдача; ChatGPT, Perplexity и Алиса AI — ответы.
             </p>
-          </div>
 
-          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="mt-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <a
               href="/services/seo/google/"
               class="group rounded-2xl border border-stone-200 bg-stone-50 p-4 hover:border-stone-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-500 focus-visible:ring-offset-2"
@@ -583,6 +594,7 @@ const fmtPrice = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
               </span>
             </a>
           </div>
+        </div>
         </div>
       </div>
     </div>
