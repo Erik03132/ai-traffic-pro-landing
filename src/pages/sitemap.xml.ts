@@ -22,6 +22,7 @@ import type { APIRoute } from 'astro';
 import { ALL_SERVICES, SITE_URL } from '../data/site';
 import { ARTICLES } from '../data/blog';
 import { INDUSTRIES } from '../data/industries';
+import { AGENT_ROLES } from '../data/agent-roles';
 
 /** Дата последнего изменения содержимого страницы (ISO, YYYY-MM-DD). */
 interface Lastmod {
@@ -53,6 +54,9 @@ const CONTENT_LASTMOD: Record<string, string> = {
   '/requisites/': '2026-11-09',
   '/llm-info/': '2026-12-10',
   '/privacy/': '2026-11-09',
+  // Роли-агенты (13.12.2026): обзор + три страницы роли. Публикация — после
+  // подтверждения §7 docs/AGENT-ROLES.md, но карта собирается вместе с вёрсткой.
+  '/agenty/': '2026-12-13',
 };
 
 const SERVICE_LASTMOD: Record<string, string> = {
@@ -109,6 +113,17 @@ const buildEntries = (): Lastmod[] => {
     entries.push({
       path: `/industries/${industry.slug}/`,
       lastmod: industry.updated,
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
+
+  // Страницы ролей-агентов: три URL из одного источника, как и остальные
+  // услуги. Дата — дата документа (13.12.2026), не дата сборки.
+  for (const role of AGENT_ROLES) {
+    entries.push({
+      path: `/agenty/${role.slug}/`,
+      lastmod: '2026-12-13',
       priority: '0.8',
       changefreq: 'monthly',
     });

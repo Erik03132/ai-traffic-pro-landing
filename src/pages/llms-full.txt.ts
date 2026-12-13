@@ -15,6 +15,7 @@
  */
 import type { APIRoute } from 'astro';
 import { ALL_SERVICES, SITE, SITE_URL, FAQ } from '../data/site';
+import { AGENT_HOURS, AGENT_PILOT, AGENT_PRICES, AGENT_ROLES, AGENT_TARIFF_NAMES } from '../data/agent-roles';
 import { ARTICLES } from '../data/blog';
 import { INDUSTRIES } from '../data/industries';
 import { platforms } from '../data/platforms';
@@ -296,6 +297,47 @@ const industriesSection = () =>
     ].join('\n');
   }).join('\n');
 
+/**
+ * Роли-агенты: три подписки, одна лестница цен. Модель, которой нужен ответ
+ * «что это и сколько стоит», получает цену, часы и границы роли — без
+ * пересказа страницы. Цены берутся из `src/data/agent-roles.ts`.
+ */
+const agentsSection = () => {
+  const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return [
+    '### Роли-агенты: три подписки',
+    '',
+    'Роль-агент — ИИ-агент, а не сотрудник: работу делает программа, файл отдаётся',
+    'по договору с ИП. Три роли, одна лестница цен: 25 000 / 45 000 / 75 000 ₽/мес',
+    'за 10 / 18 / 30 часов работы в месяц.',
+    '',
+    ...AGENT_ROLES.map((role) => {
+      const url = `${SITE_URL}/agenty/${role.slug}/`;
+      const tariffs = role.tariffs
+        .map((t) => `${AGENT_TARIFF_NAMES[t.key]} — ${fmt(AGENT_PRICES[t.key])} ₽/мес, ${AGENT_HOURS[t.key]} ч: ${t.volume}`)
+        .join('; ');
+      return [
+        `#### ${role.name} — ${role.profession}`,
+        '',
+        url,
+        '',
+        `${role.subtitle}`,
+        '',
+        `- Что делает: ${role.does.map((d) => (typeof d.work === 'string' ? d.work : d.work.main)).join(', ')}.`,
+        `- Чего не делает никогда (${role.limits.length} пунктов): ${role.limits.join(' ')}`,
+        `- Метрика: ${role.metric}`,
+        `- Что получите: ${role.outputs.map((o) => `${o.file} (${o.what})`).join('; ')}.`,
+        `- Тарифы: ${tariffs}.`,
+        `- Итог часов: 10 / 18 / 30 в месяц; примеров «было → стало» на странице — ${role.examples.length}.`,
+        '',
+      ].join('\n');
+    }),
+    `Пилот: ${AGENT_PILOT.days} рабочих дня, до двух задач на роль, ` +
+      `${AGENT_PILOT.price === 0 ? 'бесплатно (0 ₽)' : `${fmt(AGENT_PILOT.price)} ₽`}.`,
+    '',
+  ].join('\n');
+};
+
 const articlesSection = () =>
   ARTICLES.map(
     (a) =>
@@ -345,6 +387,9 @@ export const GET: APIRoute = () => {
     servicesSection(),
     platformsSection(),
     geoAuditSection(),
+    '## Роли-агенты',
+    '',
+    agentsSection(),
     '## Отрасли',
     '',
     industriesSection(),

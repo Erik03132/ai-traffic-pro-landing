@@ -1,0 +1,68 @@
+---
+/**
+ * Блок главной «Кто будет делать работу» — вход в раздел /agenty/.
+ *
+ * Смысл блока: до того как человек читает услуги и цены, он видит, что работу
+ * делает не «команда из 12 человек», а три конкретные роли с числами. Строка
+ * «ИИ-агент, не сотрудник» стоит здесь же — это требование §6 документа
+ * AGENT-ROLES и ст. 5 ФЗ «О рекламе».
+ */
+import { AGENT_PRICES, AGENT_ROLES, AGENT_SHORT_LINE } from '../data/agent-roles';
+
+const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+---
+
+<section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16" id="roles">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [КТО БУДЕТ ДЕЛАТЬ РАБОТУ]
+    </span>
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight">
+          Три роли-агента: <span class="accent-italic">что делают и сколько стоят</span>
+        </h2>
+        <p class="font-body-md text-body-md text-stone-700 max-w-2xl mt-3">
+          {AGENT_SHORT_LINE}: программа делает работу и отдаёт файл, цена и объём — числами
+          в договоре.
+        </p>
+      </div>
+      <a
+        href="/agenty/"
+        class="inline-flex items-center justify-center self-start lg:self-auto rounded-full border border-stone-300 px-5 py-2.5 text-stone-900 text-sm font-medium hover:border-stone-500 transition-colors whitespace-nowrap"
+      >
+        Все роли-агенты →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
+      {AGENT_ROLES.map((role) => (
+        <a
+          href={`/agenty/${role.slug}/`}
+          class="group flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 hover:border-stone-400 transition-colors"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-stone-50 border border-stone-200 flex items-center justify-center">
+              <span class="material-symbols-outlined text-terracotta-600 text-xl" aria-hidden="true">{role.icon}</span>
+            </span>
+            <div>
+              <div class="text-stone-900 font-medium group-hover:text-terracotta-600 transition-colors">
+                {role.name}
+              </div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                {role.profession}
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-stone-700 leading-relaxed">{role.gives}</p>
+          <div class="mt-auto pt-3 border-t border-stone-100 flex items-baseline justify-between">
+            <span class="text-sm text-stone-900">
+              от {fmt(AGENT_PRICES.basic)} ₽<span class="text-stone-600">/мес</span>
+            </span>
+            <span class="font-mono text-[11px] text-stone-500">10–30 ч в месяц</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

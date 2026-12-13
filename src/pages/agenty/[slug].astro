@@ -1,0 +1,45 @@
+---
+/**
+ * Страница роли-агента: `/agenty/auditor/`, `/agenty/redaktor/`,
+ * `/agenty/avtomatizator/`.
+ *
+ * Три URL собираются из одного источника — `src/data/agent-roles.ts`.
+ * Отдельной вёрстки под каждую роль нет: иначе через месяц три страницы
+ * разъезжаются по структуре, и «шесть блоков, 7/6/7 границ» перестаёт
+ * выполняться на одной из них.
+ *
+ * ГЕЙТ: до подтверждения §7 документа (имена, цена пилота, лестница,
+ * домен/бренд) страницы не публикуются.
+ */
+import Base from '../../layouts/Base.astro';
+import AgentRolePage from '../../components/AgentRolePage.astro';
+import { AGENT_ROLES } from '../../data/agent-roles';
+import { agentRoleLd } from '../../lib/agent-roles-ld';
+import { SITE_URL } from '../../data/site';
+
+export function getStaticPaths() {
+  return AGENT_ROLES.map((role) => ({
+    params: { slug: role.slug },
+    props: { role },
+  }));
+}
+
+const { role } = Astro.props;
+const path = `/agenty/${role.slug}/`;
+const ld = agentRoleLd(role, SITE_URL);
+---
+
+<Base
+  meta={{
+    title: role.seoTitle,
+    description: role.seoDescription,
+    path,
+    type: 'website',
+    image: '/brand/avatar-800.png',
+  }}
+  ld={ld as unknown as Record<string, unknown>[]}
+  localFaq
+  localContact
+>
+  <AgentRolePage role={role} />
+</Base>

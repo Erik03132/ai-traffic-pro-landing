@@ -1,0 +1,511 @@
+---
+/**
+ * Страница одной роли-агента: десять блоков в порядке §8 документа
+ * `docs/AGENT-ROLES.md`. Компонент держит разметку, тексты приходят из
+ * `src/data/agent-roles.ts` — в шаблоне нет ни одного захардкоженного
+ * заголовка и ни одной цены.
+ *
+ * Обязательный порядок: H1 → лид → что делает (таблица) → чего не делает
+ * никогда → что прислать → как поручить одной фразой → что получите
+ * (формат) → примеры «было → стало» → тариф → CTA → строка «ИИ-агент,
+ * не сотрудник». Вопросы страницы стоят после тарифа: они нужны для
+ * разметки FAQPage и не сдвигают обязательные блоки.
+ */
+import Faq from './Faq.astro';
+import {
+  AGENT_DISCLAIMER,
+  AGENT_HOURS,
+  AGENT_PILOT,
+  AGENT_PRICES,
+  AGENT_SHORT_LINE,
+  AGENT_TARIFF_NAMES,
+  type AgentRole,
+} from '../data/agent-roles';
+
+interface Props {
+  role: AgentRole;
+}
+
+const { role } = Astro.props;
+
+/** Цена по-русски: 25 000 ₽. Формат один на страницу и на разметку. */
+const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+
+/*
+ * Номера блоков в плашках. Блок безопасности есть только у автоматизатора,
+ * поэтому у двух других ролей нумерация сдвигается на единицу — иначе в
+ * разметке будет дырка 06 → 08.
+ */
+const num = (n: number) => String(role.safety ? n : n - 1).padStart(2, '0');
+const numTariff = num(8);
+const numFaq = num(9);
+const numCta = num(10);
+
+const hoursCols = (['basic', 'work', 'max'] as const).map((key) => ({
+  key,
+  name: AGENT_TARIFF_NAMES[key],
+  hours: AGENT_HOURS[key],
+  price: AGENT_PRICES[key],
+}));
+
+const CTA_HREF = '/#contact';
+---
+
+<!-- Хлебные крошки -->
+<nav aria-label="Хлебные крошки" class="bg-white border-b border-stone-200">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-4">
+    <ol class="flex flex-wrap items-center gap-2 font-mono-index text-mono-index text-stone-700">
+      <li>
+        <a href="/" class="hover:text-terracotta-600 transition-colors">Главная</a>
+      </li>
+      <li aria-hidden="true" class="text-stone-400">/</li>
+      <li>
+        <a href="/agenty/" class="hover:text-terracotta-600 transition-colors">Роли-агенты</a>
+      </li>
+      <li aria-hidden="true" class="text-stone-400">/</li>
+      <li class="text-stone-900" aria-current="page">{role.name}</li>
+    </ol>
+  </div>
+</nav>
+
+<!-- 1. H1 + лид и строка «ИИ-агент, не сотрудник» в шапке -->
+<section class="w-full border-b border-stone-200 bg-white">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-11 h-11 rounded-2xl bg-white border border-stone-200 flex items-center justify-center">
+            <span class="material-symbols-outlined text-terracotta-600" aria-hidden="true">{role.icon}</span>
+          </span>
+          <span class="px-2.5 py-0.5 rounded border border-[#BFDBFE] bg-[#EFF6FF] text-terracotta-600 font-mono-label text-mono-label font-semibold tracking-wider uppercase">
+            Роль-агент · {role.profession}
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-light text-stone-900 tracking-tight leading-[1.06] mb-5">
+          {role.h1}
+        </h1>
+
+        <p class="font-body-lg text-body-lg text-stone-700 max-w-3xl leading-relaxed mb-5">
+          {role.subtitle}
+        </p>
+
+        {/* Строка-дисклеймер: без неё страница — недостоверная реклама (ст. 5 ФЗ «О рекламе»). */}
+        <p class="text-sm text-stone-600 border-l-2 border-terracotta-600 pl-4 max-w-3xl">
+          <strong class="text-stone-900 font-medium">{AGENT_SHORT_LINE}.</strong>
+          {' '}
+          {AGENT_DISCLAIMER(role.name)}
+        </p>
+      </div>
+
+      <aside class="lg:col-span-4 rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500 mb-3">
+          Подписка
+        </div>
+        <div class="text-2xl font-light text-stone-900 mb-1">
+          от {fmt(AGENT_PRICES.basic)} ₽<span class="text-base text-stone-600">/мес</span>
+        </div>
+        <p class="text-sm text-stone-600 leading-relaxed mb-4">
+          Три ступени: {hoursCols.map((c) => `${c.hours} ч`).join(' / ')} работы в месяц.
+          Цена в счёте, объём — числами в тарифе.
+        </p>
+        <a
+          href={CTA_HREF}
+          class="inline-flex items-center justify-center w-full rounded-full bg-[#1e2329] px-5 py-2.5 text-white text-sm font-medium hover:bg-stone-800 transition-colors"
+        >
+          Запросить пилот
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Лид: кому и зачем -->
+<section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-12">
+  <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop">
+    <p class="text-xl sm:text-2xl font-light text-stone-900 leading-snug">
+      {role.lead}
+    </p>
+  </div>
+</section>
+
+<!-- 3. Что делает — таблица работ и часов -->
+<section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [01 / ЧТО ДЕЛАЕТ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-4">
+      Работы, объём и часы — <span class="accent-italic">по каждой ступени</span>
+    </h2>
+    <p class="font-body-md text-body-md text-stone-700 max-w-3xl mb-6">
+      Часы — это работа, которая заканчивается файлом. Здесь показана базовая ступень:
+      разложение тех же работ по 10 / 18 / 30 часам — в блоке тарифа ниже. Если работа
+      в бюджет не влезает, об этом говорят до начала месяца, а не после.
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+      <table class="w-full min-w-[720px] text-left border-collapse">
+        <caption class="sr-only">
+          Что делает {role.name}: работы, объём, срок и часы базовой ступени
+        </caption>
+        <thead>
+          <tr class="border-b border-stone-200 bg-stone-50">
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Работа</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Объём</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Срок</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3 whitespace-nowrap">
+              Часы, базовая ({AGENT_HOURS.basic} ч)
+            </th>
+          </tr>
+        </thead>
+        <tbody class="font-body-sm text-body-sm text-stone-700">
+          {role.does.map((row) => (
+            <tr class="border-b border-stone-100 last:border-0 align-top">
+              <th scope="row" class="px-4 py-4 font-medium text-stone-900 w-[30%]">
+                {typeof row.work === 'string' ? row.work : row.work.main}
+                {typeof row.work === 'object' && (
+                  <span class="block mt-1 font-normal text-stone-600 text-[13px] leading-relaxed">
+                    {row.work.sub}
+                  </span>
+                )}
+              </th>
+              <td class="px-4 py-4">{row.volume}</td>
+              <td class="px-4 py-4 text-stone-600">{row.term}</td>
+              <td class="px-4 py-4 font-mono text-[13px] text-stone-900">{row.basic}</td>
+            </tr>
+          ))}
+          <tr class="bg-stone-50 border-t border-stone-200">
+            <th scope="row" class="px-4 py-4 font-medium text-stone-900">Итого часов в месяц</th>
+            <td class="px-4 py-4 text-stone-600">часовой бюджет ступени</td>
+            <td class="px-4 py-4 text-stone-600">—</td>
+            <td class="px-4 py-4 font-mono text-[13px] font-semibold text-stone-900">{role.doesTotals.basic}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5 space-y-2 max-w-3xl">
+      {role.doesNotes.map((note) => (
+        <p class="font-body-sm text-body-sm text-stone-600">{note}</p>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 mt-6">
+      <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 mb-2">Метрика</div>
+        <p class="text-sm text-stone-700 leading-relaxed">{role.metric}</p>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600 mb-2">Условие остановки</div>
+        <p class="text-sm text-stone-700 leading-relaxed">{role.stop}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Чего не делает никогда -->
+<section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [02 / ГРАНИЦЫ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+      Чего {role.name} не делает <span class="accent-italic">никогда</span>
+    </h2>
+    <ol class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {role.limits.map((limit, i) => (
+        <li class="flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+          <span class="font-mono text-[11px] text-stone-400 mt-1 shrink-0">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="text-sm text-stone-700 leading-relaxed">{limit}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Что прислать -->
+<section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [03 / ВХОДНЫЕ ДАННЫЕ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+      Что прислать, <span class="accent-italic">чтобы работа началась</span>
+    </h2>
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      {role.inputs.map((item) => (
+        <li class="flex items-start gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-5">
+          <span class="material-symbols-outlined text-sage-600 text-xl mt-0.5 shrink-0" aria-hidden="true">
+            check_circle
+          </span>
+          <span class="text-sm text-stone-700 leading-relaxed">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Как поручить одной фразой -->
+<section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+  <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [04 / ПОРУЧЕНИЕ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+      Как поручить <span class="accent-italic">одной фразой</span>
+    </h2>
+    <div class="space-y-3">
+      {role.phrases.map((phrase) => (
+        <blockquote class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 text-stone-800 text-base leading-relaxed">
+          {phrase}
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Что получите — форматы файлов -->
+<section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [05 / РЕЗУЛЬТАТ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+      Что получите: <span class="accent-italic">файлы, а не обещания</span>
+    </h2>
+    <div class="overflow-x-auto rounded-2xl border border-stone-200">
+      <table class="w-full min-w-[640px] text-left border-collapse">
+        <caption class="sr-only">Файлы, которые отдаёт {role.name}</caption>
+        <thead>
+          <tr class="border-b border-stone-200 bg-stone-50">
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Файл</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Что внутри</th>
+          </tr>
+        </thead>
+        <tbody class="font-body-sm text-body-sm text-stone-700">
+          {role.outputs.map((out) => (
+            <tr class="border-b border-stone-100 last:border-0 align-top">
+              <th scope="row" class="px-4 py-4 font-mono text-[13px] text-stone-900 whitespace-nowrap">
+                {out.file}
+              </th>
+              <td class="px-4 py-4">{out.what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Примеры «было → стало» (пометки честности остаются видимыми) -->
+<section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [06 / ПРИМЕРЫ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-2">
+      Было → стало: <span class="accent-italic">четыре примера</span>
+    </h2>
+    <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl mb-6">
+      Пометка у каждого примера — часть содержания, а не сноска: где написано «пример задачи»,
+      цифры иллюстративные.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6">
+      {role.examples.map((ex) => (
+        <article class="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded border border-stone-300 bg-stone-100 font-mono text-[10px] uppercase tracking-wider text-stone-600 mb-3">
+              {ex.badge}
+            </span>
+            <h3 class="text-lg font-light text-stone-900 leading-snug">{ex.title}</h3>
+          </div>
+          <div class="text-sm leading-relaxed">
+            <div class="text-stone-500">
+              <span class="font-mono text-[11px] uppercase tracking-wider">Было</span>
+              <p class="text-stone-600 mt-1">{ex.was}</p>
+            </div>
+            <div class="mt-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600">Стало</span>
+              <p class="text-stone-800 mt-1">{ex.became}</p>
+            </div>
+          </div>
+          <ul class="mt-auto space-y-1 border-t border-stone-100 pt-3">
+            {ex.extra.map((line) => (
+              <li class="font-mono text-[11px] text-stone-500 leading-relaxed">{line}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 8.5. Безопасность и откат (только там, где агент пишет в чужие системы) -->
+{role.safety && (
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16" id="safety">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+        [07 / БЕЗОПАСНОСТЬ И ОТКАТ]
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+        {role.safety.title}
+      </h2>
+      <ol class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
+        {role.safety.items.map((item) => (
+          <li class="rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="font-mono text-[12px] text-terracotta-600">{item.n}.</span>
+              <span class="text-stone-900 font-medium">{item.title}</span>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl mt-5">{role.safety.footnote}</p>
+      <p class="font-body-sm text-body-sm text-stone-800 italic max-w-3xl mt-2">{role.safety.sign}</p>
+    </div>
+  </section>
+)}
+
+<!-- 9. Тариф -->
+<section class="w-full border-b border-stone-200 bg-white py-8 md:py-16" id="tariff">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+      [{numTariff} / ТАРИФ]
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-2">
+      Три ступени — <span class="accent-italic">одна лестница на все роли</span>
+    </h2>
+    <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl mb-6">
+      Цена в договоре не меняется по ходу месяца. Переход на другую ступень — с 1-го числа.
+      Неиспользованные часы не переносятся.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+      {hoursCols.map((col) => (
+        <div class="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">{col.name}</div>
+          <div class="text-2xl font-light text-stone-900">
+            {fmt(col.price)} ₽<span class="text-sm text-stone-600">/мес</span>
+          </div>
+          <div class="font-mono text-[11px] text-stone-500">{col.hours} часов работы в месяц</div>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            {role.tariffs.find((t) => t.key === col.key)?.volume}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <h3 class="text-xl font-light text-stone-900 mt-10 mb-3">Разложение часов по работам</h3>
+    <div class="overflow-x-auto rounded-2xl border border-stone-200">
+      <table class="w-full min-w-[720px] text-left border-collapse">
+        <caption class="sr-only">Часы {role.name} по работам и ступеням</caption>
+        <thead>
+          <tr class="border-b border-stone-200 bg-stone-50">
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Работа</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Срок / результат</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">10 ч</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">18 ч</th>
+            <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">30 ч</th>
+          </tr>
+        </thead>
+        <tbody class="font-body-sm text-body-sm text-stone-700">
+          {role.hours.map((h) => (
+            <tr class="border-b border-stone-100 last:border-0 align-top">
+              <th scope="row" class="px-4 py-3 font-medium text-stone-900">{h.work}</th>
+              <td class="px-4 py-3 text-stone-600">{h.term}</td>
+              <td class="px-4 py-3 font-mono text-[13px]">{h.basic}</td>
+              <td class="px-4 py-3 font-mono text-[13px]">{h.work18}</td>
+              <td class="px-4 py-3 font-mono text-[13px]">{h.max}</td>
+            </tr>
+          ))}
+          <tr class="bg-stone-50 border-t border-stone-200">
+            <th scope="row" class="px-4 py-3 font-medium text-stone-900">Итого</th>
+            <td class="px-4 py-3 text-stone-600">—</td>
+            <td class="px-4 py-3 font-mono text-[13px] font-semibold text-stone-900">{role.doesTotals.basic}</td>
+            <td class="px-4 py-3 font-mono text-[13px] font-semibold text-stone-900">{role.doesTotals.work18}</td>
+            <td class="px-4 py-3 font-mono text-[13px] font-semibold text-stone-900">{role.doesTotals.max}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-5 space-y-2 max-w-3xl">
+      <p class="font-body-sm text-body-sm text-stone-800">{role.excluded}</p>
+      {role.tariffNotes.map((note) => (
+        <p class="font-body-sm text-body-sm text-stone-600">{note}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Вопросы страницы: источник для FAQPage и для блока «вопросы» -->
+<Faq
+  items={role.faq}
+  eyebrow={`[${numFaq} / ВОПРОСЫ И ОТВЕТЫ]`}
+  title={`Вопросы про роль «${role.name}»`}
+  id="faq"
+/>
+
+<!-- 10. CTA -->
+<section class="w-full border-t border-stone-200 bg-white py-8 md:py-16" id="lead">
+  <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+    <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-8 md:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+            [{numCta} / С ЧЕГО НАЧАТЬ]
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-4">
+            Пилот: три рабочих дня — <span class="accent-italic">и файл на руки</span>
+          </h2>
+          <p class="text-sm text-stone-700 leading-relaxed mb-6">
+            До двух задач на роль. Результат — файл с датой замера и сырые данные. В пилот
+            не входят внедрение, публикации, админ-доступы и платежи.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={CTA_HREF}
+              class="inline-flex items-center justify-center rounded-full bg-[#1e2329] px-6 py-3 text-white text-sm font-medium hover:bg-stone-800 transition-colors"
+            >
+              Запросить пилот
+            </a>
+            <a
+              href="/agenty/"
+              class="inline-flex items-center justify-center rounded-full border border-stone-300 px-6 py-3 text-stone-900 text-sm font-medium hover:border-stone-500 transition-colors"
+            >
+              Другие роли
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500 mb-3">Пилот</div>
+          <div class="text-2xl font-light text-stone-900 mb-1">
+            {AGENT_PILOT.price === 0 ? '0 ₽' : `${fmt(AGENT_PILOT.price)} ₽`}
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            {AGENT_PILOT.days} рабочих дня с получения входных данных. Созвон 15 минут на третий день.
+            Повторный пилот — не раньше чем через 3 месяца.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Строка «ИИ-агент, не сотрудник» в подвале страницы -->
+<section class="w-full bg-[#1e2329] py-6">
+  <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop">
+    <p class="text-sm text-stone-300 leading-relaxed">
+      <strong class="text-white font-medium">{AGENT_SHORT_LINE}.</strong>
+      {' '}
+      {AGENT_DISCLAIMER(role.name)}
+      {' '}
+      Работы выполняет команда по договору с ИП Марченко Дмитрий Николаевич.
+    </p>
+  </div>
+</section>
