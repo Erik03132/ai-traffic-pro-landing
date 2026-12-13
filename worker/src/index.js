@@ -40,7 +40,8 @@ import {
   renderPost,
   todayMsk,
 } from './publish.js';
-import { AuditError, auditUrl } from './audit.js';
+import { AuditError, auditUrl, safeUrl } from './audit.js';
+import { checkSiteWide, hostKey } from './sitecheck.js';
 
 /* ──────────────────────────────────────────────────────────────────────────
  * Конфигурация
@@ -70,7 +71,7 @@ function corsHeaders(request, env) {
 
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     Vary: 'Origin',
   };
@@ -1546,6 +1547,117 @@ async function handleAudit(request, env) {
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
+ * POST /api/site-check — проверка сайта «видит ли вас ИИ-поиск».
+ *
+ * Отличие от `/api/audit`: там одна страница, здесь сайт целиком по открытым
+ * данным. Три ограничителя: rate limit по IP, лимит «1 проверка на домен в
+ * сутки» и отсутствие хранения дольше 30 дней (TTL в KV). Отчёт хранится,
+ * чтобы его можно было открыть по ссылке; IP, почта и Telegram в отчёт не
+ * попадают — только публичные данные сайта.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+/** Отчёты живут 30 дней — дальше ссылка честно отвечает «не найден». */
+const SITE_REPORT_TTL = 30 * 24 * 60 * 60;
+/** Маркер «домен уже проверяли» — сутки по МСК плюс запас. */
+const SITE_DAY_TTL = 90_000;
+
+/** Дата по МСК: лимит «в сутки» должен меняться в полночь по Москве. */
+function mskDateKey(now = Date.now()) {
+  return new Date(now + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+/**
+ * @param {Request} request
+ * @param {Record<string, unknown>} env
+ */
+async function handleSiteCheck(request, env) {
+  const limiter = env.AUDIT_LIMITER;
+  if (limiter) {
+    const { success } = await limiter.limit({ key: `sitecheck:${clientIp(request)}` });
+    if (!success) {
+      return json({ ok: false, error: 'Слишком много проверок. Подождите минуту.' }, request, env, 429);
+    }
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ ok: false, error: 'Некорректный запрос' }, request, env, 400);
+  }
+
+  const target = String(payload?.url ?? '').slice(0, 2048);
+  const kv = env.LEADS;
+
+  try {
+    // Адрес проверяем до запроса: заодно получаем домен для лимита.
+    // safeUrl отсекает пустой ввод, мусор и внутренние сети (SSRF).
+    const probe = safeUrl(target);
+    const host = hostKey(probe);
+    const day = mskDateKey();
+
+    // 1 проверка на домен в сутки: повтор отдаёт сохранённый отчёт, а не
+    // новый обход. Так лимит не выглядит ошибкой для человека.
+    if (kv) {
+      const cachedId = await kv.get(`sitecheck:day:${host}:${day}`);
+      if (cachedId) {
+        const cached = await kv.get(`sitecheck:report:${cachedId}`);
+        if (cached) {
+          return json(
+            { ok: true, cached: true, id: cachedId, report: JSON.parse(cached) },
+            request,
+            env,
+          );
+        }
+      }
+    }
+
+    const report = await checkSiteWide(target);
+    const id = crypto.randomUUID();
+
+    if (kv) {
+      await kv.put(`sitecheck:report:${id}`, JSON.stringify(report), {
+        expirationTtl: SITE_REPORT_TTL,
+      });
+      await kv.put(`sitecheck:day:${host}:${day}`, id, { expirationTtl: SITE_DAY_TTL });
+    }
+
+    return json({ ok: true, cached: false, id, report }, request, env);
+  } catch (e) {
+    if (e instanceof AuditError) {
+      return json({ ok: false, code: e.code, error: e.message }, request, env, 422);
+    }
+    console.error('❌ Проверка сайта упала:', e.message);
+    return json({ ok: false, error: 'Не удалось проверить сайт' }, request, env, 500);
+  }
+}
+
+/**
+ * GET /api/site-check/report?id=<uuid> — публичный отчёт по ссылке.
+ * Хранится 30 дней, потом отвечает 404 с понятным текстом.
+ */
+async function handleSiteReport(request, env) {
+  const id = new URL(request.url).searchParams.get('id') || '';
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return json({ ok: false, error: 'Некорректная ссылка на отчёт' }, request, env, 400);
+  }
+  const kv = env.LEADS;
+  if (!kv) {
+    return json({ ok: false, error: 'Хранилище отчётов недоступно' }, request, env, 503);
+  }
+  const raw = await kv.get(`sitecheck:report:${id}`);
+  if (!raw) {
+    return json(
+      { ok: false, code: 'EXPIRED', error: 'Отчёт не найден: ссылка живёт 30 дней' },
+      request,
+      env,
+      404,
+    );
+  }
+  return json({ ok: true, id, report: JSON.parse(raw) }, request, env);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
  * Вход
  * ────────────────────────────────────────────────────────────────────────── */
 
@@ -1623,6 +1735,14 @@ export default {
 
     if (request.method === 'POST' && pathname === '/api/audit') {
       return await handleAudit(request, env);
+    }
+
+    if (request.method === 'POST' && pathname === '/api/site-check') {
+      return await handleSiteCheck(request, env);
+    }
+
+    if (request.method === 'GET' && pathname === '/api/site-check/report') {
+      return await handleSiteReport(request, env);
     }
 
     if (request.method !== 'POST' || (pathname !== '/api/chat' && pathname !== '/api/lead')) {

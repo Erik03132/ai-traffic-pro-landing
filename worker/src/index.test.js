@@ -147,7 +147,7 @@ test('обычный POST-ответ несёт CORS-заголовки разр
   );
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('access-control-allow-origin'), ORIGIN);
-  assert.equal(res.headers.get('access-control-allow-methods'), 'POST, OPTIONS');
+  assert.equal(res.headers.get('access-control-allow-methods'), 'GET, POST, OPTIONS');
   assert.equal(res.headers.get('vary'), 'Origin');
 });
 

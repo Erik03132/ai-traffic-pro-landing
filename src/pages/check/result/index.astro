@@ -1,0 +1,107 @@
+---
+/**
+ * Отчёт по постоянной ссылке: `/check/result/?id=<uuid>`.
+ *
+ * Отчёт хранится в KV 30 дней. Страница не индексируется (noindex): это
+ * персональная ссылка, а не контент сайта.
+ *
+ * Ошибки: нет id, отчёт истёк, API недоступен — у каждого свой понятный текст
+ * и ссылка «проверить заново». Пустого экрана не бывает.
+ */
+import Base from '../../../layouts/Base.astro';
+import { API } from '../../../data/site';
+
+// Рендер на клиенте: id живёт в query, а страница — статика.
+const reportEndpoint = `${API.siteCheck.replace(/\/$/, '')}/report`;
+---
+
+<Base
+  meta={{
+    title: 'Отчёт: видит ли сайт ИИ-поиск | Нейроцит',
+    description: 'Предварительная оценка по открытым данным: доступ для AI-ботов, llms.txt, разметка и структура сайта.',
+    path: '/check/result/',
+    noindex: true,
+  }}
+>
+  <section class="max-w-4xl mx-auto px-margin md:px-margin-desktop pt-8 md:pt-14 pb-16">
+    <a
+      class="inline-flex items-center gap-2 font-body-sm text-body-sm text-stone-600 hover:text-stone-900 mb-6"
+      href="/check/"
+    >
+      ← Проверить другой сайт
+    </a>
+
+    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-600 mb-3">
+      Отчёт по ссылке
+    </p>
+    <h1 class="font-display-hero text-3xl sm:text-4xl text-stone-900 mb-4 text-balance">
+      Видит ли сайт ИИ-поиск
+    </h1>
+    <p class="font-body-sm text-body-sm text-stone-500 mb-8">
+      Ссылка живёт 30 дней. Предварительная оценка по открытым данным — не гарантия попадания
+      в ответы нейросетей.
+    </p>
+
+    <div id="report-status" class="font-body-sm text-body-sm text-stone-700 min-h-6" role="status" aria-live="polite">
+      Загружаем отчёт…
+    </div>
+
+    <div id="report-root" class="mt-2" data-report-endpoint={reportEndpoint}></div>
+
+    <p class="mt-8 font-body-sm text-body-sm text-stone-600" id="report-fallback" hidden>
+      <a class="underline decoration-terracotta-400 underline-offset-2" href="/check/">Проверить сайт заново</a>
+      — это бесплатно и занимает около 15 секунд.
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { renderSiteReport, type SiteCheckResponse } from '../../../lib/site-report';
+
+  const root = document.getElementById('report-root');
+  const status = document.getElementById('report-status');
+  const fallback = document.getElementById('report-fallback');
+  const endpoint = root?.dataset.reportEndpoint || '';
+
+  const say = (text: string, tone: 'muted' | 'error' = 'muted') => {
+    if (!status) return;
+    status.textContent = text;
+    status.className =
+      'font-body-sm text-body-sm min-h-6 ' + (tone === 'error' ? 'text-terracotta-700' : 'text-stone-700');
+    if (tone === 'error') fallback?.removeAttribute('hidden');
+  };
+
+  const id = new URLSearchParams(window.location.search).get('id') || '';
+
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    say('В ссылке нет номера отчёта — откройте её целиком или проверьте сайт заново.', 'error');
+  } else if (!endpoint || !root) {
+    say('Отчёт недоступен: не настроен адрес API. Проверьте сайт заново.', 'error');
+  } else {
+    (async () => {
+      try {
+        const response = await fetch(`${endpoint}?id=${encodeURIComponent(id)}`);
+        let data: SiteCheckResponse | null = null;
+        try {
+          data = (await response.json()) as SiteCheckResponse;
+        } catch {
+          data = null;
+        }
+
+        if (response.status === 404) {
+          say('Отчёт не найден: ссылка живёт 30 дней и уже истекла.', 'error');
+          return;
+        }
+        if (!response.ok || !data || !data.ok || !data.report) {
+          say((data && data.error) || 'Не удалось загрузить отчёт. Попробуйте обновить страницу.', 'error');
+          return;
+        }
+
+        renderSiteReport(root, data.report);
+        say('');
+      } catch {
+        say('API недоступен: сеть или блокировка. Попробуйте через минуту.', 'error');
+      }
+    })();
+  }
+</script>

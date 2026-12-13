@@ -1,0 +1,187 @@
+---
+/**
+ * Публичный чекер «Проверить сайт в ИИ» — лид-магнит.
+ *
+ * Инструмент в `SiteCheckWidget.astro`, правила — `worker/src/sitecheck.js`.
+ * Здесь только сборка: объяснение, шесть блоков отчёта, FAQ и форма заявки.
+ *
+ * Отличие от `/audit/`: там одна страница и её содержание; здесь сайт целиком
+ * по открытым данным (robots, llms.txt, sitemap, разметка, структура). Ссылки
+ * между страницами обязательны: человеку нужно понимать разницу.
+ *
+ * Формулировки честные: «предварительная оценка по открытым данным», без
+ * обещаний попадания в ответы нейросетей.
+ */
+import Base from '../../layouts/Base.astro';
+import SiteCheckWidget from '../../components/SiteCheckWidget.astro';
+import Faq from '../../components/Faq.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { faqLd } from '../../lib/seo';
+
+const FAQ = [
+  {
+    q: 'Чем эта проверка отличается от AI-аудита страницы?',
+    a: 'Аудит страницы (/audit/) смотрит содержание одного текста: есть ли прямой ответ, цифры, таблица, названные системы. Эта проверка смотрит сайт целиком по открытым данным: robots.txt для AI-ботов, llms.txt, sitemap.xml, разметка JSON-LD, структура и наличие страниц-ответов.',
+  },
+  {
+    q: 'Нужен доступ к сайту или установка кода?',
+    a: 'Нет. Достаточно публичного адреса: проверка читает те же файлы, что и поисковый робот — главную страницу, robots.txt, llms.txt и sitemap.xml. Никаких правок на сайте и подтверждений владельца не требуется.',
+  },
+  {
+    q: 'Что значит «видит ли вас ИИ-поиск»?',
+    a: 'Речь о технических условиях, без которых ответ нейросети не соберётся: боты не заблокированы в robots.txt, у сайта есть машинно-читаемая разметка и страницы-ответы, на которые можно сослаться. Если условий нет, тексты в ответы почти не попадают.',
+  },
+  {
+    q: 'Почему в отчёте нет замера упоминаний в ChatGPT и Алисе?',
+    a: 'У бесплатной проверки нет доступа к внешним ИИ-поискам: запросы из окружения сервиса блокируются, а выдавать придуманные цитаты мы не будем. Поэтому замер упоминаний отключён и об этом сказано прямо в отчёте. Технические проверки при этом настоящие.',
+  },
+  {
+    q: 'Это гарантия, что сайт попадут в ответы нейросетей?',
+    a: 'Нет. Это предварительная оценка по открытым данным: она показывает, закрыт ли сайт от ИИ-поиска технически. Попадание в ответы зависит ещё от конкуренции по запросу, качества текстов и того, цитируют ли вас другие источники.',
+  },
+  {
+    q: 'Сколько хранится отчёт и можно ли им поделиться?',
+    a: 'Ссылка на отчёт живёт 30 дней, потом удаляется. В отчёте только публичные данные сайта: ни IP, ни почта, ни Telegram не сохраняются. Ссылку можно отправить коллеге — открывается без регистрации.',
+  },
+];
+
+const ld = [
+  faqLd(FAQ),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Проверка сайта в ИИ',
+    applicationCategory: 'SEO Tool',
+    operatingSystem: 'Web',
+    url: 'https://neyrocite.ru/check/',
+    description:
+      'Бесплатная проверка сайта по открытым данным: доступ для AI-ботов, llms.txt, sitemap, разметка, структура и страницы-ответы. Балл 0–100 и список правок.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'RUB' },
+    provider: {
+      '@type': 'Organization',
+      name: 'Нейроцит',
+      url: 'https://neyrocite.ru',
+    },
+  },
+];
+---
+
+<Base
+  meta={{
+    title: 'Проверить сайт в ИИ: видит ли вас нейропоиск | Нейроцит',
+    description:
+      'Бесплатная проверка сайта: доступ для AI-ботов, llms.txt, sitemap.xml, разметка JSON-LD, структура и страницы-ответы. Балл 0–100 и список правок по открытым данным, без доступа к сайту.',
+    path: '/check/',
+    image: '/og/services-seo.png',
+  }}
+  ld={ld as Record<string, unknown>[]}
+  localFaq={true}
+  localContact={true}
+>
+  <section class="max-w-7xl mx-auto px-margin md:px-margin-desktop pt-8 md:pt-16 pb-8 md:pb-12">
+    <SiteCheckWidget ctaHref="#zayavka" />
+  </section>
+
+  {/* Шесть блоков: человек должен видеть, из чего складывается балл. */}
+  <section class="max-w-7xl mx-auto px-margin md:px-margin-desktop pb-10 md:pb-16" id="blocks">
+    <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+      [ЧТО ПРОВЕРЯЕМ]
+    </p>
+    <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-6">
+      Шесть блоков отчёта
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">01 / 20 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">Доступ для AI-ботов</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          robots.txt: не закрыты ли GPTBot, PerplexityBot, ClaudeBot и CCBot, названы ли они и
+          объявлен ли sitemap.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">02 / 15 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">llms.txt</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          Файл-визитка для нейросетей: короткое описание компании и ссылки на ключевые страницы.
+          Есть, наполнен, ведёт по делу.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">03 / 15 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">Индексируемость главной</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          title и description по длине, canonical и отсутствие noindex — без этого сайт не
+          увидит ни поиск, ни ИИ.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">04 / 20 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">Разметка для машин</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          JSON-LD: Organization или LocalBusiness, WebSite, FAQPage, BreadcrumbList, услуга или
+          статья. Это то, что нейросеть читает без догадок.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">05 / 20 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">Структура и страницы-ответы</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          Один H1, sitemap с адресами, страницы FAQ, «О компании», услуг, цен, кейсов и внутренние
+          ссылки — то, на что можно сослаться в ответе.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-stone-200 bg-white p-6">
+        <span class="font-mono text-[11px] text-terracotta-600">06 / 10 баллов</span>
+        <h3 class="font-headline-sm text-headline-sm text-stone-900 mt-2 mb-2">Контакты и доверие</h3>
+        <p class="font-body-sm text-body-sm text-stone-600">
+          Телефон, почта, мессенджер и политика конфиденциальности: без них модель не уверена,
+          что за сайтом стоит реальная компания.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Честная рамка: что отчёт не умеет. Без этого блока балл читается как обещание. */}
+  <section class="bg-stone-100 border-y border-stone-200 py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div>
+          <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+            [ГРАНИЦЫ]
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-3">
+            Предварительная оценка, а не гарантия
+          </h2>
+          <p class="font-body-md text-body-md text-stone-700">
+            Отчёт показывает технические условия: может ли ИИ-поиск прочитать сайт и найти, что
+            цитировать. Попадание в ответы зависит ещё от конкуренции по запросу, качества текстов
+            и того, ссылаются ли на вас другие источники. Замер упоминаний в моделях в бесплатной
+            проверке отключён — об этом сказано в самом отчёте.
+          </p>
+        </div>
+        <div>
+          <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+            [ЧТО ДАЛЬШЕ]
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-light text-stone-900 tracking-tight mb-3">
+            Отчёт — начало, а не финиш
+          </h2>
+          <p class="font-body-md text-body-md text-stone-700 mb-4">
+            Правки идут по влиянию: сначала robots.txt и llms.txt, потом разметка и страницы-ответы.
+            Если хотите проверить отдельный текст — используйте
+            <a class="underline decoration-terracotta-400 underline-offset-2" href="/audit/">AI-аудит страницы</a>.
+            Если нужен разбор с приоритетами и замером по запросам —
+            <a class="underline decoration-terracotta-400 underline-offset-2" href="/geo-audit/">GEO-аудит</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={FAQ} eyebrow="[FAQ]" title="Вопросы о проверке сайта" />
+
+  <section id="zayavka" class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+    <ContactSection />
+  </section>
+</Base>

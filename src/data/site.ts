@@ -38,6 +38,8 @@ export const API = {
   health: `${API_BASE}/api/health/`,
   /** Публичный AI-аудит страницы (страница /audit/). */
   audit: `${API_BASE}/api/audit/`,
+  /** Проверка сайта «видит ли вас ИИ-поиск» (страница /check/). */
+  siteCheck: `${API_BASE}/api/site-check/`,
   /** Резервный адрес формы; пустая строка — резерва нет. */
   leadFallback: API_FALLBACK_BASE ? `${API_FALLBACK_BASE}/api/lead/` : '',
   /** Резервный адрес чата; пустая строка — резерва нет. */
