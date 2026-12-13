@@ -1560,3 +1560,31 @@ test('GET /api/audit: только POST', async () => {
   const res = await call('/api/audit/', {});
   assert.equal(res.status, 404);
 });
+
+test('site-check: KV-счётчик по IP отдаёт 429, когда binding молчит', async () => {
+  // Прод-наблюдение: AUDIT_LIMITER не отдаёт 429 (12 запросов — все 200).
+  // Значит защита держится на KV-счётчике, и он должен работать сам.
+  const env = makeEnv({ auditLimiter: false });
+  const ip = '203.0.113.7';
+  const minute = Math.floor(Date.now() / 60_000);
+  for (const m of [minute - 1, minute, minute + 1]) {
+    env.LEADS.store.set(`sitecheck:ip:${ip}:${m}`, '6');
+  }
+
+  const res = await call('/api/site-check/', {
+    ...post({ url: 'neyrocite.ru' }),
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+  }, env);
+
+  assert.equal(res.status, 429);
+  assert.match((await res.json()).error, /Слишком много/);
+});
+
+test('site-check: без id отчёт отдаёт 400, с несуществующим — 404', async () => {
+  const bad = await call('/api/site-check/report');
+  assert.equal(bad.status, 400);
+
+  const res = await call('/api/site-check/report?id=00000000-0000-4000-8000-000000000000');
+  assert.equal(res.status, 404);
+  assert.equal((await res.json()).code, 'EXPIRED');
+});

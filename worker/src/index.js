@@ -1560,6 +1560,8 @@ async function handleAudit(request, env) {
 const SITE_REPORT_TTL = 30 * 24 * 60 * 60;
 /** Маркер «домен уже проверяли» — сутки по МСК плюс запас. */
 const SITE_DAY_TTL = 90_000;
+/** Сколько проверок с одного IP в минуту отдаём (свой KV-счётчик). */
+const SITE_IP_LIMIT = 6;
 
 /** Дата по МСК: лимит «в сутки» должен меняться в полночь по Москве. */
 function mskDateKey(now = Date.now()) {
@@ -1588,6 +1590,19 @@ async function handleSiteCheck(request, env) {
 
   const target = String(payload?.url ?? '').slice(0, 2048);
   const kv = env.LEADS;
+
+  // Свой счётчик по IP: rate-limit binding `AUDIT_LIMITER` в проде не отдаёт
+  // 429 (проверено 12 запросами подряд — все 200), поэтому полагаться только
+  // на него нельзя. KV-счётчик не атомарен, но грубую защиту от веера
+  // запросов даёт: окно — минута, лимит — SITE_IP_LIMIT.
+  if (kv) {
+    const ipKey = `sitecheck:ip:${clientIp(request)}:${Math.floor(Date.now() / 60_000)}`;
+    const used = Number((await kv.get(ipKey)) || 0);
+    if (used >= SITE_IP_LIMIT) {
+      return json({ ok: false, error: 'Слишком много проверок. Подождите минуту.' }, request, env, 429);
+    }
+    await kv.put(ipKey, String(used + 1), { expirationTtl: 120 });
+  }
 
   try {
     // Адрес проверяем до запроса: заодно получаем домен для лимита.
