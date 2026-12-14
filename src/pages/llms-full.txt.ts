@@ -19,6 +19,8 @@ import { ARTICLES } from '../data/blog';
 import { INDUSTRIES } from '../data/industries';
 import { platforms } from '../data/platforms';
 import { IGOR_VASIN } from '../data/authors';
+import { advertising } from '../data/services/advertising';
+import { crm } from '../data/services/crm';
 import {
   GEO_AUDIT_FAQ,
   GEO_AUDIT_INCLUDES,
@@ -296,6 +298,24 @@ const industriesSection = () =>
     ].join('\n');
   }).join('\n');
 
+const kpSection = () => {
+  const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return [
+    '## Публичное КП',
+    '',
+    `${SITE_URL}/kp/`,
+    '',
+    'Цена, состав работ, сроки, что не входит и порядок оплаты.',
+    '',
+    `- GEO-аудит: ${fmt(GEO_AUDIT_OFFER.price)} ₽ разово; ${GEO_AUDIT_RUNS_TOTAL} прогонов (${GEO_AUDIT_OFFER.queries} × ${GEO_AUDIT_OFFER.runs} × ${GEO_AUDIT_OFFER.systems}), 6 сигналов, 3 конкурента, отчёт, разбор 30 минут, повторный замер через 30 дней.`,
+    `- CRM и автоматизация: от ${fmt(crm.prices?.[0]?.from ?? 50000)} ₽ разово (база), до ${fmt(crm.prices?.[1]?.from ?? 200000)} ₽+ (телефония, несколько каналов, кастомные отчёты); считаем после аудита.`,
+    `- Реклама: ${fmt(advertising.prices?.[0]?.from ?? 24000)} ₽/мес за пакет настройки и ведения; только ведение от 25 000 ₽/мес; аудит + медиаплан от 30 000 ₽, запуск от 50 000 ₽ разово. Бюджет на трафик отдельно.`,
+    '',
+    'Оплата: договор и счёт до оплаты; разовые 50% до старта / 50% при сдаче отчёта; месячные предоплата, счёт до 5-го; старт после оплаты. Если объём не выполнен — счёт за него не выставляем. Если объём выполнен, а метрика не сдвинулась — сырые данные и разбор; оплата за выполненный объём — по договору; гарантии результата по метрике нет.',
+    '',
+  ].join('\n');
+};
+
 const articlesSection = () =>
   ARTICLES.map(
     (a) =>
@@ -343,6 +363,7 @@ export const GET: APIRoute = () => {
     '## Услуги',
     '',
     servicesSection(),
+    kpSection(),
     platformsSection(),
     geoAuditSection(),
     '## Отрасли',
