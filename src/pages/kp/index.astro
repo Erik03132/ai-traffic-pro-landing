@@ -1,0 +1,739 @@
+---
+/**
+ * `/kp/` — публичное коммерческое предложение «как есть».
+ *
+ * Это не лид-форма и не чекер: страница отвечает на главное возражение B2B —
+ * «цена неизвестна». Три услуги, их состав, сроки, что не входит, порядок
+ * оплаты и границы. Нет формы «узнайте стоимость»: цена уже ниже.
+ *
+ * Тексты — из `offers-and-kp-page.md` §3 (13–15.12.2026). Цены — из данных
+ * услуг (`geo-audit.ts`, `crm.ts`, `advertising.ts`), а не хардкод, чтобы
+ * правка прайса не разъезжалась с `/services/`.
+ */
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE, SITE_URL } from '../../data/site';
+import { GEO_AUDIT_OFFER, GEO_AUDIT_RUNS_TOTAL } from '../../data/geo-audit';
+import { advertising } from '../../data/services/advertising';
+import { crm } from '../../data/services/crm';
+import { organizationLd, faqLd } from '../../lib/seo';
+
+const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+const ad = advertising.prices?.[0];
+const crmBase = crm.prices?.[0];
+const crmUpper = crm.prices?.[1];
+const adFrom = ad?.from ?? 24000;
+const crmBaseFrom = crmBase?.from ?? 50000;
+const crmUpperFrom = crmUpper?.from ?? 200000;
+const tel = SITE.legal.phone.replace(/[^\d+]/g, '');
+
+const faq = [
+  {
+    q: 'Почему у вас по рекламе несколько цен — 24 000, 30 000, 50 000 и 25 000 ₽?',
+    a: '24 000 ₽/мес — пакет «настройка и ведение»: аудит, медиаплан, кампании, сквозные метки и еженедельная оптимизация. Компоненты — если нужен только один этап: аудит + медиаплан от 30 000 ₽; запуск кампаний от 50 000 ₽ разово; только ведение от 25 000 ₽/мес. Это не три цены за один и тот же оффер, а разные границы работ. Бюджет на трафик всегда отдельно.',
+  },
+  {
+    q: 'Можно взять только аудит, без продвижения?',
+    a: 'Да, и это нормальный сценарий. GEO-аудит 29 000 ₽ разово: 90 прогонов, шесть сигналов, отчёт и разбор на 30 минут. Примерно половина смысла аудита — узнать, что можно не делать. Внедрение и продвижение — отдельная работа и отдельный счёт.',
+  },
+  {
+    q: 'Что входит в 24 000 ₽/мес?',
+    a: 'Аудит текущих кампаний (если есть), медиаплан с распределением бюджета, семантика и группировка по смыслу запроса, минус-слова, гео и время показов, объявления и посадочные под одно обещание, сквозные метки и передача лидов в CRM, расчёт потолка цены заявки от вашей маржи. Еженедельно — цена заявки по группе и креативу, отключение групп дороже потолка и перераспределение бюджета. Бюджет на трафик платится напрямую в Яндекс, VK или Telegram — через нас не проводится. Тексты и съёмка креативов сверх текстово-графических объявлений, а также сайт, если текущий не отвечает обещанию объявления, — не входят и обсуждаются отдельно.',
+  },
+  {
+    q: 'Сколько стоит CRM и что входит?',
+    a: `От ${fmt(crmBaseFrom)} ₽ разово за базовый сценарий: аудит пути заявки, схема воронки, сценарий Telegram-бота, передача лида в Bitrix24 по вебхуку, уведомление ответственному, запись в лог, отчёт по часам до и после и обучение команды. С телефонией, несколькими каналами и кастомными отчётами — до ${fmt(crmUpperFrom)} ₽ и выше, считаем после аудита. Стоимость самой CRM и телефонии, доработка чужих API и самописных систем без документации, перенос исторических данных — не входят; считаем отдельно после разбора.`,
+  },
+  {
+    q: 'Работаете с юрлицами?',
+    a: 'Да. Договор, счёт, акт по факту, безналичная оплата по счёту — от юрлица или ИП. Реквизиты и назначение платежа — `/requisites/`. Объём и сумму фиксируем до оплаты; если меняется объём, меняется счёт, а не «допишем по факту».',
+  },
+  {
+    q: 'Что если метрика не сдвинлась?',
+    a: 'Показываем сырые данные и разбираем причину: сигнал не закрыт, материал не проиндексирован, бренд подменяется чужим доменом. По GEO есть правило: если за два цикла доля упоминаний не выросла при выполненном объёме — останавливаемся и разбираем, а не продаём третий месяц «ещё немного подождём». Если объём не выполнен, счёт за него не выставляем. Если объём выполнен, а метрика не сдвинулась, оплата за выполненный объём — по договору; гарантии результата по метрике нет.',
+  },
+  {
+    q: 'Как начать?',
+    a: 'Напишите в Telegram или позвоните: опишите задачу и объём. Мы сверим цену и срок, пришлём договор и счёт. Работа начинается после поступления оплаты: разовые — 50% до старта и 50% при сдаче отчёта; месячные — предоплата за месяц, счёт до 5-го числа. Для аудита нужны только пять вопросов и адрес сайта; для автоматизации и рекламы — доступы к CRM, сайту, кабинетам и один человек, принимающий решения.',
+  },
+];
+
+const serviceLd = (
+  name: string,
+  serviceType: string,
+  url: string,
+  description: string,
+  offer: Record<string, unknown>,
+) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  serviceType,
+  description,
+  url,
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE_URL },
+  areaServed: { '@type': 'Country', name: 'Россия' },
+  offers: offer,
+});
+
+const ld = [
+  organizationLd(),
+  serviceLd(
+    'GEO-аудит сайта',
+    'GEO-аудит и замер видимости в ответах ИИ',
+    `${SITE_URL}/kp/`,
+    'Проверка шести машинных сигналов и замер видимости в шести системах: 90 ответов, Brand Mention Rate и Citation Rate, отчёт и повторный замер через 30 дней.',
+    {
+      '@type': 'Offer',
+      price: GEO_AUDIT_OFFER.price,
+      priceCurrency: 'RUB',
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_URL}/kp/`,
+    },
+  ),
+  serviceLd(
+    'CRM и автоматизация маркетинга',
+    'Внедрение CRM и автоматизация',
+    `${SITE_URL}/kp/`,
+    'Аудит пути заявки, схема воронки, сценарий Telegram-бота, передача лида в Bitrix24, отчёт по часам до и после. От 50 000 ₽ разово, сложные сценарии — до 200 000 ₽ и выше.',
+    {
+      '@type': 'Offer',
+      lowPrice: crmBaseFrom,
+      highPrice: crmUpperFrom,
+      price: crmBaseFrom,
+      priceCurrency: 'RUB',
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_URL}/kp/`,
+    },
+  ),
+  serviceLd(
+    'Реклама: настройка и ведение',
+    'Контекстная и таргетированная реклама',
+    `${SITE_URL}/kp/`,
+    'Аудит кампаний, медиаплан, настройка и ведение рекламы, сквозная аналитика, еженедельная оптимизация по цене оплаченной заявки. 24 000 ₽/мес; бюджет на трафик отдельно.',
+    {
+      '@type': 'Offer',
+      price: adFrom,
+      priceCurrency: 'RUB',
+      priceValidUntil: '2027-12-31',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE_URL}/kp/`,
+      unitText: 'мес',
+    },
+  ),
+  faqLd(faq),
+];
+
+const timeline = [
+  {
+    service: 'GEO-аудит',
+    rows: [
+      ['Вопросы и доступы', 'день 1', 'Согласованный список 5 вопросов, регион и язык замера'],
+      ['Машинная проверка 6 сигналов', 'дни 1–2', 'Таблица с цитатами из кода'],
+      ['Замер в 6 системах', 'дни 3–4', '90 ответов, три метрики с формулами'],
+      ['Отчёт и разбор', 'день 5', 'PDF-отчёт, разбор 30 минут с записью'],
+      ['Повторный замер', '30-й день', 'Дельта в тех же метриках'],
+    ],
+  },
+  {
+    service: 'Автоматизация',
+    rows: [
+      ['Аудит и журнал', '3–5 дней', 'Карта пути заявки, точки потерь, база «до»'],
+      ['Схема воронки и интеграций', '1 неделя', 'Согласованная схема'],
+      ['Настройка и запуск', '1 неделя', 'Работающая связка бот → CRM, лог'],
+      ['Отчёт и доработка', '2–3 дня', 'Часы до/после, список ручных операций'],
+    ],
+  },
+  {
+    service: 'Реклама',
+    rows: [
+      ['Аудит и медиаплан', '3–5 дней', 'Медиаплан, потолок цены заявки'],
+      ['Сборка кампаний и объявлений', '1 неделя', 'Кампании к запуску'],
+      ['Первые заявки', '5–7-й день после доступов', 'Отчёт по первым обращениям'],
+      ['Вывод по связке', '8 недель', 'Решение: масштабируем или меняем связку'],
+    ],
+  },
+];
+---
+
+<Base
+  meta={{
+    title:
+      'КП как есть: цена, состав работ, сроки и что не входит — Нейроцит',
+    description:
+      'Коммерческое предложение без «узнайте цену в форме»: три услуги с ценой, составом работ, сроками, списком того, что не входит, и порядком оплаты. GEO-аудит 29 000 ₽, автоматизация от 50 000 ₽, реклама 24 000 ₽/мес.',
+    path: '/kp/',
+    image: '/og/services-crm.png',
+  }}
+  ld={ld as Record<string, unknown>[]}
+  localFaq
+  localContact
+>
+  <nav aria-label="Хлебные крошки" class="bg-white border-b border-stone-200">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-4">
+      <ol class="flex flex-wrap items-center gap-2 font-mono-index text-mono-index text-stone-700">
+        <li><a href="/" class="hover:text-terracotta-600 transition-colors">Главная</a></li>
+        <li aria-hidden="true" class="text-stone-400">/</li>
+        <li class="text-stone-900" aria-current="page">КП как есть</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-2.5 py-0.5 rounded border border-[#BFDBFE] bg-[#EFF6FF] text-terracotta-600 font-mono-label text-mono-label font-semibold tracking-wider uppercase">
+              Коммерческое предложение
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-light text-stone-900 tracking-tight leading-[1.06] mb-5">
+            <span class="block">КП как есть</span>
+            <span class="accent-italic block">цена, состав, сроки</span>
+          </h1>
+          <p class="font-body-lg text-body-lg text-stone-700 max-w-3xl leading-relaxed">
+            Это то же, что мы присылаем в коммерческом предложении, — только
+            открыто. Цена, что именно делаем, за какой срок, что не входит и
+            как платить. Формы «оставьте заявку, чтобы узнать стоимость» здесь
+            нет: стоимость ниже.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={SITE.bot.link}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#1e2329] text-on-primary font-body-sm text-body-sm font-semibold hover:bg-[#2a3038] transition-all duration-150 text-center active:scale-[0.99]"
+            >
+              Написать в Telegram
+              <span class="material-symbols-outlined text-base align-middle">send</span>
+            </a>
+            <a
+              href={`tel:${tel}`}
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl border border-stone-300 text-stone-900 font-body-sm text-body-sm font-semibold hover:border-stone-900 transition-colors duration-150 text-center"
+            >
+              Позвонить
+              <span class="material-symbols-outlined text-base align-middle">call</span>
+            </a>
+            <a
+              href="/requisites/"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-stone-200 text-stone-700 font-body-sm text-body-sm font-semibold hover:border-stone-900 transition-colors duration-150 text-center"
+            >
+              Реквизиты
+              <span class="material-symbols-outlined text-base align-middle">receipt_long</span>
+            </a>
+          </div>
+
+          <p class="mt-5 font-body-sm text-body-sm text-stone-500 max-w-2xl leading-relaxed">
+            Работаем по договору с ИП или юрлицом. Цены в рублях. НДС/налоги —
+            по статусу исполнителя и договору; в договоре фиксируется, что
+            входит в цену.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4 sm:p-6 space-y-5">
+            <div>
+              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+                Три услуги
+              </span>
+              <div class="space-y-3">
+                <div>
+                  <div class="font-body-sm text-body-sm font-semibold text-stone-900">GEO-аудит</div>
+                  <div class="font-body-sm text-body-sm text-stone-700">
+                    {fmt(GEO_AUDIT_OFFER.price)} ₽ разово
+                  </div>
+                </div>
+                <div>
+                  <div class="font-body-sm text-body-sm font-semibold text-stone-900">CRM и автоматизация</div>
+                  <div class="font-body-sm text-body-sm text-stone-700">
+                    от {fmt(crmBaseFrom)} ₽ разово
+                  </div>
+                </div>
+                <div>
+                  <div class="font-body-sm text-body-sm font-semibold text-stone-900">Реклама: настройка и ведение</div>
+                  <div class="font-body-sm text-body-sm text-stone-700">
+                    {fmt(adFrom)} ₽/мес
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-stone-200 pt-4">
+              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+                Что не входит
+              </span>
+              <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+                Рекламный бюджет, подписки и лицензии, работа в выходные,
+                юридические заключения. Полный список — ниже.
+              </p>
+            </div>
+            <div class="border-t border-stone-200 pt-4">
+              <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+                Срок
+              </span>
+              <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+                От получения доступов и оплаты. GEO-аудит — 5 рабочих дней;
+                автоматизация — 14 рабочих дней базовый сценарий; реклама —
+                первые заявки на 5–7-й день, вывод по связке — 8 недель.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ceny" class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [01 / ЦЕНА]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-3">
+        Три услуги с фиксированной ценой
+      </h2>
+      <p class="font-body-lg text-stone-700 max-w-3xl leading-relaxed mb-8">
+        Цена в договоре не меняется по ходу работы. Скидок «на входе» нет;
+        скидка возможна за объём и предоплату — обсуждаем до подписания, а не
+        после счёта.
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[900px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-stone-300 text-stone-900">
+              <th class="py-3 pr-4 font-body-sm text-body-sm font-semibold">Услуга</th>
+              <th class="py-3 pr-4 font-body-sm text-body-sm font-semibold">Цена</th>
+              <th class="py-3 font-body-sm text-body-sm font-semibold">За что платите</th>
+            </tr>
+          </thead>
+          <tbody class="text-stone-700">
+            <tr class="border-b border-stone-200 align-top">
+              <td class="py-5 pr-4 font-body-sm text-body-sm font-semibold text-stone-900">
+                GEO-аудит
+              </td>
+              <td class="py-5 pr-4 whitespace-nowrap font-body-sm text-body-sm text-stone-900">
+                <span class="text-terracotta-600 font-semibold">{fmt(GEO_AUDIT_OFFER.price)} ₽</span>
+                <span class="text-stone-500"> разово</span>
+              </td>
+              <td class="py-5 font-body-sm text-body-sm leading-relaxed">
+                90 прогонов в 6 системах, 6 сигналов на вашем сайте и трёх
+                конкурентах, отчёт, разбор 30 минут, повторный замер через 30
+                дней.
+              </td>
+            </tr>
+            <tr class="border-b border-stone-200 align-top">
+              <td class="py-5 pr-4 font-body-sm text-body-sm font-semibold text-stone-900">
+                Автоматизация: бот + CRM
+              </td>
+              <td class="py-5 pr-4 whitespace-nowrap font-body-sm text-body-sm text-stone-900">
+                от <span class="text-terracotta-600 font-semibold">{fmt(crmBaseFrom)} ₽</span>
+                <span class="text-stone-500"> разово</span>
+              </td>
+              <td class="py-5 font-body-sm text-body-sm leading-relaxed">
+                Базовая настройка: сценарий бота, передача лида в Bitrix24,
+                отчёт по часам. С телефонией и кастомными отчётами — до{' '}
+                {fmt(crmUpperFrom)} ₽ и выше, считаем после аудита.
+              </td>
+            </tr>
+            <tr class="border-b border-stone-200 align-top">
+              <td class="py-5 pr-4 font-body-sm text-body-sm font-semibold text-stone-900">
+                Реклама: настройка и ведение
+              </td>
+              <td class="py-5 pr-4 whitespace-nowrap font-body-sm text-body-sm text-stone-900">
+                <span class="text-terracotta-600 font-semibold">{fmt(adFrom)} ₽</span>
+                <span class="text-stone-500">/мес</span>
+              </td>
+              <td class="py-5 font-body-sm text-body-sm leading-relaxed">
+                Аудит, медиаплан, кампании, сквозные метки, еженедельная
+                оптимизация по цене оплаченной заявки. Бюджет на трафик —
+                отдельно, в кабинет.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+          <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+            Как читать цену рекламы
+          </span>
+          <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            24 000 ₽/мес — пакет «настройка и ведение». Компоненты: аудит +
+            медиаплан от 30 000 ₽; запуск от 50 000 ₽ разово; только ведение
+            от 25 000 ₽/мес. Это не три цены за один и тот же оффер, а
+            разные границы работ.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+          <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+            Остальные цены
+          </span>
+          <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            GEO-продвижение — 75 000 ₽/мес. SEO — 40 000 ₽/мес, расширенный —
+            56 000 ₽/мес. Лендинг и сайт компании — 60 000 ₽ разово.
+            GEO-консультация — 20 000 ₽ разово.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+          <span class="font-mono-label text-mono-label uppercase text-stone-400 block mb-1">
+            Скидки
+          </span>
+          <p class="font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            Скидка — за объём и предоплату, не за «мы ещё выбираем». Позиции,
+            которые мы не публикуем (SMM, лидген, e-commerce), считаются после
+            короткой вводной.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sostav" class="w-full border-b border-stone-200 bg-stone-50">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [02 / СОСТАВ РАБОТ]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-8">
+        Что именно делаем
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+          <div class="font-mono-label text-mono-label uppercase text-terracotta-600 mb-2">
+            GEO-аудит · 29 000 ₽
+          </div>
+          <ol class="space-y-4 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>
+              <span class="font-semibold text-stone-900">Пять вопросов.</span> Один
+              брендовый и четыре коммерческих — ваши формулировки; мы проверяем
+              их на реалистичность и фиксируем окончательный список.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Шесть сигналов</span> на
+              вашем сайте и на трёх конкурентах: <code>llms.txt</code>,{' '}
+              <code>robots.txt</code> для AI-ботов, Schema.org, факты в тексте,
+              связи бренда и автор, упоминания вне домена. Каждый — с цитатой
+              из кода.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Замер:</span>{' '}
+              {GEO_AUDIT_OFFER.queries} вопросов × {GEO_AUDIT_OFFER.runs} прогона ×{' '}
+              {GEO_AUDIT_OFFER.systems} систем = {GEO_AUDIT_RUNS_TOTAL} ответов.
+              Citation Rate, Share of Voice, Brand Mention Rate — с формулами
+              и сырыми ответами.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Отчёт:</span> таблица
+              сигналов, таблица замера, список правок по влиянию, готовые
+              фрагменты <code>llms.txt</code>, <code>robots.txt</code> и JSON-LD.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Разбор на 30 минут</span>{' '}
+              с записью и повторный замер через 30 дней по тем же вопросам.
+            </li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+          <div class="font-mono-label text-mono-label uppercase text-terracotta-600 mb-2">
+            Автоматизация · от {fmt(crmBaseFrom)} ₽
+          </div>
+          <ol class="space-y-4 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>
+              <span class="font-semibold text-stone-900">Аудит пути заявки:</span>{' '}
+              откуда приходит, где висит, на каком шаге теряется — с вашим
+              журналом за две недели как базой.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Схема воронки:</span>{' '}
+              статусы, условия перехода, обязательные поля, список интеграций.
+              Согласуется до настройки.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Настройка:</span>{' '}
+              Telegram-бот (сценарий приёма и квалификации), передача лида в
+              Bitrix24 по вебхуку, уведомление ответственному, запись в лог на
+              каждом шаге.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Отчёт:</span> часы в
+              месяц до и после, число заявок без записи в логе, где именно
+              остались ручные операции.
+            </li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+          <div class="font-mono-label text-mono-label uppercase text-terracotta-600 mb-2">
+            Реклама · {fmt(adFrom)} ₽/мес
+          </div>
+          <ol class="space-y-4 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>
+              <span class="font-semibold text-stone-900">Аудит и медиаплан:</span>{' '}
+              текущих кампаний (если есть) и распределение бюджета.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Семантика и группы:</span>{' '}
+              группировка по смыслу запроса, минус-слова, гео и время показов.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Объявления и посадочные</span>{' '}
+              под одно обещание: сообщение в объявлении = действие на странице.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Сквозные метки</span> и
+              передача лидов в CRM, расчёт потолка цены заявки от вашей маржи.
+            </li>
+            <li>
+              <span class="font-semibold text-stone-900">Еженедельно:</span> цена
+              заявки по группе и креативу, отключение групп дороже потолка,
+              перераспределение бюджета. В конце второго месяца — решение по
+              связке.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sroki" class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [03 / СРОКИ]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-3">
+        Срок считается от доступов и оплаты
+      </h2>
+      <p class="font-body-lg text-stone-700 max-w-3xl leading-relaxed mb-8">
+        Не от первого письма. Если срок нарушаем мы — об этом узнаёте в день
+        нарушения, а не в день сдачи.
+      </p>
+
+      <div class="space-y-8">
+        {timeline.map((block) => (
+          <div>
+            <h3 class="font-body-md text-body-md font-semibold text-stone-900 mb-3">
+              {block.service}
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[760px] border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-stone-300 text-stone-900">
+                    <th class="py-2 pr-4 font-body-sm text-body-sm font-semibold">Этап</th>
+                    <th class="py-2 pr-4 font-body-sm text-body-sm font-semibold">Срок</th>
+                    <th class="py-2 font-body-sm text-body-sm font-semibold">Что на выходе</th>
+                  </tr>
+                </thead>
+                <tbody class="text-stone-700">
+                  {block.rows.map(([stage, period, result]) => (
+                    <tr class="border-b border-stone-200 align-top">
+                      <td class="py-3 pr-4 font-body-sm text-body-sm">{stage}</td>
+                      <td class="py-3 pr-4 whitespace-nowrap font-body-sm text-body-sm">{period}</td>
+                      <td class="py-3 font-body-sm text-body-sm leading-relaxed">{result}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="ne-vkhodit" class="w-full border-b border-stone-200 bg-stone-50">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [04 / ЧТО НЕ ВХОДИТ]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-8">
+        Чего в цену не входит
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-stone-200 bg-white p-6">
+          <h3 class="font-body-md text-body-md font-semibold text-stone-900 mb-3">
+            Ни в одну услугу не входит
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>Рекламный бюджет: платится напрямую в Яндекс, VK, Telegram. Через нас не проводится.</li>
+            <li>Подписки и лицензии: CRM, телефония, сервисы рассылок, API моделей.</li>
+            <li>Работа в выходные и праздники, срочность «за 24 часа» — обсуждается отдельно.</li>
+            <li>Юридические заключения: договоры, оферты и политики для вашего сайта.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-6">
+          <h3 class="font-body-md text-body-md font-semibold text-stone-900 mb-3">
+            Внедрение и репутация
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>
+              Внедрение правок после GEO-аудита: отчёт самодостаточен,{' '}
+              <code>llms.txt</code> и <code>robots.txt</code> вставляются
+              копированием. Внедрение — отдельная работа и счёт.
+            </li>
+            <li>Публикации на внешних площадках и работа с отзывами.</li>
+            <li>Повторные замеры сверх одного включённого. Третий и последующие — 15 000 ₽ за замер по тому же корпусу.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-6">
+          <h3 class="font-body-md text-body-md font-semibold text-stone-900 mb-3">
+            Автоматизация
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>Стоимость самой CRM и телефонии.</li>
+            <li>Доработка чужих API и самописных систем без документации — считаем отдельно после разбора.</li>
+            <li>Обучение команды сверх инструкций и одного созвона.</li>
+            <li>Перенос исторических данных из таблиц и мессенджеров.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 bg-white p-6">
+          <h3 class="font-body-md text-body-md font-semibold text-stone-900 mb-3">
+            Реклама
+          </h3>
+          <ul class="list-disc pl-5 space-y-2 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+            <li>
+              Тексты и съёмка креативов: фото, видео, дизайн баннеров сверх
+              текстово-графических объявлений.
+            </li>
+            <li>
+              Сайт или лендинг, если текущий не отвечает обещанию объявления.
+              Скажем прямо, если это узкое место.
+            </li>
+            <li>Работа с отзывами и репутацией, колл-центр, обработка заявок за вас.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oplata" class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [05 / ПОРЯДОК ОПЛАТЫ]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-3">
+        Как считаем оплату
+      </h2>
+      <p class="font-body-lg text-stone-700 leading-relaxed mb-6">
+        Работаем по договору с ИП или юрлицом. В договоре до оплаты фиксируем
+        состав работ, сроки и метрику, по которой отчитываемся. Реквизиты
+        открыты: <a href="/requisites/" class="text-terracotta-600 underline decoration-terracotta-300 underline-offset-4 hover:text-stone-900">/requisites/</a>.
+      </p>
+
+      <ol class="space-y-5 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+        <li>
+          <span class="font-semibold text-stone-900">Договор и счёт.</span>{' '}
+          Присылаем договор и счёт; состав работ и сумма совпадают с этой
+          страницей. Меняется объём — меняется счёт, а не «допишем по факту».
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Оплата.</span>{' '}
+          Безналичный перевод по счёту: от юрлица или ИП. По факту — акт.
+          Реквизиты и назначение платежа — на странице{' '}
+          <a href="/requisites/" class="text-terracotta-600 underline decoration-terracotta-300 underline-offset-4 hover:text-stone-900">/requisites/</a>.
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Старт.</span> Работа
+          начинается после поступления оплаты: мы не запускаем кампании и не
+          покупаем прогоны на своём риске за чужой счёт.
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Разовые работы</span> — 50%
+          до старта, 50% при сдаче отчёта. <span class="font-semibold text-stone-900">Месячные</span>{' '}
+          — предоплата за месяц, счёт до 5-го числа.
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Если объём не выполнен</span>{' '}
+          — за невыполненное не выставляем. Если объём выполнен, а метрика не
+          сдвинулась — показываем сырые данные и разбираем причину; оплата за
+          выполненный объём — по договору. Гарантии результата по метрике нет:
+          работа сделана и проверяема, эффект зависит от рынка, продукта и
+          данных заказчика.
+        </li>
+      </ol>
+
+      <p class="mt-6 font-body-sm text-body-sm text-stone-500 leading-relaxed">
+        Цены в рублях. НДС/налоги — по статусу исполнителя и договору; в
+        договоре фиксируется, что входит в цену. Исполнитель — ИП Марченко
+        Дмитрий Николаевич, ИНН 770304789944, ОГРНИП 326508100653064;
+        реквизиты — <a href="/requisites/" class="text-terracotta-600 underline decoration-terracotta-300 underline-offset-4 hover:text-stone-900">/requisites/</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="nichego-ne-obeshchaem" class="w-full border-b border-stone-200 bg-stone-50">
+    <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop py-10 md:py-16">
+      <p class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold mb-3">
+        [06 / ГРАНИЦЫ]
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-3">
+        Что мы не обещаем
+      </h2>
+      <p class="font-body-lg text-stone-700 leading-relaxed mb-6">
+        Три вещи, которых вы не найдёте ни в одном нашем КП:
+      </p>
+      <ol class="space-y-5 font-body-sm text-body-sm text-stone-700 leading-relaxed">
+        <li>
+          <span class="font-semibold text-stone-900">«+5 клиентов за неделю»</span>{' '}
+          — срок, за который нельзя получить статистику, а не только одно
+          везение.
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Место в ответе нейросети
+          или «топ-1 Алисы».</span> Ответ собирает модель; мы отвечаем за
+          методику, срок и файл с числами.
+        </li>
+        <li>
+          <span class="font-semibold text-stone-900">Гарантию выручки.</span>{' '}
+          Гарантируем объём, срок и отчёт по согласованной метрике — это и
+          записано в договоре.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <Faq
+    items={faq}
+    eyebrow="[07 / ЧАСТЫЕ ВОПРОСЫ]"
+    title="Вопросы, которые задают до договора"
+    lead="Если ваш вопрос не здесь — напишите, ответим по существу."
+  />
+
+  <section class="w-full bg-white py-10 md:py-16">
+    <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop text-center">
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight mb-3">
+        Сверим цену под ваш объём
+      </h2>
+      <p class="font-body-lg text-stone-700 leading-relaxed mb-6">
+        Напишите или позвоните: задачу, объём и входные данные. Ответим в
+        течение рабочего дня.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={SITE.bot.link}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#1e2329] text-on-primary font-body-sm text-body-sm font-semibold hover:bg-[#2a3038] transition-all duration-150 text-center active:scale-[0.99]"
+        >
+          Telegram
+          <span class="material-symbols-outlined text-base align-middle">send</span>
+        </a>
+        <a
+          href={`tel:${tel}`}
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl border border-stone-300 text-stone-900 font-body-sm text-body-sm font-semibold hover:border-stone-900 transition-colors duration-150 text-center"
+        >
+          Позвонить
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
