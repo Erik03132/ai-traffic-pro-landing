@@ -101,3 +101,13 @@ JSON-LD: `Service` с `Offer` (29000 RUB), `FAQPage` (8 вопросов),
 **В очереди осталась одна задача — `finish_day.sh`** (безопасные `--help`/
 `--dry-run`, разрушающие шаги только под `--apply`). Далее — глобальные задачи
 в `~/freelance-2026/ACTIVE_TASKS.md`.
+
+## 15.12 — `/kp/` опубликован
+
+- `https://neyrocite.ru/kp/` — 200, canonical `/kp/`, title `КП как есть: цена, состав работ, сроки и что не входит — Нейроцит`.
+- `ai-traffic-pro.ru/kp/` — 301 на `neyrocite.ru/kp/`.
+- Цены: GEO-аудит 29 000 ₽ разово; автоматизация от 50 000 ₽ разово (до 200 000 ₽+); реклама 24 000 ₽/мес за пакет; компоненты 30 000 / 50 000 / 25 000 ₽. «15–30%» снят с `/services/crm/`.
+- Обновлены: `src/pages/kp/index.astro`, `src/data/services/{geo,crm,advertising}.ts`, `src/pages/llm-info.astro`, `src/pages/llms-full.txt.ts`, `src/pages/sitemap.xml.ts`, `src/pages/services/[slug].astro`, `src/components/Footer.astro`, `public/llms.txt`.
+- `sitemap.xml` содержит `/kp/`, без `/agenty/`; `llms-full.txt` содержит «Публичное КП» и `/kp/`.
+- Коммит `28738e0944ccb62fe34ddbd88db6b05be643b44d`, deploy `d8906111-feeb-4c74-8f73-2186d8cde9a6` — success.
+- `/agenty/` на main не публикуется: роли — отдельная ветка `feat/agent-roles`.
