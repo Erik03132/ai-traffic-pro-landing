@@ -111,3 +111,11 @@ JSON-LD: `Service` с `Offer` (29000 RUB), `FAQPage` (8 вопросов),
 - `sitemap.xml` содержит `/kp/`, без `/agenty/`; `llms-full.txt` содержит «Публичное КП» и `/kp/`.
 - Коммит `28738e0944ccb62fe34ddbd88db6b05be643b44d`, deploy `d8906111-feeb-4c74-8f73-2186d8cde9a6` — success.
 - `/agenty/` на main не публикуется: роли — отдельная ветка `feat/agent-roles`.
+
+## 15.12 — `/agenty/` опубликован
+
+- Решения Игоря: имена Марк/Рита/Тимур; пилот 0 ₽; лестница 25/45/75 тыс. и «три роли = 30 ч = 75 000 = как GEO-рост», роли не съедают пакет; бренд «Нейроцит / neyrocite.ru», `ai-traffic-pro.ru` — 301; три роли с пометкой «пример задачи». П. 6–8 — по умолчанию: типографика, «нет данных» по недоступным системам, без инцидент-обещания.
+- `/agenty/`, `/agenty/auditor/`, `/agenty/redaktor/`, `/agenty/avtomatizator/` — 200; sitemap и `llms-full.txt` содержат все четыре URL; на страницах — имена, 0 ₽ пилота, 25/45/75 тыс., пометка «пример задачи», `Service`+`Offer`+`FAQPage`.
+- Обновлены: `docs/AGENT-ROLES.md` (§7–§9 решения), `src/data/agent-roles.ts`, `src/pages/agenty/*`, `src/components/AgentRolePage.astro`, `src/components/AgentRoles.astro`, `src/pages/llms-full.txt.ts`, `src/pages/sitemap.xml.ts`, `src/pages/services/[slug].astro`, `src/pages/index.astro`.
+- Коммит `e1c0d269583eedd72626be27d49030cfc0e76426`, deploy `dac49611-a7c3-44c8-a891-de09be5f0f7f` — success.
+- `/kp/` по-прежнему 200; `/agenty/` 200; `ai-traffic-pro.ru/kp/` — 301.
