@@ -1,0 +1,351 @@
+---
+/**
+ * `/agenty/` — обзор трёх ролей-агентов.
+ *
+ * Задача страницы: за один экран показать, что за роли, что каждая даёт,
+ * сколько стоит и чем это отличается от «нанять специалиста». Никаких
+ * чужих брендов и чужих цифр: только наши объёмы и наша цена из данных.
+ */
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import {
+  AGENT_COMMON_LIMITS,
+  AGENT_COMPARE,
+  AGENT_DISCLAIMER,
+  AGENT_HOURS,
+  AGENT_PILOT,
+  AGENT_PRICES,
+  AGENT_ROLES,
+  AGENT_SHORT_LINE,
+  AGENT_TARIFF_NAMES,
+  AGENT_TARIFFS,
+} from '../../data/agent-roles';
+import { SITE_URL } from '../../data/site';
+
+const fmt = (n: number) => new Intl.NumberFormat('ru-RU').format(n);
+
+const TARIFF_KEYS = ['basic', 'work', 'max'] as const;
+
+const FAQ_ITEMS = [
+  {
+    q: 'Это сотрудник или программа?',
+    a: 'Программа. Каждая роль — ИИ-агент: она делает работу и отдаёт файл. Работы выполняет команда по договору с ИП, поэтому за результат отвечает договор, а не «личный менеджер».',
+  },
+  {
+    q: 'Что входит в пилот и сколько он стоит?',
+    a: `${AGENT_PILOT.days} рабочих дня с получения входных данных и до двух задач на роль. Результат — файл с датой замера и сырые данные, созвон 15 минут на третий день. Цена пилота — ${AGENT_PILOT.price === 0 ? '0 ₽' : `${fmt(AGENT_PILOT.price)} ₽`}.`,
+  },
+  {
+    q: 'Можно взять одну роль, а не три?',
+    a: 'Да. Каждая роль — отдельная подписка: аудитор, редактор и автоматизатор не продаются набором, и третья роль не добавляется к двум «бесплатно».',
+  },
+  {
+    q: 'Что будет, если работа в часы не влезает?',
+    a: 'Об этом говорят до начала месяца. Часовой бюджет ступени — это предел работы, который заканчивается файлом; неиспользованные часы не переносятся на следующий месяц.',
+  },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Роли-агенты: аудитор, редактор, автоматизатор',
+    itemListElement: AGENT_ROLES.map((role, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${role.name} — ${role.profession}`,
+      url: `${SITE_URL}/agenty/${role.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<Base
+  meta={{
+    title: 'Роли-агенты: аудитор, редактор, автоматизатор — подписка от 25 000 ₽/мес',
+    description:
+      'Три ИИ-роли с честными границами: аудитор измеряет видимость в ответах нейросетей, редактор пишет материалы под цитирование, автоматизатор держит связки. Объём и цена — числами.',
+    path: '/agenty/',
+    type: 'website',
+    image: '/brand/avatar-800.png',
+  }}
+  ld={ld as unknown as Record<string, unknown>[]}
+  localFaq
+  localContact
+>
+  <!-- H1 и лид -->
+  <section class="w-full border-b border-stone-200 bg-white">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop py-8 md:py-16">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-4">
+        [РОЛИ-АГЕНТЫ]
+      </span>
+      <h1 class="text-4xl sm:text-5xl xl:text-6xl font-light text-stone-900 tracking-tight leading-[1.06] mb-5 max-w-4xl">
+        Три роли, которые делают работу <span class="accent-italic">и отдают файл</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-stone-700 max-w-3xl leading-relaxed mb-5">
+        Аудитор измеряет, что нейросети говорят о вас. Редактор пишет материалы, которые можно
+        цитировать. Автоматизатор держит связки, которые уже работают. У каждой роли — свой
+        объём в единицах результата, свои границы и своя цена.
+      </p>
+      <p class="text-sm text-stone-600 border-l-2 border-terracotta-600 pl-4 max-w-3xl">
+        <strong class="text-stone-900 font-medium">{AGENT_SHORT_LINE}.</strong>
+        {' '}
+        Каждая роль — ИИ-агент: программа, которая делает работу и отдаёт файл. Работы выполняет
+        команда по договору с ИП.
+      </p>
+    </div>
+  </section>
+
+  <!-- Три роли карточками -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+        [01 / КТО ЭТО]
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+        Кто будет делать работу
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
+        {AGENT_ROLES.map((role) => (
+          <a
+            href={`/agenty/${role.slug}/`}
+            class="group flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 hover:border-stone-400 transition-colors"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-center">
+                <span class="material-symbols-outlined text-terracotta-600" aria-hidden="true">{role.icon}</span>
+              </span>
+              <div>
+                <div class="text-lg font-light text-stone-900 group-hover:text-terracotta-600 transition-colors">
+                  {role.name}
+                </div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                  {role.profession}
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-stone-700 leading-relaxed">{role.gives}</p>
+            <div class="mt-auto pt-3 border-t border-stone-100">
+              <div class="text-sm text-stone-900">
+                от {fmt(AGENT_PRICES.basic)} ₽<span class="text-stone-600">/мес</span>
+              </div>
+              <div class="font-mono text-[11px] text-stone-500 mt-1">
+                границ «не делает»: {role.limits.length} · примеров: {role.examples.length}
+              </div>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta-600">
+              Страница роли →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Тарифная лестница -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+        [02 / ТАРИФЫ]
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-2">
+        Одна лестница <span class="accent-italic">на все три роли</span>
+      </h2>
+      <p class="font-body-sm text-body-sm text-stone-600 max-w-3xl mb-6">
+        Часы — единственная общая единица между ролями: 10, 18 или 30 часов работы в месяц.
+        Что именно за эти часы делается — в таблице ниже и на странице роли. Цена в договоре
+        не меняется по ходу месяца, неиспользованные часы не переносятся.
+      </p>
+
+      <div class="overflow-x-auto rounded-2xl border border-stone-200">
+        <table class="w-full min-w-[820px] text-left border-collapse">
+          <caption class="sr-only">Тарифы ролей-агентов: цена, часы и объём по каждой роли</caption>
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50">
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Ступень</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Цена</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Часы</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Аудитор</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Редактор</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Автоматизатор</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-stone-700">
+            {AGENT_TARIFFS.map((t) => (
+              <tr class="border-b border-stone-100 last:border-0 align-top">
+                <th scope="row" class="px-4 py-4 font-medium text-stone-900 whitespace-nowrap">
+                  {AGENT_TARIFF_NAMES[t.key]}
+                </th>
+                <td class="px-4 py-4 font-mono text-[13px] text-stone-900 whitespace-nowrap">
+                  {fmt(t.price)} ₽/мес
+                </td>
+                <td class="px-4 py-4 font-mono text-[13px]">{t.hours}</td>
+                {t.includes.map((line) => (
+                  <td class="px-4 py-4">{line.replace(/^[^:]+:\s*/, '')}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="font-body-sm text-body-sm text-stone-600 mt-4 max-w-3xl">
+        Скидка — только за объём или предоплату и только до подписания договора. Переход на
+        другую ступень — с 1-го числа месяца.
+      </p>
+    </div>
+  </section>
+
+  <!-- Сравнение с нанятым специалистом -->
+  <section class="w-full border-b border-stone-200 bg-stone-50 py-8 md:py-16">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+        [03 / СРАВНЕНИЕ]
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-6">
+        Роль-агент или нанятый специалист — <span class="accent-italic">три отличия по делу</span>
+      </h2>
+
+      <div class="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full min-w-[760px] text-left border-collapse">
+          <caption class="sr-only">Три отличия роли-агента от нанятого специалиста</caption>
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50">
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3 w-[16%]">Что сравниваем</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Нанятый специалист</th>
+              <th scope="col" class="font-mono text-[11px] uppercase tracking-wider text-stone-500 px-4 py-3">Роль-агент</th>
+            </tr>
+          </thead>
+          <tbody class="font-body-sm text-body-sm text-stone-700">
+            {AGENT_COMPARE.map((row) => (
+              <tr class="border-b border-stone-100 last:border-0 align-top">
+                <th scope="row" class="px-4 py-4 font-medium text-stone-900">{row.row}</th>
+                <td class="px-4 py-4 text-stone-600">{row.human}</td>
+                <td class="px-4 py-4">{row.agent}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="mt-5 space-y-2 max-w-3xl">
+        {AGENT_COMMON_LIMITS.map((line) => (
+          <li class="flex items-start gap-3 font-body-sm text-body-sm text-stone-700">
+            <span class="material-symbols-outlined text-terracotta-600 text-lg mt-0.5 shrink-0" aria-hidden="true">
+              block
+            </span>
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Пилот -->
+  <section class="w-full border-b border-stone-200 bg-white py-8 md:py-16" id="pilot">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <span class="font-mono-label text-mono-label uppercase text-terracotta-600 tracking-widest font-semibold block mb-3">
+        [04 / ПИЛОТ]
+      </span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-4">
+            {AGENT_PILOT.title}
+          </h2>
+          <ul class="space-y-3">
+            {AGENT_PILOT.items.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-sage-600 text-xl mt-0.5 shrink-0" aria-hidden="true">
+                  check_circle
+                </span>
+                <span class="text-sm text-stone-700 leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+          {AGENT_PILOT.notes.map((note) => (
+            <p class="font-mono text-[11px] text-stone-500 leading-relaxed mt-3">{note}</p>
+          ))}
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500 mb-2">Стоимость пилота</div>
+          <div class="text-3xl font-light text-stone-900 mb-3">
+            {AGENT_PILOT.price === 0 ? '0 ₽' : `${fmt(AGENT_PILOT.price)} ₽`}
+          </div>
+          <p class="text-sm text-stone-600 leading-relaxed mb-5">
+            {AGENT_PILOT.days} рабочих дня, до двух задач на роль. Дальше — подписка или «спасибо,
+            не подошло»: пилот ни к чему не обязывает.
+          </p>
+          <a
+            href="/#contact"
+            class="inline-flex items-center justify-center w-full rounded-full bg-[#1e2329] px-5 py-3 text-white text-sm font-medium hover:bg-stone-800 transition-colors"
+          >
+            Запросить пилот
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={FAQ_ITEMS}
+    eyebrow="[05 / ВОПРОСЫ И ОТВЕТЫ]"
+    title="Вопросы про роли-агенты"
+    id="faq"
+  />
+
+  <!-- CTA -->
+  <section class="w-full bg-white py-8 md:py-16" id="lead">
+    <div class="max-w-[1280px] mx-auto px-margin md:px-margin-desktop">
+      <div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:p-8 md:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8">
+            <h2 class="text-3xl sm:text-4xl font-light text-stone-900 tracking-tight leading-tight mb-3">
+              Начните с одной роли и трёх дней — <span class="accent-italic">без обязательств</span>
+            </h2>
+            <p class="text-sm text-stone-700 leading-relaxed">
+              В пилот не входят внедрение, публикации, админ-доступы и платежи. На выходе — файл
+              с датой замера и сырые данные, по которым видно, есть ли что измерять.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <a
+              href="/#contact"
+              class="inline-flex items-center justify-center rounded-full bg-[#1e2329] px-6 py-3 text-white text-sm font-medium hover:bg-stone-800 transition-colors"
+            >
+              Запросить пилот
+            </a>
+            <a
+              href="/services/geo/"
+              class="inline-flex items-center justify-center rounded-full border border-stone-300 px-6 py-3 text-stone-900 text-sm font-medium hover:border-stone-500 transition-colors"
+            >
+              GEO-продвижение
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Строка-дисклеймер в подвале страницы -->
+  <section class="w-full bg-[#1e2329] py-6">
+    <div class="max-w-4xl mx-auto px-margin md:px-margin-desktop">
+      <p class="text-sm text-stone-300 leading-relaxed">
+        <strong class="text-white font-medium">{AGENT_SHORT_LINE}.</strong>
+        {' '}
+        {AGENT_DISCLAIMER('Каждая роль')} Часовой бюджет ступени — 10 / 18 / 30 ч; часы в таблице
+        тарифа складываются в этот бюджет.
+      </p>
+    </div>
+  </section>
+</Base>
