@@ -28,8 +28,10 @@ import { aiPoiskiCitiruyut } from './ai-poiski-citiruyut';
 import { chtoNeObeschaem } from './chto-ne-obeschaem';
 import { prazdnikiOtklyuchit } from './prazdniki-otklyuchit';
 import { neiropoiskDlyaObychnogoSayta } from './neiropoisk-dlya-obychnogo-sayta';
+import { kakSdelatChtobyNeyrosetNeVydumyvala } from './kak-sdelat-chtoby-neyroset-ne-vydumyvala';
 
 export const ARTICLES: Article[] = [
+  kakSdelatChtobyNeyrosetNeVydumyvala,
   neiropoiskDlyaObychnogoSayta,
   prazdnikiOtklyuchit,
   chtoNeObeschaem,
