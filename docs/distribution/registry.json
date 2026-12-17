@@ -173,11 +173,12 @@
       "slug": "lending-ili-sayt",
       "post": "post-1",
       "channel": "telegram",
-      "status": "queued",
+      "status": "posted",
       "plannedAt": "2026-12-01",
       "messageId": null,
-      "url": null,
-      "error": null
+      "url": "https://t.me/aitrafficpro",
+      "error": null,
+      "note": "вышед ранее; messageId не сохранён — подтверждено пропуском в очереди (KV pub:tg)"
     },
     {
       "id": "lending-ili-sayt:post-2:vk",
@@ -196,11 +197,12 @@
       "slug": "mediaplan-i-kontent-plan-raznica",
       "post": "post-1",
       "channel": "telegram",
-      "status": "queued",
+      "status": "posted",
       "plannedAt": "2026-12-03",
       "messageId": null,
-      "url": null,
-      "error": null
+      "url": "https://t.me/aitrafficpro",
+      "error": null,
+      "note": "вышед ранее; messageId не сохранён — подтверждено пропуском в очереди (KV pub:tg)"
     },
     {
       "id": "mediaplan-i-kontent-plan-raznica:post-2:vk",
@@ -426,12 +428,12 @@
       "slug": "budget-2027",
       "post": "post-1",
       "channel": "telegram",
-      "status": "queued",
+      "status": "posted",
       "plannedAt": "2026-12-11",
-      "messageId": null,
-      "url": null,
+      "messageId": 37,
+      "url": "https://ai-traffic-pro.ru/blog/budget-2027/",
       "error": null,
-      "note": "написан 02.12.2026, lint чист; 747 знаков с подставленным {{link}}"
+      "note": "вышел 17.12 по cron (msg 37)"
     },
     {
       "id": "budget-2027:post-2:vk",
